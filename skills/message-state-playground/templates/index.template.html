@@ -1,0 +1,1521 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title data-skill-field="title">{{title}}</title>
+    <style>
+      :root {
+        --accent: {{accent}};
+        --bg: #edf1f4;
+        --panel: #ffffff;
+        --panel-soft: #f6f8fa;
+        --ink: #172329;
+        --muted: #495962;
+        --line: rgba(23, 35, 41, 0.11);
+        --line-strong: rgba(23, 35, 41, 0.2);
+        --ok: #15734b;
+        --danger: #b83327;
+        --ease: cubic-bezier(0.22, 0.95, 0.3, 1);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family:
+          -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Segoe UI", sans-serif;
+        position: relative;
+        overflow-x: clip;
+      }
+      /* Crisp Swiss architectural communication studio micro-grid */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background-image:
+          radial-gradient(ellipse 76% 52% at 50% 0%, rgba(255, 255, 255, 0.78) 0%, transparent 72%),
+          linear-gradient(rgba(23, 35, 41, 0.032) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(23, 35, 41, 0.032) 1px, transparent 1px);
+        background-size:
+          100% 100%,
+          28px 28px,
+          28px 28px;
+      }
+      button,
+      select,
+      textarea {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+        color: inherit;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible,
+      a:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+      main {
+        position: relative;
+        z-index: 1;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 16px 32px 18px;
+      }
+      .mast {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--line);
+      }
+      .mast-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--ink);
+      }
+      .mast-brand::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+      }
+      .hero-head {
+        margin: 14px 0 14px;
+      }
+      h1 {
+        font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+        font-weight: 620;
+        line-height: 1.14;
+        letter-spacing: -0.04em;
+        margin: 0 0 6px;
+        color: var(--ink);
+        overflow-wrap: anywhere;
+        text-wrap: balance;
+      }
+      :lang(zh) h1 {
+        letter-spacing: -0.015em;
+      }
+      .intro {
+        font-size: 0.86rem;
+        line-height: 1.6;
+        color: var(--muted);
+        margin: 0;
+        max-width: 72ch;
+        text-wrap: pretty;
+      }
+      .workspace {
+        display: grid;
+        grid-template-columns: minmax(0, 1.12fr) 360px;
+        gap: 28px;
+        align-items: start;
+      }
+      /* Left Architectural State-Inspection Console */
+      .lab {
+        min-width: 0;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px 20px;
+        box-shadow:
+          0 20px 44px -22px rgba(18, 34, 44, 0.14),
+          0 2px 6px rgba(18, 34, 44, 0.04),
+          inset 0 1px 0 #ffffff;
+      }
+      .section-label {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.7rem;
+        font-weight: 650;
+        letter-spacing: 0.11em;
+        color: var(--muted);
+        margin: 0 0 10px;
+      }
+      /* Sculpted 5-State Pill Stepper */
+      .state-strip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+        padding: 7px;
+        border-radius: 14px;
+        background: var(--panel-soft);
+        border: 1px solid var(--line);
+      }
+      .state {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 11px;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 550;
+        color: var(--muted);
+        border: 1px solid transparent;
+        transition:
+          background-color 180ms ease,
+          color 180ms ease,
+          border-color 180ms ease,
+          box-shadow 180ms ease;
+      }
+      .state::before {
+        content: "";
+        display: block;
+        width: 8px;
+        height: 8px;
+        border: 1.5px solid #8a99a3;
+        border-radius: 50%;
+        background: #ffffff;
+        transition:
+          background-color 180ms ease,
+          border-color 180ms ease,
+          box-shadow 180ms ease;
+      }
+      .state.active {
+        background: #ffffff;
+        color: var(--ink);
+        font-weight: 650;
+        border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+        box-shadow: 0 3px 10px -2px color-mix(in srgb, var(--accent) 22%, rgba(20, 36, 46, 0.12));
+      }
+      .state.active::before {
+        background: var(--accent);
+        border-color: var(--accent);
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 24%, transparent);
+      }
+      .state[data-state="delivered"].active {
+        border-color: rgba(21, 115, 75, 0.42);
+      }
+      .state[data-state="delivered"].active::before {
+        background: var(--ok);
+        border-color: var(--ok);
+        box-shadow: 0 0 0 4px rgba(21, 115, 75, 0.2);
+      }
+      .state[data-state="failed"].active {
+        border-color: rgba(184, 51, 39, 0.45);
+        color: #8f2218;
+      }
+      .state[data-state="failed"].active::before {
+        background: var(--danger);
+        border-color: var(--danger);
+        box-shadow: 0 0 0 4px rgba(184, 51, 39, 0.2);
+      }
+      .state-arrow {
+        color: #4b5d69;
+        font-size: 0.78rem;
+        font-weight: 600;
+      }
+      .mode-label {
+        font-size: 0.82rem;
+        font-weight: 600;
+        display: block;
+        margin-bottom: 8px;
+        color: var(--ink);
+      }
+      select {
+        width: 100%;
+        min-height: 42px;
+        padding: 9px 12px;
+        border: 1.5px solid var(--line-strong);
+        border-radius: 11px;
+        background: #ffffff;
+        color: var(--ink);
+        font-size: 0.86rem;
+        font-weight: 500;
+        box-shadow: 0 1px 2px rgba(18, 34, 44, 0.04);
+      }
+      .scenario-note {
+        color: var(--muted);
+        font-size: 0.78rem;
+        line-height: 1.55;
+        margin: 8px 0 16px;
+        text-wrap: balance;
+      }
+      .actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+      .action {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        padding: 9px 12px;
+        text-align: left;
+        border: 1px solid var(--line);
+        background: var(--panel-soft);
+        border-radius: 12px;
+        font-size: 0.8rem;
+        font-weight: 550;
+        color: var(--ink);
+        box-shadow: inset 0 1px 0 #ffffff;
+        transition:
+          background-color 150ms ease,
+          border-color 150ms ease,
+          transform 140ms ease;
+      }
+      .action b {
+        font-weight: 580;
+      }
+      @media (hover: hover) {
+        .action:hover:not(:disabled) {
+          background: #ffffff;
+          border-color: color-mix(in srgb, var(--accent) 45%, var(--line-strong));
+          transform: translateY(-1px);
+          box-shadow: 0 6px 14px -8px rgba(18, 34, 44, 0.22);
+        }
+      }
+      .action span {
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        flex: none;
+        border-radius: 8px;
+        background: color-mix(in srgb, var(--accent) 12%, #ffffff);
+        color: var(--accent);
+        font-size: 0.96rem;
+      }
+      .divider {
+        border: 0;
+        border-top: 1px solid var(--line);
+        margin: 18px 0 16px;
+      }
+      .trace-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .trace-head .section-label {
+        margin: 0;
+      }
+      .reset {
+        font-size: 0.78rem;
+        font-weight: 550;
+        background: #ffffff;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        color: var(--ink);
+        min-height: 34px;
+        padding: 6px 14px;
+        transition:
+          background-color 150ms ease,
+          border-color 150ms ease;
+      }
+      @media (hover: hover) {
+        .reset:hover {
+          background: var(--panel-soft);
+          border-color: var(--accent);
+        }
+      }
+      .events {
+        list-style: none;
+        padding: 9px 12px;
+        margin: 8px 0 0;
+        border-radius: 12px;
+        background: #131c22;
+        color: #dbe6ee;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.72rem;
+        line-height: 1.72;
+        font-variant-numeric: tabular-nums;
+        min-height: 76px;
+        max-height: 94px;
+        overflow: auto;
+        overscroll-behavior: contain;
+        box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35);
+      }
+      .events li {
+        display: flex;
+        gap: 12px;
+      }
+      .events .num {
+        color: #7ea3b5;
+        user-select: none;
+      }
+      .status {
+        font-size: 0.8rem;
+        font-weight: 500;
+        line-height: 1.55;
+        color: #264857;
+        min-height: 24px;
+        margin: 12px 0 0;
+      }
+      /* Right Elevated Mobile Chat Hardware Card */
+      .phone-bezel {
+        padding: 5px;
+        border-radius: 40px;
+        background: linear-gradient(150deg, #dde4ea 0%, #aebbc6 48%, #cfd8e0 100%);
+        box-shadow:
+          0 28px 56px -18px rgba(17, 32, 42, 0.24),
+          0 8px 18px -6px rgba(17, 32, 42, 0.1),
+          inset 0 1px 1px rgba(255, 255, 255, 0.9);
+      }
+      .phone {
+        border: 5px solid #162027;
+        padding: 14px 14px 10px;
+        border-radius: 35px;
+        background: #ffffff;
+        min-width: 0;
+        position: relative;
+      }
+      .phone-notch {
+        width: 72px;
+        height: 14px;
+        border-radius: 999px;
+        background: #162027;
+        margin: 0 auto 10px;
+      }
+      .phone-top {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-bottom: 1px solid var(--line);
+        padding: 2px 4px 12px;
+      }
+      .avatar {
+        position: relative;
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        flex: none;
+        background: linear-gradient(
+          145deg,
+          color-mix(in srgb, var(--accent) 22%, #eef4f7) 0%,
+          color-mix(in srgb, var(--accent) 36%, #dbe7ee) 100%
+        );
+        display: grid;
+        place-items: center;
+        font-size: 1.15rem;
+        color: var(--accent);
+        border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+      }
+      .avatar::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #18a566;
+        border: 2px solid #ffffff;
+      }
+      .person {
+        font-size: 0.86rem;
+        font-weight: 650;
+        color: var(--ink);
+        overflow-wrap: anywhere;
+        min-width: 0;
+      }
+      .presence {
+        font-size: 0.72rem;
+        display: block;
+        color: var(--muted);
+        margin-top: 2px;
+        font-weight: 450;
+      }
+      .local {
+        margin-left: auto;
+        align-self: flex-start;
+        border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
+        border-radius: 6px;
+        padding: 3px 7px;
+        background: color-mix(in srgb, var(--accent) 8%, #ffffff);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.66rem;
+        font-weight: 650;
+        color: #2b4a58;
+      }
+      .feed {
+        height: 286px;
+        overflow: auto;
+        overscroll-behavior: contain;
+        padding: 14px 4px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        scrollbar-width: thin;
+      }
+      .empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        text-align: center;
+        margin: auto;
+        color: var(--muted);
+        font-size: 0.84rem;
+        line-height: 1.7;
+        padding: 0 14px;
+        white-space: pre-line;
+      }
+      .empty .emblem {
+        display: grid;
+        place-items: center;
+        width: 56px;
+        height: 56px;
+        border-radius: 18px;
+        background: color-mix(in srgb, var(--accent) 11%, #f4f7f9);
+        border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+        font-size: 1.9rem;
+        color: var(--accent);
+      }
+      .message {
+        position: relative;
+        max-width: 88%;
+        padding: 10px 13px;
+        border-radius: 16px 16px 16px 5px;
+        background: #eef3f6;
+        border: 1px solid rgba(23, 35, 41, 0.06);
+        font-size: 0.82rem;
+        line-height: 1.55;
+        color: #1d2d35;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+        animation: arrive 240ms var(--ease);
+      }
+      .outgoing {
+        align-self: flex-end;
+        background: linear-gradient(
+          155deg,
+          color-mix(in srgb, var(--accent) 88%, #0e1d24) 0%,
+          color-mix(in srgb, var(--accent) 68%, #0d1b22) 100%
+        );
+        color: #f7fbfd;
+        border-color: transparent;
+        border-radius: 16px 16px 5px 16px;
+        box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--accent) 45%, rgba(15, 28, 36, 0.35));
+      }
+      .message.failed {
+        background: #fdf0ee;
+        color: #8b241a;
+        border: 1px solid #e7b5ae;
+        box-shadow: none;
+      }
+      .message.pending {
+        opacity: 0.82;
+        overflow: hidden;
+      }
+      /* Subtle typing / transmission shimmer sweep */
+      .message.pending::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          110deg,
+          transparent 20%,
+          rgba(255, 255, 255, 0.24) 50%,
+          transparent 80%
+        );
+        transform: translateX(-100%);
+        animation: shimmer 1.2s ease-in-out infinite;
+        pointer-events: none;
+      }
+      @keyframes shimmer {
+        to {
+          transform: translateX(100%);
+        }
+      }
+      .message small {
+        display: block;
+        font-size: 0.7rem;
+        opacity: 0.84;
+        margin-top: 5px;
+      }
+      .message audio {
+        max-width: 100%;
+        width: 224px;
+        height: 34px;
+        display: block;
+        margin-top: 8px;
+      }
+      /* Upgraded Illustrated Sunset Landscape Postcard */
+      .postcard {
+        width: 234px;
+        background: #fffcf5;
+        padding: 10px;
+        border: 1px solid #e1d9c6;
+        border-radius: 14px;
+        box-shadow: 0 8px 18px -10px rgba(32, 42, 34, 0.22);
+      }
+      .postcard-art {
+        height: 84px;
+        background: linear-gradient(180deg, #7aa7b9 0%, #e7c896 62%, #f4b178 100%);
+        position: relative;
+        border-radius: 8px;
+        overflow: hidden;
+        margin-bottom: 8px;
+      }
+      .postcard-art::before {
+        content: "";
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #fff7d4 0%, #fbd17a 70%, rgba(251, 209, 122, 0) 100%);
+        position: absolute;
+        right: 26px;
+        top: 12px;
+      }
+      .postcard-art::after {
+        content: "";
+        width: 260px;
+        height: 112px;
+        border-radius: 50%;
+        background: linear-gradient(180deg, #5d7b64 0%, #3d5649 100%);
+        position: absolute;
+        left: -18px;
+        top: 48px;
+      }
+      .save-card {
+        margin-top: 6px;
+        font-size: 0.76rem;
+        font-weight: 600;
+        border: 1px solid rgba(48, 68, 52, 0.22);
+        border-radius: 999px;
+        background: #f5f2e8;
+        color: #263d2d;
+        min-height: 32px;
+        padding: 4px 12px;
+      }
+      .save-card[aria-pressed="true"] {
+        background: #234734;
+        border-color: #234734;
+        color: #ffffff;
+      }
+      .composer {
+        border-top: 1px solid var(--line);
+        padding-top: 11px;
+      }
+      .composer-row {
+        display: flex;
+        align-items: flex-end;
+        gap: 8px;
+      }
+      textarea {
+        width: 100%;
+        resize: vertical;
+        min-height: 46px;
+        max-height: 128px;
+        border: 1.5px solid #cbd6dc;
+        border-radius: 13px;
+        padding: 10px 12px;
+        background: #f7fafb;
+        color: var(--ink);
+        font-size: 0.88rem;
+        line-height: 1.45;
+      }
+      .send {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        border: 0;
+        background: var(--accent);
+        background-image: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.2) 0%,
+          rgba(0, 0, 0, 0.12) 100%
+        );
+        color: #ffffff;
+        font-size: 1.15rem;
+        font-weight: 700;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 6px 14px -4px color-mix(in srgb, var(--accent) 55%, rgba(16, 30, 38, 0.35));
+        transition: transform 140ms ease;
+      }
+      .send:active:not(:disabled) {
+        transform: scale(0.93);
+      }
+      .composer-meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.7rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: var(--muted);
+        margin: 8px 3px 2px;
+      }
+      .retry {
+        width: 100%;
+        border: 1.5px solid #d6857c;
+        background: #fdf0ee;
+        color: #8f2218;
+        font-size: 0.8rem;
+        font-weight: 620;
+        min-height: 38px;
+        border-radius: 10px;
+        padding: 8px 12px;
+        margin-bottom: 9px;
+      }
+      @media (hover: hover) {
+        .retry:hover {
+          background: #fae0dc;
+        }
+      }
+      .hidden {
+        display: none !important;
+      }
+      .home {
+        width: 88px;
+        height: 4px;
+        border-radius: 999px;
+        background: rgba(22, 32, 39, 0.24);
+        margin: 10px auto 0;
+      }
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.72rem;
+        line-height: 1.55;
+        color: var(--muted);
+        margin-top: 14px;
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
+      }
+      @keyframes arrive {
+        from {
+          opacity: 0;
+          transform: translateY(7px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      @media (max-width: 820px) {
+        main {
+          padding: 18px 16px 22px;
+        }
+        .workspace {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        .phone-bezel {
+          width: min(358px, 100%);
+          margin: 0 auto;
+          grid-row: 1;
+        }
+        .lab {
+          padding: 16px;
+        }
+        .state-strip {
+          flex-wrap: nowrap;
+          justify-content: space-between;
+          gap: 1px;
+          padding: 5px;
+          overflow-x: auto;
+          scrollbar-width: none;
+        }
+        .state-strip::-webkit-scrollbar {
+          display: none;
+        }
+        .state {
+          padding: 4px 5px;
+          gap: 4px;
+          font-size: 0.68rem;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .state::before {
+          width: 6px;
+          height: 6px;
+        }
+        .state-arrow {
+          font-size: 0.7rem;
+          flex-shrink: 0;
+        }
+        .mast {
+          font-size: 0.64rem;
+        }
+        .mast span:last-child {
+          display: none;
+        }
+        textarea {
+          font-size: 1rem;
+        }
+        footer {
+          flex-direction: column;
+          gap: 4px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="mast">
+        <span class="mast-brand">LITTLE SIGNALS / STATE STUDIO</span>
+        <span data-i18n="mast">把看不见的状态，变成摸得着的反馈</span>
+      </div>
+      <header class="hero-head">
+        <h1 data-skill-field="title">{{title}}</h1>
+        <p class="intro" data-i18n="intro">
+          写一句话，试一次失败，再重试。每一步都留在左侧的轨迹里；所有消息只存在于这个小实验。
+        </p>
+      </header>
+      <div class="workspace">
+        <section class="lab" aria-label="状态实验控制">
+          <p class="section-label" data-i18n="machine">消息的五种状态</p>
+          <div class="state-strip" id="states">
+            <span class="state" data-state="idle" data-i18n="idle">待机</span>
+            <span class="state-arrow" aria-hidden="true">›</span>
+            <span class="state" data-state="composing" data-i18n="composing">输入</span>
+            <span class="state-arrow" aria-hidden="true">›</span>
+            <span class="state" data-state="sending" data-i18n="sending">发送</span>
+            <span class="state-arrow" aria-hidden="true">›</span>
+            <span class="state" data-state="delivered" data-i18n="delivered">送达</span>
+            <span class="state-arrow" aria-hidden="true">/</span>
+            <span class="state" data-state="failed" data-i18n="failed">失败</span>
+          </div>
+          <label class="mode-label" for="transport" data-i18n="mode">这一次，信号会怎样？</label>
+          <select id="transport">
+            <option value="success" data-i18n="success">晴空万里 · 正常送达</option>
+            <option value="fail" data-i18n="fail">一个小意外 · 下一条失败一次</option>
+            <option value="offline" data-i18n="offline">暂时离线 · 等信号回来</option>
+          </select>
+          <p class="scenario-note" data-i18n="scenario">
+            离线时保留原消息。切回正常送达后，可重试同一条消息。
+          </p>
+          <div class="actions">
+            <button class="action" id="receive" type="button">
+              <span aria-hidden="true">↙</span>
+              <b data-i18n="receive">收到一句问候</b>
+            </button>
+            <button class="action" id="card" type="button">
+              <span aria-hidden="true">▧</span>
+              <b data-i18n="card">放入风景卡片</b>
+            </button>
+            <button class="action" id="voice" type="button">
+              <span aria-hidden="true">♫</span>
+              <b data-i18n="voice">放入三音符便条</b>
+            </button>
+            <button class="action" id="attach" type="button">
+              <span aria-hidden="true">⌁</span>
+              <b data-i18n="attach">选择本地附件</b>
+            </button>
+            <input id="file" type="file" hidden />
+          </div>
+          <hr class="divider" />
+          <div class="trace-head">
+            <p class="section-label" data-i18n="history">刚刚发生的小事</p>
+            <button class="reset" id="reset" type="button" data-i18n="reset">重新开始 ↺</button>
+          </div>
+          <ol class="events" id="events" aria-label="事件记录"></ol>
+          <p class="status" id="status" role="status"></p>
+        </section>
+        <div class="phone-bezel">
+          <section class="phone" aria-label="本地聊天预览">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-top">
+              <span class="avatar" aria-hidden="true">✳</span>
+              <div class="person">
+                <span id="contact" data-skill-field="contact">{{contact}}</span>
+                <span class="presence" data-i18n="presence">一个虚构的聊天伙伴</span>
+              </div>
+              <span class="local">LOCAL</span>
+            </div>
+            <div class="feed" id="feed" aria-label="消息列表"></div>
+            <div class="composer">
+              <button class="retry hidden" id="retry" type="button" data-i18n="retry">
+                重试这条消息 ↻
+              </button>
+              <div class="composer-row">
+                <textarea
+                  id="draft"
+                  maxlength="200"
+                  aria-label="消息内容"
+                  placeholder="给今天写一句话…"
+                ></textarea>
+                <button class="send" id="send" type="button" aria-label="发送消息">↑</button>
+              </div>
+              <div class="composer-meta">
+                <span id="charcount">0 / 200</span>
+                <span id="state-name">IDLE</span>
+              </div>
+            </div>
+            <div class="home" aria-hidden="true"></div>
+          </section>
+        </div>
+      </div>
+      <footer>
+        <span data-i18n="footer">没有服务器 · 没有真实收件人 · 刷新后清空</span>
+        <span>COMPOSE / TRY / UNDERSTAND</span>
+      </footer>
+    </main>
+    <!-- usefulshelf-runtime:start -->
+    <script>
+      // Inlined into each downloadable template: no sibling runtime is required.
+      (() => {
+        "use strict";
+        const dictionary = {};
+        const normalize = (value) => value.replace(/\s+/g, " ").trim();
+        const normalizeLang = (value) => {
+          if (!value) return "";
+          const lower = String(value).trim().toLowerCase();
+          if (lower === "zh" || lower.startsWith("zh-")) return "zh";
+          if (lower === "en" || lower.startsWith("en-")) return "en";
+          return "";
+        };
+        const readQueryLang = () => {
+          try {
+            return normalizeLang(new URLSearchParams(location.search).get("lang"));
+          } catch {
+            return "";
+          }
+        };
+        const resolveLang = () =>
+          readQueryLang() ||
+          normalizeLang(document.documentElement.dataset.skillLang) ||
+          (normalizeLang(document.documentElement.lang) === "zh" ? "zh" : "en");
+
+        let currentLang = resolveLang();
+        let chinese = currentLang === "zh";
+        document.documentElement.lang = chinese ? "zh-CN" : "en";
+
+        const actionZh = { receive: "收款", send: "发送", swap: "兑换" };
+        const flavorZh = {
+          vanilla: "香草",
+          berry: "莓果",
+          matcha: "抹茶",
+          cocoa: "可可",
+          citrus: "柑橘",
+          peach: "蜜桃",
+        };
+        const localizedAttrs = ["aria-label", "placeholder", "title", "data-hint"];
+        const skipSelector =
+          "script,style,pre,code,textarea,[contenteditable],[data-skill-custom-text]";
+        const originalTextNodes = new WeakMap();
+        const originalAttrs = new WeakMap();
+        let originalDocumentTitle = null;
+
+        window.__usefulshelfConfigure = (config) => {
+          const accent = document.documentElement.dataset.skillAccent;
+          return /^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(accent || "")
+            ? { ...config, accent }
+            : config;
+        };
+
+        window.__usefulshelfText = (value) => {
+          if (!chinese || typeof value !== "string") return value;
+          const normalized = normalize(value);
+          if (!normalized) return value;
+          const exact = dictionary[normalized];
+          if (exact !== undefined) return exact;
+          return value
+            .replace(/What is ([^?]+)\?/g, "什么是 $1？")
+            .replace(/(\d+) of 4 memories discovered/g, "已发现 $1 / 4 段回忆")
+            .replace(/PLAYING\s+(\d+)\s*\/\s*(\d+)/g, "正在播放 $1 / $2")
+            .replace(
+              /^(Vanilla|Berry|Matcha|Cocoa|Citrus|Peach)\s*·\s*(\d+)\s+bites?\s+to happiness$/i,
+              (_, flavor, count) =>
+                `${flavorZh[flavor.toLowerCase()] || flavor} · 还有 ${count} 口小快乐`,
+            )
+            .replace(/(\d+)\s+bites?\s+to happiness/g, "还有 $1 口小快乐")
+            .replace(/All gone!\s*(\d+)\s+cookies?\s+enjoyed\./g, "吃完啦！已享用 $1 枚饼干。")
+            .replace(
+              /\bPreview\s+(Receive|Send|Swap)\b/gi,
+              (_, action) => `预览${actionZh[action.toLowerCase()] || action}`,
+            )
+            .replace(
+              /^(Receive|Send|Swap)\s+preview:\s*(\$[\d.,]+)\s*·\s*no transaction sent$/i,
+              (_, action, amount) =>
+                `${actionZh[action.toLowerCase()] || action}预览：${amount} · 未发送真实交易`,
+            )
+            .replace(/(\d+)\s*\/\s*12\s+STICKERS/g, "$1 / 12 张贴纸")
+            .replace(/(\d+)\s+stickers? on your sheet\./g, "画布上有 $1 张贴纸。")
+            .replace(
+              /Landed in column (\d+)\.\s*Try a different launch position\./g,
+              "落在第 $1 列。换个发射位置试试。",
+            )
+            .replace(/Landed in column (\d+)\./g, "落在第 $1 列。")
+            .replace(/Try a different launch position\./g, "换个发射位置试试。")
+            .replace(/Selected sticker rotated to\s*(-?\d+)\s*degrees\./g, "所选贴纸旋转至 $1 度。")
+            .replace(/Selected sticker rotated to/g, "所选贴纸旋转至")
+            .replace(/collection opened\. Pick a shape to add\./g, "集合已展开，选一个图形加入。")
+            .replace(/added to your journal\./g, "已加入咖啡记录。")
+            .replace(/(\d+)\s+wish(?:es)?\s+added to your sky\./g, "$1 个愿望已加入夜空。")
+            .replace(/added to your sky\./g, "已加入夜空。")
+            .replace(/(\d+)\s+little clouds?\s+drifting by\./g, "$1 朵小云正轻轻飘过。")
+            .replace(/(\d+)\s+little clouds?/g, "$1 朵小云")
+            .replace(/drifting by\./g, "正轻轻飘过。")
+            .replace(
+              /Files stay on this device\. Maximum (\d+) MB\./g,
+              "文件留在此设备，最大 $1 MB。",
+            )
+            .replace(
+              /Packed ([\d,]+) bytes\. CRC32 ([0-9a-f]+)\. Download contains the complete file, ready to decode\./gi,
+              "已打包 $1 字节。CRC32 $2。下载文件包含完整内容，可直接解码。",
+            )
+            .replace(/· no transaction sent/g, "· 未发送真实交易");
+        };
+
+        function isCustomDocumentTitle(sourceTitle) {
+          const titleEl = document.querySelector("title");
+          if (titleEl?.hasAttribute("data-skill-custom-text")) return true;
+          const normalizedTitle = normalize(sourceTitle || "");
+          if (!normalizedTitle) return false;
+          for (const element of document.querySelectorAll("[data-skill-custom-text]")) {
+            if (normalize(element.textContent || "") === normalizedTitle) return true;
+          }
+          return false;
+        }
+
+        function applyLanguage(nextLang) {
+          const resolved = normalizeLang(nextLang) || "en";
+          currentLang = resolved;
+          chinese = resolved === "zh";
+          document.documentElement.lang = chinese ? "zh-CN" : "en";
+          if (!document.body) return;
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            if (node.parentElement?.closest(skipSelector)) continue;
+            if (chinese) {
+              const source = originalTextNodes.has(node)
+                ? originalTextNodes.get(node)
+                : node.textContent;
+              const next = window.__usefulshelfText(source);
+              if (next !== source) {
+                if (!originalTextNodes.has(node)) originalTextNodes.set(node, source);
+                if (node.textContent !== next) node.textContent = next;
+              }
+            } else if (originalTextNodes.has(node)) {
+              const source = originalTextNodes.get(node);
+              if (node.textContent !== source) node.textContent = source;
+            }
+          }
+
+          for (const element of document.querySelectorAll(
+            "[aria-label],[placeholder],[title],[data-hint]",
+          )) {
+            if (element.closest("[data-skill-custom-text]")) continue;
+            let saved = originalAttrs.get(element);
+            for (const name of localizedAttrs) {
+              if (!element.hasAttribute(name)) continue;
+              if (chinese) {
+                const source =
+                  saved && Object.prototype.hasOwnProperty.call(saved, name)
+                    ? saved[name]
+                    : element.getAttribute(name);
+                const next = window.__usefulshelfText(source);
+                if (next !== source) {
+                  if (!saved) {
+                    saved = {};
+                    originalAttrs.set(element, saved);
+                  }
+                  if (!Object.prototype.hasOwnProperty.call(saved, name)) {
+                    saved[name] = source;
+                  }
+                  if (element.getAttribute(name) !== next) element.setAttribute(name, next);
+                }
+              } else if (saved && Object.prototype.hasOwnProperty.call(saved, name)) {
+                if (element.getAttribute(name) !== saved[name]) {
+                  element.setAttribute(name, saved[name]);
+                }
+              }
+            }
+          }
+
+          if (!isCustomDocumentTitle(originalDocumentTitle)) {
+            const targetTitle = chinese
+              ? window.__usefulshelfText(originalDocumentTitle)
+              : originalDocumentTitle;
+            if (document.title !== targetTitle) document.title = targetTitle;
+          }
+        }
+
+        window.__usefulshelfSetLang = (lang) => {
+          const resolved = normalizeLang(lang) || "en";
+          if (document.documentElement.dataset.skillLang !== resolved) {
+            document.documentElement.dataset.skillLang = resolved;
+          }
+          applyLanguage(resolved);
+        };
+
+        function boot() {
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+          if (chinese) applyLanguage("zh");
+
+          let langObserver;
+          if (typeof MutationObserver === "function") {
+            langObserver = new MutationObserver(() => {
+              const next =
+                normalizeLang(document.documentElement.dataset.skillLang) || resolveLang();
+              if (next !== currentLang) applyLanguage(next);
+            });
+            langObserver.observe(document.documentElement, {
+              attributes: true,
+              attributeFilter: ["data-skill-lang"],
+            });
+            window.addEventListener("pagehide", () => langObserver.disconnect(), { once: true });
+          }
+
+          if (parent === window) return;
+          // Freeze viewport-based demo heights before measuring, avoiding vh feedback
+          // when the parent grows the iframe. Intentional inner demo scrollers remain.
+          const initialHeight = Math.max(360, Math.min(760, innerHeight));
+          function fixRules(rules) {
+            for (const rule of rules) {
+              if (rule.cssRules) fixRules(rule.cssRules);
+              if (!rule.style) continue;
+              if (/v[hbs]/.test(rule.style.minHeight))
+                rule.style.setProperty("min-height", "0", "important");
+              if (/v[hbs]/.test(rule.style.height))
+                rule.style.setProperty("height", `${initialHeight}px`, "important");
+            }
+          }
+          for (const sheet of document.styleSheets) {
+            try {
+              fixRules(sheet.cssRules);
+            } catch {
+              /* Same-file styles are sufficient. */
+            }
+          }
+          for (const element of [document.documentElement, document.body]) {
+            element.style.setProperty("height", "auto", "important");
+            element.style.setProperty("min-height", "0", "important");
+          }
+          document.documentElement.style.overflowX = "clip";
+          let frame = 0,
+            lastHeight = 0;
+          const measure = () => {
+            frame = 0;
+            const height = Math.ceil(
+              Math.max(document.body.scrollHeight, document.body.getBoundingClientRect().height),
+            );
+            if (height > 0 && height <= 20000 && height !== lastHeight) {
+              lastHeight = height;
+              parent.postMessage({ type: "usefulshelf:resize", height }, "*");
+            }
+          };
+          const schedule = () => {
+            if (!frame) frame = requestAnimationFrame(measure);
+          };
+          const observer = new ResizeObserver(schedule);
+          observer.observe(document.body);
+          window.addEventListener("resize", schedule);
+          const onMessage = (event) => {
+            if (event.source === parent && event.data?.type === "usefulshelf:measure") {
+              // The first resize may precede parent hydration. A measurement request
+              // must acknowledge even an unchanged height, so that message is recovered.
+              lastHeight = 0;
+              schedule();
+            }
+          };
+          window.addEventListener("message", onMessage);
+          document.fonts?.ready.then(schedule);
+          window.addEventListener(
+            "pagehide",
+            () => {
+              observer.disconnect();
+              cancelAnimationFrame(frame);
+              window.removeEventListener("resize", schedule);
+              window.removeEventListener("message", onMessage);
+            },
+            { once: true },
+          );
+          schedule();
+        }
+        if (document.readyState === "loading")
+          document.addEventListener("DOMContentLoaded", boot, { once: true });
+        else boot();
+      })();
+    </script>
+    <!-- usefulshelf-runtime:end -->
+    <script>
+      const config = window.__usefulshelfConfigure({{config}}),
+        resolvedLang =
+          new URLSearchParams(location.search).get("lang") ||
+          document.documentElement.dataset.skillLang ||
+          (/^zh/i.test(document.documentElement.lang) ? "zh" : "en"),
+        en = resolvedLang !== "zh",
+        $ = (id) => document.getElementById(id),
+        t = (zh, eng) => (en ? eng : zh);
+      document.documentElement.lang = en ? "en" : "zh-CN";
+      const english = {
+        mast: "Make the invisible state feel tangible.",
+        intro:
+          "Write a thought. Try a failure. Then retry. Follow every transition on the left. All messages stay inside this little experiment.",
+        machine: "FIVE STATES OF A MESSAGE",
+        idle: "Idle",
+        composing: "Draft",
+        sending: "Sending",
+        delivered: "Sent",
+        failed: "Failed",
+        mode: "What happens to the signal this time?",
+        success: "Clear skies · Deliver normally",
+        fail: "A small detour · Fail the next message once",
+        offline: "Offline · Wait for the signal",
+        scenario:
+          "Offline keeps the original message. Switch back to normal delivery, then retry that same message.",
+        receive: "Receive a greeting",
+        card: "Add a landscape card",
+        voice: "Add a three-note memo",
+        attach: "Choose a local attachment",
+        history: "A TRACE OF LITTLE MOMENTS",
+        reset: "Start again ↺",
+        presence: "A fictional conversation partner",
+        retry: "Retry this message ↻",
+        footer: "No server · No real recipient · Cleared on refresh",
+      };
+      const resolvedTitle = config.customTitle
+        ? config.title
+        : t("每条消息，都有下一步。", "Every message has a next step.");
+      document.querySelector("h1").textContent = resolvedTitle;
+      document.title = resolvedTitle;
+      if (!config.customText.includes("contact")) $("contact").textContent = t("小满", "Milo");
+      if (en) {
+        document
+          .querySelectorAll("[data-i18n]")
+          .forEach((e) => (e.textContent = english[e.dataset.i18n]));
+        $("draft").placeholder = "Write a little thought…";
+        $("draft").setAttribute("aria-label", "Message text");
+        $("send").setAttribute("aria-label", "Send message");
+        document.querySelector(".lab").setAttribute("aria-label", "Message state controls");
+        document.querySelector(".phone").setAttribute("aria-label", "Local chat preview");
+        $("events").setAttribute("aria-label", "Event history");
+        $("feed").setAttribute("aria-label", "Message list");
+      }
+      let state = "idle",
+        messages = [],
+        events = [],
+        seq = 0,
+        pendingId = null,
+        timer = null,
+        run = 0,
+        voiceURL = "",
+        fileURLs = [];
+      function log(text) {
+        events.unshift({ n: ++seq, text });
+        events = events.slice(0, 8);
+        $("events").replaceChildren(
+          ...events.map((e) => {
+            const li = document.createElement("li"),
+              n = document.createElement("span"),
+              v = document.createElement("span");
+            n.className = "num";
+            n.textContent = String(e.n).padStart(2, "0");
+            v.textContent = e.text;
+            li.append(n, v);
+            return li;
+          }),
+        );
+      }
+      function say(text) {
+        $("status").textContent = text;
+      }
+      function setState(next) {
+        if (next !== state) {
+          log(state.toUpperCase() + " → " + next.toUpperCase());
+          state = next;
+        }
+        document
+          .querySelectorAll("[data-state]")
+          .forEach((e) => e.classList.toggle("active", e.dataset.state === state));
+        $("state-name").textContent = state.toUpperCase();
+        $("state-name").dataset.state = state;
+        const blocked = state === "sending" || state === "failed";
+        $("draft").readOnly = blocked;
+        $("send").disabled = blocked || !$("draft").value.trim();
+        $("retry").classList.toggle("hidden", state !== "failed");
+        ["receive", "card", "voice", "attach"].forEach((id) => ($(id).disabled = blocked));
+        $("transport").disabled = state === "sending";
+        $("charcount").textContent = $("draft").value.length + " / 200";
+      }
+      function render() {
+        const feed = $("feed");
+        feed.replaceChildren();
+        if (!messages.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty";
+          const icon = document.createElement("span");
+          icon.className = "emblem";
+          icon.textContent = "✳";
+          const text = document.createElement("span");
+          text.textContent = t(
+            "一句小小的问候，\n也能让一天变得不同。",
+            "A small hello\ncan change the shape of a day.",
+          );
+          empty.append(icon, text);
+          feed.append(empty);
+        }
+        for (const m of messages) {
+          const el = document.createElement("div");
+          el.className =
+            "message " +
+            (m.direction === "out" ? "outgoing " : "") +
+            (m.state === "failed" ? "failed" : m.state === "sending" ? "pending" : "");
+          el.dataset.messageId = m.id;
+          el.dataset.delivery = m.state || "received";
+          if (m.type === "card") {
+            el.className = "message postcard";
+            const art = document.createElement("div");
+            art.className = "postcard-art";
+            const label = document.createElement("span");
+            label.textContent = t("给日落留一点时间。", "Leave a little room for sunset.");
+            const save = document.createElement("button");
+            save.type = "button";
+            save.className = "save-card";
+            save.textContent = m.saved
+              ? t("已收藏 ✓", "Saved ✓")
+              : t("收藏这片风景 +", "Keep this view +");
+            save.setAttribute("aria-pressed", String(!!m.saved));
+            save.onclick = () => {
+              m.saved = !m.saved;
+              render();
+              say(
+                m.saved
+                  ? t("风景已收藏在当前会话。", "The landscape is saved in this session.")
+                  : t("已取消收藏。", "Landscape removed from saved items."),
+              );
+            };
+            el.append(art, label, document.createElement("br"), save);
+          } else {
+            const text = document.createElement("span");
+            text.textContent = m.text;
+            el.append(text);
+            if (m.type === "voice") {
+              const audio = document.createElement("audio");
+              audio.controls = true;
+              audio.src = getVoice();
+              audio.setAttribute("aria-label", t("三音符本地音频", "Three-note local audio"));
+              el.append(audio);
+            }
+            if (m.type === "file") {
+              const link = document.createElement("a");
+              link.textContent = t("下载本地副本 ↗", "Download local copy ↗");
+              link.href = m.url;
+              link.download = m.name;
+              link.style.color = "inherit";
+              link.style.display = "block";
+              link.style.marginTop = "6px";
+              el.append(link);
+            }
+          }
+          if (m.direction === "out") {
+            const label = document.createElement("small");
+            label.textContent =
+              m.state === "sending"
+                ? t("正在穿过小小的信号…", "Finding a little signal…")
+                : m.state === "failed"
+                  ? t("未送达 · 原内容已保留", "Not delivered · Original kept")
+                  : t("本地模拟送达 ✓", "Delivered in local simulation ✓");
+            el.append(label);
+          }
+          feed.append(el);
+        }
+        feed.scrollTop = feed.scrollHeight;
+      }
+      function settle(id, token, fail) {
+        if (token !== run) return;
+        const msg = messages.find((m) => m.id === id);
+        if (!msg || msg.state !== "sending") return;
+        msg.state = fail ? "failed" : "delivered";
+        timer = null;
+        if (fail) {
+          setState("failed");
+          say(
+            t(
+              "消息还在这里。调整信号后，重试同一条消息。",
+              "Your message is still here. Adjust the signal, then retry the same message.",
+            ),
+          );
+        } else {
+          $("draft").value = "";
+          pendingId = null;
+          setState("delivered");
+          say(
+            t(
+              "已在本地模拟中送达，没有发给任何人。",
+              "Delivered in this local simulation. Nothing was sent to anyone.",
+            ),
+          );
+        }
+        render();
+      }
+      function transmit(id) {
+        const msg = messages.find((m) => m.id === id);
+        if (!msg) return;
+        msg.state = "sending";
+        pendingId = id;
+        setState("sending");
+        render();
+        const mode = $("transport").value;
+        const fail = mode !== "success";
+        if (mode === "fail") $("transport").value = "success";
+        const token = run;
+        say(t("小信号出发了…", "The little signal is on its way…"));
+        clearTimeout(timer);
+        timer = setTimeout(() => settle(id, token, fail), config.latency);
+      }
+      function send() {
+        if (state === "sending" || state === "failed" || !$("draft").value.trim()) return;
+        const id = Date.now() + "-" + seq;
+        messages.push({
+          id,
+          type: "text",
+          direction: "out",
+          text: $("draft").value,
+          state: "sending",
+        });
+        transmit(id);
+      }
+      $("send").onclick = send;
+      $("draft").oninput = () => setState($("draft").value.trim() ? "composing" : "idle");
+      $("draft").onkeydown = (e) => {
+        if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+          e.preventDefault();
+          send();
+        }
+      };
+      $("retry").onclick = () => {
+        if (state === "failed" && pendingId) {
+          log(t("重试原消息", "RETRY ORIGINAL MESSAGE"));
+          transmit(pendingId);
+        }
+      };
+      function incoming(type, text, extra = {}) {
+        if (state === "sending" || state === "failed") return;
+        messages.push({
+          id: "in-" + Date.now() + "-" + seq,
+          type,
+          direction: "in",
+          text,
+          ...extra,
+        });
+        log("RECEIVE / " + type.toUpperCase());
+        render();
+        say(t("已加入本地会话。", "Added to the local conversation."));
+      }
+      $("receive").onclick = () =>
+        incoming(
+          "text",
+          t(
+            "今天有没有一个，让你忍不住微笑的小瞬间？",
+            "Was there a tiny moment today that made you smile?",
+          ),
+        );
+      $("card").onclick = () => incoming("card", "");
+      $("voice").onclick = () =>
+        incoming(
+          "voice",
+          t("三音符便条 · 本地合成 1.5 秒", "Three-note memo · 1.5s locally synthesized"),
+        );
+      function getVoice() {
+        if (voiceURL) return voiceURL;
+        const rate = 22050,
+          length = Math.floor(rate * 1.5),
+          buffer = new ArrayBuffer(44 + length * 2),
+          v = new DataView(buffer);
+        function word(at, s) {
+          for (let i = 0; i < s.length; i++) v.setUint8(at + i, s.charCodeAt(i));
+        }
+        word(0, "RIFF");
+        v.setUint32(4, 36 + length * 2, true);
+        word(8, "WAVEfmt ");
+        v.setUint32(16, 16, true);
+        v.setUint16(20, 1, true);
+        v.setUint16(22, 1, true);
+        v.setUint32(24, rate, true);
+        v.setUint32(28, rate * 2, true);
+        v.setUint16(32, 2, true);
+        v.setUint16(34, 16, true);
+        word(36, "data");
+        v.setUint32(40, length * 2, true);
+        for (let i = 0; i < length; i++) {
+          const time = i / rate,
+            local = time % 0.5,
+            f = [261.63, 329.63, 392][Math.min(2, Math.floor(time / 0.5))],
+            env = Math.max(0, Math.min(1, local / 0.03, (0.42 - local) / 0.15));
+          v.setInt16(44 + i * 2, Math.sin(2 * Math.PI * f * time) * env * 6500, true);
+        }
+        voiceURL = URL.createObjectURL(new Blob([buffer], { type: "audio/wav" }));
+        return voiceURL;
+      }
+      $("attach").onclick = () => $("file").click();
+      $("file").onchange = () => {
+        const f = $("file").files[0];
+        if (!f) return;
+        if (f.size > 10 * 1024 * 1024) {
+          say(t("请选择 10 MB 以内的文件。", "Choose a file smaller than 10 MB."));
+          $("file").value = "";
+          return;
+        }
+        const url = URL.createObjectURL(f);
+        fileURLs.push(url);
+        incoming("file", f.name + "\n" + f.size.toLocaleString() + " bytes", { url, name: f.name });
+        $("file").value = "";
+      };
+      $("reset").onclick = () => {
+        run++;
+        clearTimeout(timer);
+        timer = null;
+        messages = [];
+        events = [];
+        seq = 0;
+        pendingId = null;
+        $("draft").value = "";
+        fileURLs.forEach(URL.revokeObjectURL);
+        fileURLs = [];
+        if (voiceURL) {
+          URL.revokeObjectURL(voiceURL);
+          voiceURL = "";
+        }
+        $("transport").value = "success";
+        state = "idle";
+        log(t("开始一段新会话", "NEW LOCAL CONVERSATION"));
+        setState("idle");
+        render();
+        say(t("一切归零，重新写一句吧。", "A clean start. Write another little thought."));
+      };
+      log(t("开始一段新会话", "NEW LOCAL CONVERSATION"));
+      setState("idle");
+      render();
+      say(t("先写一句话，再选择信号场景。", "Write a message, then choose a signal scenario."));
+    </script>
+  </body>
+</html>

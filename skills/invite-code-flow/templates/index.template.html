@@ -1,0 +1,1219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title data-skill-field="title">{{title}}</title>
+    <style>
+      :root {
+        --bg: {{bg}};
+        --accent: {{accent}};
+        --ink: #1e2721;
+        --muted: #4b584f;
+        --paper-border: #d0d7c7;
+        --foil-gold: #c7a96c;
+        --ease: cubic-bezier(0.22, 0.9, 0.25, 1);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        font-family:
+          -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Segoe UI", sans-serif;
+        color: var(--ink);
+        position: relative;
+        overflow-x: clip;
+      }
+      /* Warm archival gallery cotton paper surface */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background-image:
+          radial-gradient(
+            ellipse 80% 60% at 50% 18%,
+            rgba(255, 254, 249, 0.78) 0%,
+            rgba(255, 253, 245, 0.22) 55%,
+            rgba(68, 82, 66, 0.08) 100%
+          ),
+          repeating-linear-gradient(
+            45deg,
+            rgba(62, 74, 58, 0.016) 0px,
+            rgba(62, 74, 58, 0.016) 1px,
+            transparent 1px,
+            transparent 6px
+          );
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      [tabindex]:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 4px;
+      }
+      .page {
+        position: relative;
+        z-index: 1;
+        max-width: 1120px;
+        min-height: 100svh;
+        margin: 0 auto;
+        padding: 26px 44px 24px;
+        display: flex;
+        flex-direction: column;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(30, 39, 33, 0.1);
+        font-size: 0.76rem;
+        color: var(--muted);
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-weight: 620;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+        font-size: 0.92rem;
+      }
+      .brand::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        transform: rotate(45deg);
+        background: linear-gradient(135deg, var(--accent) 0%, #1d4d2f 100%);
+        box-shadow: 0 2px 6px color-mix(in srgb, var(--accent) 35%, transparent);
+      }
+      .center {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 26px 0 18px;
+        text-align: center;
+      }
+      .eyebrow {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      h1 {
+        font-family: Georgia, "Songti SC", "STSong", "Noto Serif SC", serif;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        margin: 14px 0 12px;
+        line-height: 1.15;
+        max-width: 22ch;
+        color: var(--ink);
+        text-wrap: balance;
+      }
+      :lang(zh) h1 {
+        letter-spacing: -0.01em;
+      }
+      .description {
+        font-size: 0.92rem;
+        color: var(--muted);
+        line-height: 1.7;
+        max-width: 46ch;
+        margin: 0;
+        text-wrap: pretty;
+      }
+      .steps {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 0.76rem;
+        font-weight: 550;
+        color: #3b493f;
+        margin: 20px 0 0;
+        padding: 7px 16px;
+        border-radius: 999px;
+        background: rgba(255, 254, 249, 0.74);
+        border: 1px solid rgba(48, 64, 52, 0.12);
+        box-shadow: 0 2px 10px rgba(34, 48, 36, 0.04);
+      }
+      .steps b {
+        font-weight: 400;
+        color: #849386;
+      }
+      .interaction {
+        --ticket-height: 164px;
+        width: min(420px, 100%);
+        margin: 30px 0 0;
+        min-height: 252px;
+        position: relative;
+      }
+      /* Sculpted recessed letterpress stationery folio */
+      .ticket-tray {
+        padding: 8px;
+        border-radius: 16px;
+        background: linear-gradient(
+          160deg,
+          rgba(255, 255, 255, 0.85) 0%,
+          rgba(226, 231, 220, 0.72) 100%
+        );
+        border: 1px solid rgba(52, 68, 56, 0.14);
+        box-shadow:
+          0 26px 52px -18px rgba(33, 47, 35, 0.22),
+          0 8px 18px -6px rgba(33, 47, 35, 0.1),
+          inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      }
+      .ticket {
+        position: relative;
+        height: var(--ticket-height);
+        border: 1px solid #d5dccb;
+        border-radius: 10px;
+        background: linear-gradient(180deg, #fffefb 0%, #f9f6ec 100%);
+        box-shadow:
+          inset 0 2px 8px rgba(52, 64, 48, 0.06),
+          inset 0 0 0 6px #fffef9,
+          inset 0 0 0 7px rgba(188, 162, 108, 0.28);
+        text-align: left;
+      }
+      .expanded {
+        height: 100%;
+        padding: 22px 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 14px;
+      }
+      .code-label {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #4a5a4d;
+      }
+      .code-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .code-text {
+        min-width: 0;
+        flex: 1;
+        color: #182b1e;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-weight: 700;
+        font-size: clamp(1rem, 2.8vw, 1.38rem);
+        letter-spacing: 0.06em;
+        font-variant-numeric: tabular-nums;
+        user-select: all;
+        cursor: text;
+        overflow-wrap: anywhere;
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: rgba(47, 125, 74, 0.06);
+        border: 1px dashed rgba(47, 125, 74, 0.34);
+      }
+      .copy {
+        flex: none;
+        background: var(--accent);
+        background-image: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.18) 0%,
+          rgba(0, 0, 0, 0.1) 100%
+        );
+        color: #ffffff;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+        min-height: 44px;
+        padding: 11px 16px;
+        font-size: 0.82rem;
+        font-weight: 620;
+        min-width: 88px;
+        box-shadow:
+          0 8px 18px -6px color-mix(in srgb, var(--accent) 55%, rgba(20, 42, 28, 0.4)),
+          inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        transition:
+          transform 150ms ease,
+          background-color 180ms ease,
+          box-shadow 180ms ease;
+      }
+      @media (hover: hover) {
+        .copy:hover:not(:disabled) {
+          transform: translateY(-1px);
+          box-shadow:
+            0 12px 22px -6px color-mix(in srgb, var(--accent) 62%, rgba(20, 42, 28, 0.48)),
+            inset 0 1px 0 rgba(255, 255, 255, 0.36);
+        }
+      }
+      .copy:active:not(:disabled) {
+        transform: translateY(1px);
+      }
+      .copy.copied {
+        background: #1c3d28;
+      }
+      .copy:disabled {
+        cursor: wait;
+      }
+      .reveal {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: grab;
+        touch-action: pan-y;
+        color: var(--ink);
+        z-index: 2;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .reveal:active {
+        cursor: grabbing;
+      }
+      .paper {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        pointer-events: none;
+      }
+      .paper-label {
+        font-family: Georgia, "Songti SC", serif;
+        font-size: 20px;
+        fill: #243326;
+        font-weight: 500;
+        letter-spacing: 0.3px;
+      }
+      .paper-hint {
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+        font-size: 11.5px;
+        font-weight: 500;
+        fill: #47584a;
+      }
+      .paper-number {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 9.5px;
+        font-weight: 600;
+        fill: #646b57;
+        letter-spacing: 2.2px;
+      }
+      .open .reveal {
+        pointer-events: none;
+      }
+      .collapse {
+        position: absolute;
+        top: calc(var(--ticket-height) + 18px);
+        left: 0;
+        right: 0;
+        width: max-content;
+        margin: 14px auto 0;
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid rgba(47, 74, 55, 0.24);
+        border-radius: 999px;
+        min-height: 36px;
+        padding: 6px 16px;
+        background: rgba(255, 254, 249, 0.85);
+        color: #2f4334;
+        font-size: 0.8rem;
+        font-weight: 550;
+        visibility: hidden;
+        box-shadow: 0 2px 8px rgba(34, 48, 36, 0.06);
+        transition:
+          background-color 150ms ease,
+          border-color 150ms ease;
+      }
+      @media (hover: hover) {
+        .collapse:hover {
+          background: #ffffff;
+          border-color: var(--accent);
+        }
+      }
+      .open .collapse {
+        visibility: visible;
+      }
+      .instruction {
+        position: absolute;
+        top: calc(var(--ticket-height) + 18px);
+        left: 0;
+        right: 0;
+        margin: 18px 0 0;
+        font-size: 0.82rem;
+        color: #465549;
+      }
+      .open .instruction {
+        display: none;
+      }
+      .status {
+        font-size: 0.82rem;
+        font-weight: 500;
+        color: #265034;
+        margin: 66px 0 0;
+        min-height: 30px;
+        line-height: 1.55;
+      }
+      .bottom {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: center;
+        border-top: 1px solid rgba(30, 39, 33, 0.1);
+        padding-top: 14px;
+        font-size: 0.74rem;
+        color: var(--muted);
+      }
+      .hint {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .dot {
+        height: 6px;
+        width: 6px;
+        background: var(--accent);
+        border-radius: 50%;
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+      }
+      @media (max-width: 560px) {
+        .page {
+          padding: 20px 18px 22px;
+        }
+        .center {
+          padding: 26px 0 18px;
+        }
+        .top {
+          font-size: 0.72rem;
+          gap: 10px;
+        }
+        h1 {
+          font-size: 1.9rem;
+        }
+        .description {
+          font-size: 0.86rem;
+        }
+        .interaction {
+          margin-top: 22px;
+          --ticket-height: 150px;
+        }
+        .expanded {
+          padding: 16px 18px;
+        }
+        .code-text {
+          font-size: 0.96rem;
+          padding: 9px 10px;
+        }
+        .copy {
+          padding: 10px 13px;
+          min-width: 78px;
+        }
+        .bottom {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 8px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="top">
+        <div class="brand" data-copy="brand">Invite a teammate</div>
+        <span data-copy="preview">Interaction preview</span>
+      </header>
+      <section class="center">
+        <div class="eyebrow" data-copy="eyebrow">A small detail in an invitation flow</div>
+        <h1 data-skill-field="title">{{title}}</h1>
+        <p class="description" data-skill-field="subtitle">{{subtitle}}</p>
+        <div class="steps" aria-label="Steps">
+          <span data-copy="step1">1 · Reveal</span>
+          <b aria-hidden="true">→</b>
+          <span data-copy="step2">2 · Copy</span>
+          <b aria-hidden="true">→</b>
+          <span data-copy="step3">3 · Share</span>
+        </div>
+        <div class="interaction">
+          <div class="ticket-tray">
+            <div class="ticket">
+              <div class="expanded" id="expanded" inert aria-hidden="true">
+                <span class="code-label" data-copy="codeLabel">Your invitation code</span>
+                <div class="code-row">
+                  <span class="code-text" tabindex="0"></span>
+                  <button class="copy" type="button">Copy code</button>
+                </div>
+              </div>
+              <button
+                class="reveal"
+                type="button"
+                aria-expanded="false"
+                aria-controls="expanded"
+                aria-label="Peel back the paper"
+              >
+                <svg
+                  class="paper"
+                  viewBox="0 0 400 160"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient id="paperFace" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#fffef9" />
+                      <stop offset="56%" stop-color="#f6f2e5" />
+                      <stop offset="100%" stop-color="#eae3cf" />
+                    </linearGradient>
+                    <linearGradient id="foilSheen" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55" />
+                      <stop offset="38%" stop-color="#e9d8b0" stop-opacity="0.1" />
+                      <stop offset="68%" stop-color="#ffffff" stop-opacity="0.32" />
+                      <stop offset="100%" stop-color="#bfa266" stop-opacity="0.16" />
+                    </linearGradient>
+                    <linearGradient id="paperBack" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#9e9882" />
+                      <stop offset="22%" stop-color="#e8dfc6" />
+                      <stop offset="58%" stop-color="#fffdf3" />
+                      <stop offset="86%" stop-color="#dfd3b1" />
+                      <stop offset="100%" stop-color="#bba97d" />
+                    </linearGradient>
+                    <linearGradient id="sealGold" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#e5cd94" />
+                      <stop offset="50%" stop-color="#c3a15b" />
+                      <stop offset="100%" stop-color="#9a7838" />
+                    </linearGradient>
+                    <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse">
+                      <path
+                        d="M0 1.5h1.5m2.5 2.5h1.5"
+                        stroke="#7a7156"
+                        stroke-opacity=".11"
+                        stroke-width=".5"
+                      />
+                    </pattern>
+                    <filter id="foldShadow" x="-80%" y="-40%" width="260%" height="190%">
+                      <feDropShadow
+                        dx="8"
+                        dy="9"
+                        stdDeviation="7"
+                        flood-color="#263322"
+                        flood-opacity=".26"
+                      />
+                    </filter>
+                    <clipPath id="paperClip"><path class="paper-clip" /></clipPath>
+                  </defs>
+                  <g clip-path="url(#paperClip)">
+                    <rect width="400" height="160" rx="9" fill="url(#paperFace)" />
+                    <rect width="400" height="160" rx="9" fill="url(#foilSheen)" />
+                    <rect width="400" height="160" rx="9" fill="url(#grain)" />
+                    <!-- Blind-debossed double stationery frame -->
+                    <rect
+                      x="14"
+                      y="14"
+                      width="372"
+                      height="132"
+                      rx="5"
+                      fill="none"
+                      stroke="#cbb88c"
+                      stroke-opacity="0.58"
+                      stroke-width="1"
+                    />
+                    <rect
+                      x="19"
+                      y="19"
+                      width="362"
+                      height="122"
+                      rx="3"
+                      fill="none"
+                      stroke="#d5cfb8"
+                      stroke-dasharray="2 4"
+                      stroke-width="0.9"
+                    />
+                    <!-- Subtle metallic foil monogram seal -->
+                    <g transform="translate(318 80)" opacity="0.88">
+                      <circle
+                        r="24"
+                        fill="url(#sealGold)"
+                        fill-opacity="0.16"
+                        stroke="url(#sealGold)"
+                        stroke-width="1.1"
+                      />
+                      <circle
+                        r="18.5"
+                        fill="none"
+                        stroke="url(#sealGold)"
+                        stroke-dasharray="1.8 2.8"
+                        stroke-width="0.9"
+                      />
+                      <path
+                        d="M0 -9 L2.6 -2.6 L9 0 L2.6 2.6 L0 9 L-2.6 2.6 L-9 0 L-2.6 -2.6 Z"
+                        fill="url(#sealGold)"
+                      />
+                    </g>
+                    <text x="34" y="42" class="paper-number">FOR YOU · 001</text>
+                    <text x="34" y="84" class="paper-label" data-copy="paperTitle">
+                      An invitation for you
+                    </text>
+                    <text x="34" y="114" class="paper-hint" data-copy="paperHint">
+                      Peel from the right edge ←
+                    </text>
+                  </g>
+                  <path
+                    class="paper-fold"
+                    fill="url(#paperBack)"
+                    stroke="#c2b48f"
+                    stroke-width=".75"
+                    filter="url(#foldShadow)"
+                  />
+                  <path
+                    class="paper-crease"
+                    fill="none"
+                    stroke="#fffef7"
+                    stroke-opacity=".9"
+                    stroke-width="1.2"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <p class="instruction" data-copy="instruction">
+            Click the paper, or drag it to the left.
+          </p>
+          <button class="collapse" type="button" data-copy="collapse">Cover the code again</button>
+          <p class="status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+      <footer class="bottom">
+        <span data-copy="footer">For teammate invitations, early access, or member referrals.</span>
+        <span class="hint">
+          <i class="dot"></i>
+          <span data-copy="boundary">Sample code only · no sign-up or verification</span>
+        </span>
+      </footer>
+    </main>
+    <!-- usefulshelf-runtime:start -->
+    <script>
+      // Inlined into each downloadable template: no sibling runtime is required.
+      (() => {
+        "use strict";
+        const dictionary = {};
+        const normalize = (value) => value.replace(/\s+/g, " ").trim();
+        const normalizeLang = (value) => {
+          if (!value) return "";
+          const lower = String(value).trim().toLowerCase();
+          if (lower === "zh" || lower.startsWith("zh-")) return "zh";
+          if (lower === "en" || lower.startsWith("en-")) return "en";
+          return "";
+        };
+        const readQueryLang = () => {
+          try {
+            return normalizeLang(new URLSearchParams(location.search).get("lang"));
+          } catch {
+            return "";
+          }
+        };
+        const resolveLang = () =>
+          readQueryLang() ||
+          normalizeLang(document.documentElement.dataset.skillLang) ||
+          (normalizeLang(document.documentElement.lang) === "zh" ? "zh" : "en");
+
+        let currentLang = resolveLang();
+        let chinese = currentLang === "zh";
+        document.documentElement.lang = chinese ? "zh-CN" : "en";
+
+        const actionZh = { receive: "收款", send: "发送", swap: "兑换" };
+        const flavorZh = {
+          vanilla: "香草",
+          berry: "莓果",
+          matcha: "抹茶",
+          cocoa: "可可",
+          citrus: "柑橘",
+          peach: "蜜桃",
+        };
+        const localizedAttrs = ["aria-label", "placeholder", "title", "data-hint"];
+        const skipSelector =
+          "script,style,pre,code,textarea,[contenteditable],[data-skill-custom-text]";
+        const originalTextNodes = new WeakMap();
+        const originalAttrs = new WeakMap();
+        let originalDocumentTitle = null;
+
+        window.__usefulshelfConfigure = (config) => {
+          const accent = document.documentElement.dataset.skillAccent;
+          return /^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(accent || "")
+            ? { ...config, accent }
+            : config;
+        };
+
+        window.__usefulshelfText = (value) => {
+          if (!chinese || typeof value !== "string") return value;
+          const normalized = normalize(value);
+          if (!normalized) return value;
+          const exact = dictionary[normalized];
+          if (exact !== undefined) return exact;
+          return value
+            .replace(/What is ([^?]+)\?/g, "什么是 $1？")
+            .replace(/(\d+) of 4 memories discovered/g, "已发现 $1 / 4 段回忆")
+            .replace(/PLAYING\s+(\d+)\s*\/\s*(\d+)/g, "正在播放 $1 / $2")
+            .replace(
+              /^(Vanilla|Berry|Matcha|Cocoa|Citrus|Peach)\s*·\s*(\d+)\s+bites?\s+to happiness$/i,
+              (_, flavor, count) =>
+                `${flavorZh[flavor.toLowerCase()] || flavor} · 还有 ${count} 口小快乐`,
+            )
+            .replace(/(\d+)\s+bites?\s+to happiness/g, "还有 $1 口小快乐")
+            .replace(/All gone!\s*(\d+)\s+cookies?\s+enjoyed\./g, "吃完啦！已享用 $1 枚饼干。")
+            .replace(
+              /\bPreview\s+(Receive|Send|Swap)\b/gi,
+              (_, action) => `预览${actionZh[action.toLowerCase()] || action}`,
+            )
+            .replace(
+              /^(Receive|Send|Swap)\s+preview:\s*(\$[\d.,]+)\s*·\s*no transaction sent$/i,
+              (_, action, amount) =>
+                `${actionZh[action.toLowerCase()] || action}预览：${amount} · 未发送真实交易`,
+            )
+            .replace(/(\d+)\s*\/\s*12\s+STICKERS/g, "$1 / 12 张贴纸")
+            .replace(/(\d+)\s+stickers? on your sheet\./g, "画布上有 $1 张贴纸。")
+            .replace(
+              /Landed in column (\d+)\.\s*Try a different launch position\./g,
+              "落在第 $1 列。换个发射位置试试。",
+            )
+            .replace(/Landed in column (\d+)\./g, "落在第 $1 列。")
+            .replace(/Try a different launch position\./g, "换个发射位置试试。")
+            .replace(/Selected sticker rotated to\s*(-?\d+)\s*degrees\./g, "所选贴纸旋转至 $1 度。")
+            .replace(/Selected sticker rotated to/g, "所选贴纸旋转至")
+            .replace(/collection opened\. Pick a shape to add\./g, "集合已展开，选一个图形加入。")
+            .replace(/added to your journal\./g, "已加入咖啡记录。")
+            .replace(/(\d+)\s+wish(?:es)?\s+added to your sky\./g, "$1 个愿望已加入夜空。")
+            .replace(/added to your sky\./g, "已加入夜空。")
+            .replace(/(\d+)\s+little clouds?\s+drifting by\./g, "$1 朵小云正轻轻飘过。")
+            .replace(/(\d+)\s+little clouds?/g, "$1 朵小云")
+            .replace(/drifting by\./g, "正轻轻飘过。")
+            .replace(
+              /Files stay on this device\. Maximum (\d+) MB\./g,
+              "文件留在此设备，最大 $1 MB。",
+            )
+            .replace(
+              /Packed ([\d,]+) bytes\. CRC32 ([0-9a-f]+)\. Download contains the complete file, ready to decode\./gi,
+              "已打包 $1 字节。CRC32 $2。下载文件包含完整内容，可直接解码。",
+            )
+            .replace(/· no transaction sent/g, "· 未发送真实交易");
+        };
+
+        function isCustomDocumentTitle(sourceTitle) {
+          const titleEl = document.querySelector("title");
+          if (titleEl?.hasAttribute("data-skill-custom-text")) return true;
+          const normalizedTitle = normalize(sourceTitle || "");
+          if (!normalizedTitle) return false;
+          for (const element of document.querySelectorAll("[data-skill-custom-text]")) {
+            if (normalize(element.textContent || "") === normalizedTitle) return true;
+          }
+          return false;
+        }
+
+        function applyLanguage(nextLang) {
+          const resolved = normalizeLang(nextLang) || "en";
+          currentLang = resolved;
+          chinese = resolved === "zh";
+          document.documentElement.lang = chinese ? "zh-CN" : "en";
+          if (!document.body) return;
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            if (node.parentElement?.closest(skipSelector)) continue;
+            if (chinese) {
+              const source = originalTextNodes.has(node)
+                ? originalTextNodes.get(node)
+                : node.textContent;
+              const next = window.__usefulshelfText(source);
+              if (next !== source) {
+                if (!originalTextNodes.has(node)) originalTextNodes.set(node, source);
+                if (node.textContent !== next) node.textContent = next;
+              }
+            } else if (originalTextNodes.has(node)) {
+              const source = originalTextNodes.get(node);
+              if (node.textContent !== source) node.textContent = source;
+            }
+          }
+
+          for (const element of document.querySelectorAll(
+            "[aria-label],[placeholder],[title],[data-hint]",
+          )) {
+            if (element.closest("[data-skill-custom-text]")) continue;
+            let saved = originalAttrs.get(element);
+            for (const name of localizedAttrs) {
+              if (!element.hasAttribute(name)) continue;
+              if (chinese) {
+                const source =
+                  saved && Object.prototype.hasOwnProperty.call(saved, name)
+                    ? saved[name]
+                    : element.getAttribute(name);
+                const next = window.__usefulshelfText(source);
+                if (next !== source) {
+                  if (!saved) {
+                    saved = {};
+                    originalAttrs.set(element, saved);
+                  }
+                  if (!Object.prototype.hasOwnProperty.call(saved, name)) {
+                    saved[name] = source;
+                  }
+                  if (element.getAttribute(name) !== next) element.setAttribute(name, next);
+                }
+              } else if (saved && Object.prototype.hasOwnProperty.call(saved, name)) {
+                if (element.getAttribute(name) !== saved[name]) {
+                  element.setAttribute(name, saved[name]);
+                }
+              }
+            }
+          }
+
+          if (!isCustomDocumentTitle(originalDocumentTitle)) {
+            const targetTitle = chinese
+              ? window.__usefulshelfText(originalDocumentTitle)
+              : originalDocumentTitle;
+            if (document.title !== targetTitle) document.title = targetTitle;
+          }
+        }
+
+        window.__usefulshelfSetLang = (lang) => {
+          const resolved = normalizeLang(lang) || "en";
+          if (document.documentElement.dataset.skillLang !== resolved) {
+            document.documentElement.dataset.skillLang = resolved;
+          }
+          applyLanguage(resolved);
+        };
+
+        function boot() {
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+          if (chinese) applyLanguage("zh");
+
+          let langObserver;
+          if (typeof MutationObserver === "function") {
+            langObserver = new MutationObserver(() => {
+              const next =
+                normalizeLang(document.documentElement.dataset.skillLang) || resolveLang();
+              if (next !== currentLang) applyLanguage(next);
+            });
+            langObserver.observe(document.documentElement, {
+              attributes: true,
+              attributeFilter: ["data-skill-lang"],
+            });
+            window.addEventListener("pagehide", () => langObserver.disconnect(), { once: true });
+          }
+
+          if (parent === window) return;
+          // Freeze viewport-based demo heights before measuring, avoiding vh feedback
+          // when the parent grows the iframe. Intentional inner demo scrollers remain.
+          const initialHeight = Math.max(360, Math.min(760, innerHeight));
+          function fixRules(rules) {
+            for (const rule of rules) {
+              if (rule.cssRules) fixRules(rule.cssRules);
+              if (!rule.style) continue;
+              if (/v[hbs]/.test(rule.style.minHeight))
+                rule.style.setProperty("min-height", "0", "important");
+              if (/v[hbs]/.test(rule.style.height))
+                rule.style.setProperty("height", `${initialHeight}px`, "important");
+            }
+          }
+          for (const sheet of document.styleSheets) {
+            try {
+              fixRules(sheet.cssRules);
+            } catch {
+              /* Same-file styles are sufficient. */
+            }
+          }
+          for (const element of [document.documentElement, document.body]) {
+            element.style.setProperty("height", "auto", "important");
+            element.style.setProperty("min-height", "0", "important");
+          }
+          document.documentElement.style.overflowX = "clip";
+          let frame = 0,
+            lastHeight = 0;
+          const measure = () => {
+            frame = 0;
+            const height = Math.ceil(
+              Math.max(document.body.scrollHeight, document.body.getBoundingClientRect().height),
+            );
+            if (height > 0 && height <= 20000 && height !== lastHeight) {
+              lastHeight = height;
+              parent.postMessage({ type: "usefulshelf:resize", height }, "*");
+            }
+          };
+          const schedule = () => {
+            if (!frame) frame = requestAnimationFrame(measure);
+          };
+          const observer = new ResizeObserver(schedule);
+          observer.observe(document.body);
+          window.addEventListener("resize", schedule);
+          const onMessage = (event) => {
+            if (event.source === parent && event.data?.type === "usefulshelf:measure") {
+              // The first resize may precede parent hydration. A measurement request
+              // must acknowledge even an unchanged height, so that message is recovered.
+              lastHeight = 0;
+              schedule();
+            }
+          };
+          window.addEventListener("message", onMessage);
+          document.fonts?.ready.then(schedule);
+          window.addEventListener(
+            "pagehide",
+            () => {
+              observer.disconnect();
+              cancelAnimationFrame(frame);
+              window.removeEventListener("resize", schedule);
+              window.removeEventListener("message", onMessage);
+            },
+            { once: true },
+          );
+          schedule();
+        }
+        if (document.readyState === "loading")
+          document.addEventListener("DOMContentLoaded", boot, { once: true });
+        else boot();
+      })();
+    </script>
+    <!-- usefulshelf-runtime:end -->
+    <script>
+      const config = window.__usefulshelfConfigure({{config}});
+      const messages = {
+        zh: {
+          brand: "邀请你的伙伴",
+          preview: "交互效果预览",
+          eyebrow: "邀请流程中的一个小细节",
+          title: "邀请码揭纸动效",
+          subtitle: "邀请码藏在纸片下面。从右侧轻轻揭起，让纸沿着折边卷开，露出留给伙伴的邀请。",
+          step1: "1 · 揭开纸片",
+          step2: "2 · 复制代码",
+          step3: "3 · 分享给伙伴",
+          steps: "操作步骤",
+          reveal: "揭开覆盖纸",
+          collapse: "重新盖上纸片",
+          paperTitle: "一份给你的邀请",
+          paperHint: "从右侧揭开纸片 ←",
+          instruction: "点击纸片，或按住向左拖动。",
+          copy: "复制代码",
+          copying: "正在复制…",
+          copied: "已复制 ✓",
+          success: "邀请码已复制，可以粘贴到消息中分享。",
+          manual: "未能自动复制。已选中邀请码，请使用设备的“复制”命令。",
+          unselected: "未能自动复制。请长按或选中上方邀请码后手动复制。",
+          footer: "适用于团队邀请、内测邀请或会员推荐。",
+          boundary: "示例代码 · 不注册、不验证身份",
+          codeLabel: "你的邀请码",
+        },
+        en: {
+          brand: "Invite a teammate",
+          preview: "Interaction preview",
+          eyebrow: "A small detail in an invitation flow",
+          title: "Peel to reveal an invite code",
+          subtitle:
+            "An invitation waits beneath a sheet of paper. Lift the right edge and peel it back to uncover the code.",
+          step1: "1 · Peel",
+          step2: "2 · Copy",
+          step3: "3 · Share",
+          steps: "Steps",
+          reveal: "Peel back the paper",
+          collapse: "Cover the code again",
+          paperTitle: "An invitation for you",
+          paperHint: "Peel from the right edge ←",
+          instruction: "Click the paper, or drag it to the left.",
+          copy: "Copy code",
+          copying: "Copying…",
+          copied: "Copied ✓",
+          success: "Invitation code copied. Paste it into a message to share.",
+          manual:
+            "Automatic copy was unavailable. The code is selected; use your device’s Copy command.",
+          unselected:
+            "Automatic copy was unavailable. Select or long-press the code above to copy it manually.",
+          footer: "For teammate invitations, early access, or member referrals.",
+          boundary: "Sample code only · no sign-up or verification",
+          codeLabel: "Your invitation code",
+        },
+      };
+      const resolvedLang =
+          new URLSearchParams(location.search).get("lang") ||
+          document.documentElement.dataset.skillLang ||
+          (/^zh/i.test(document.documentElement.lang) ? "zh" : "en"),
+        lang = resolvedLang === "zh" ? "zh" : "en",
+        text = messages[lang];
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document
+        .querySelectorAll("[data-copy]")
+        .forEach((el) => (el.textContent = text[el.dataset.copy]));
+      document.querySelector("h1").textContent = config.customTitle ? config.title : text.title;
+      document.querySelector(".description").textContent = config.customSubtitle
+        ? config.subtitle
+        : text.subtitle;
+      document.title = document.querySelector("h1").textContent;
+      document.querySelector(".steps").setAttribute("aria-label", text.steps);
+      const widget = document.querySelector(".interaction"),
+        reveal = document.querySelector(".reveal"),
+        expanded = document.querySelector(".expanded"),
+        collapse = document.querySelector(".collapse"),
+        copy = document.querySelector(".copy"),
+        code = document.querySelector(".code-text"),
+        status = document.querySelector(".status");
+      let open = false,
+        copyRun = 0,
+        pending = null;
+      code.textContent = config.code;
+      code.setAttribute("aria-label", text.codeLabel);
+      copy.textContent = text.copy;
+      function cancelPending() {
+        if (!pending) return;
+        clearTimeout(pending.timeout);
+        pending = null;
+      }
+      reveal.setAttribute("aria-label", text.reveal);
+      const clip = document.querySelector(".paper-clip"),
+        fold = document.querySelector(".paper-fold"),
+        crease = document.querySelector(".paper-crease");
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+      let progress = 0,
+        animation = 0,
+        gesture = null,
+        suppressClick = false;
+      function drawPaper(value) {
+        progress = value;
+        // The code never moves: only the opaque sheet and its curled reverse side do.
+        const x = 378 - 414 * value,
+          curl = 22 + Math.sin(Math.PI * value) * 55,
+          lift = 5 + Math.sin(Math.PI * value) * 23;
+        clip.setAttribute("d", `M0 0H${Math.max(0, x)}Q${x - 7} 80 ${Math.max(0, x)} 160H0Z`);
+        fold.setAttribute(
+          "d",
+          `M${x} 0 C${x + curl * 0.35} ${-lift},${x + curl * 0.85} ${-lift},${x + curl} ${-lift * 0.35} C${x + curl - 10} 45,${x + curl - 10} 113,${x + curl} ${160 - lift * 0.35} C${x + curl * 0.65} ${160 - lift},${x + curl * 0.3} ${160 - lift},${x} 160 Q${x - 7} 80,${x} 0Z`,
+        );
+        crease.setAttribute("d", `M${x} 0Q${x - 7} 80 ${x} 160`);
+      }
+      function animatePaper(target) {
+        cancelAnimationFrame(animation);
+        if (reduced.matches) {
+          drawPaper(target);
+          return;
+        }
+        const from = progress,
+          start = performance.now(),
+          duration = 650 * Math.max(0.35, Math.abs(target - from));
+        const tick = (now) => {
+          const elapsed = Math.min(1, (now - start) / duration),
+            ease = 1 - Math.pow(1 - elapsed, 3);
+          drawPaper(from + (target - from) * ease);
+          if (elapsed < 1) animation = requestAnimationFrame(tick);
+        };
+        animation = requestAnimationFrame(tick);
+      }
+      function setOpen(value) {
+        open = value;
+        copyRun++;
+        cancelPending();
+        widget.classList.toggle("open", value);
+        reveal.inert = value;
+        expanded.inert = !value;
+        expanded.setAttribute("aria-hidden", String(!value));
+        reveal.setAttribute("aria-expanded", String(value));
+        collapse.inert = !value;
+        animatePaper(value ? 1 : 0);
+        (value ? copy : reveal).focus({ preventScroll: true });
+        status.textContent = "";
+        copy.textContent = text.copy;
+        copy.classList.remove("copied");
+        copy.disabled = false;
+      }
+      reveal.addEventListener("click", (event) => {
+        const ignore = suppressClick && event.detail > 0;
+        suppressClick = false;
+        if (!ignore) setOpen(true);
+      });
+      reveal.addEventListener("pointerdown", (event) => {
+        if (event.button !== 0 || open) return;
+        cancelAnimationFrame(animation);
+        suppressClick = false;
+        gesture = { id: event.pointerId, x: event.clientX, from: progress, dragged: false };
+        reveal.setPointerCapture(event.pointerId);
+      });
+      reveal.addEventListener("pointermove", (event) => {
+        if (!gesture || event.pointerId !== gesture.id) return;
+        const delta = gesture.x - event.clientX;
+        if (Math.abs(delta) > 6) gesture.dragged = true;
+        if (gesture.dragged)
+          drawPaper(Math.max(0, Math.min(1, gesture.from + delta / reveal.clientWidth)));
+      });
+      function endGesture(event, cancelled) {
+        if (!gesture || event.pointerId !== gesture.id) return;
+        const dragged = gesture.dragged;
+        gesture = null;
+        if (reveal.hasPointerCapture(event.pointerId))
+          reveal.releasePointerCapture(event.pointerId);
+        if (dragged) {
+          suppressClick = true;
+          setOpen(!cancelled && progress >= 0.38);
+        } else if (cancelled) animatePaper(0);
+      }
+      reveal.addEventListener("pointerup", (event) => endGesture(event, false));
+      reveal.addEventListener("pointercancel", (event) => endGesture(event, true));
+      reveal.addEventListener("lostpointercapture", (event) => {
+        if (gesture) endGesture(event, true);
+      });
+      collapse.addEventListener("click", () => setOpen(false));
+      widget.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && (open || gesture)) {
+          event.preventDefault();
+          gesture = null;
+          setOpen(false);
+        }
+      });
+      collapse.inert = true;
+      drawPaper(0);
+      function selectCode() {
+        try {
+          code.focus();
+          const selection = window.getSelection(),
+            range = document.createRange();
+          range.selectNodeContents(code);
+          selection.removeAllRanges();
+          selection.addRange(range);
+          return selection.toString() === config.code;
+        } catch {
+          return false;
+        }
+      }
+      function finish(run, ok) {
+        if (run !== copyRun || !open) return;
+        copy.disabled = false;
+        copy.textContent = ok ? text.copied : text.copy;
+        copy.classList.toggle("copied", ok);
+        status.textContent = ok ? text.success : selectCode() ? text.manual : text.unselected;
+      }
+      function legacyCopy() {
+        const input = document.createElement("textarea");
+        input.value = config.code;
+        input.setAttribute("readonly", "");
+        input.style.cssText =
+          "position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none";
+        document.body.append(input);
+        let ok = false;
+        try {
+          input.select();
+          ok = document.execCommand("copy") === true;
+        } catch {
+        } finally {
+          input.remove();
+          copy.focus();
+        }
+        return ok;
+      }
+      window.addEventListener("message", (event) => {
+        if (event.source !== window.parent || !pending) return;
+        const result = event.data;
+        if (
+          !result ||
+          result.type !== "usefulshelf:copy-result" ||
+          result.requestId !== pending.id ||
+          typeof result.ok !== "boolean"
+        )
+          return;
+        const run = pending.run;
+        cancelPending();
+        finish(run, result.ok);
+      });
+      copy.addEventListener("click", () => {
+        const run = ++copyRun;
+        cancelPending();
+        copy.disabled = true;
+        copy.textContent = text.copying;
+        copy.classList.remove("copied");
+        status.textContent = "";
+        if (window.parent !== window) {
+          const id =
+            "invite-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+          pending = {
+            id,
+            run,
+            timeout: setTimeout(() => {
+              if (pending?.id === id) {
+                cancelPending();
+                finish(run, false);
+              }
+            }, 2000),
+          };
+          window.parent.postMessage(
+            { type: "usefulshelf:copy", requestId: id, text: config.code },
+            "*",
+          );
+          return;
+        }
+        let modern;
+        try {
+          modern = navigator.clipboard?.writeText(config.code);
+        } catch {}
+        const legacy = legacyCopy();
+        if (legacy) {
+          finish(run, true);
+          if (modern && typeof modern.catch === "function") modern.catch(() => {});
+          return;
+        }
+        if (modern && typeof modern.then === "function") {
+          let settled = false;
+          const timeout = setTimeout(() => {
+            settled = true;
+            finish(run, false);
+          }, 2000);
+          modern.then(
+            () => {
+              if (settled) return;
+              clearTimeout(timeout);
+              finish(run, true);
+            },
+            () => {
+              if (settled) return;
+              clearTimeout(timeout);
+              finish(run, false);
+            },
+          );
+        } else finish(run, false);
+      });
+    </script>
+    <script>
+      if (window.parent !== window) {
+        let previousHeight = 0;
+        const reportHeight = () => {
+          const height = Math.ceil(document.body.getBoundingClientRect().height);
+          if (height !== previousHeight) {
+            previousHeight = height;
+            window.parent.postMessage({ type: "usefulshelf:resize", height }, "*");
+          }
+        };
+        window.addEventListener("message", (event) => {
+          if (event.source === window.parent && event.data?.type === "usefulshelf:measure") {
+            previousHeight = 0;
+            reportHeight();
+          }
+        });
+        new ResizeObserver(reportHeight).observe(document.body);
+        requestAnimationFrame(reportHeight);
+      }
+    </script>
+  </body>
+</html>

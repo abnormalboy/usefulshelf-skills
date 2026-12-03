@@ -1,0 +1,1319 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title data-skill-field="title">{{title}}</title>
+    <style>
+      :root {
+        --bg: {{bg}};
+        --accent: {{accent}};
+        --ink: #381e1a;
+        --muted: #5e4f47;
+        --porcelain: #fcf9f4;
+        --rim: #e4dacd;
+        --spread: 89px;
+        --size: 72px;
+        --ease: cubic-bezier(0.24, 1.18, 0.38, 1);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family:
+          -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Segoe UI",
+          sans-serif;
+        position: relative;
+        overflow-x: clip;
+      }
+      /* Warm Kyoto ceramic-ivory washi studio wash */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background-image:
+          radial-gradient(
+            ellipse 70% 62% at 72% 45%,
+            rgba(255, 253, 248, 0.78) 0%,
+            rgba(255, 250, 242, 0.2) 55%,
+            transparent 78%
+          ),
+          radial-gradient(circle 440px at 18% 20%, rgba(255, 252, 245, 0.56) 0%, transparent 70%),
+          repeating-linear-gradient(
+            0deg,
+            rgba(90, 56, 42, 0.016) 0px,
+            rgba(90, 56, 42, 0.016) 1px,
+            transparent 1px,
+            transparent 7px
+          );
+      }
+      button,
+      input {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 3px solid color-mix(in srgb, var(--accent) 80%, #c96f4b);
+        outline-offset: 4px;
+      }
+      .layout {
+        position: relative;
+        z-index: 1;
+        max-width: 1120px;
+        min-height: 100svh;
+        margin: 0 auto;
+        padding: 36px 48px;
+        display: flex;
+        gap: 72px;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .intro {
+        max-width: 440px;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.72rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: #63453f;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+      }
+      h1 {
+        font-family: Georgia, "Songti SC", "STSong", "Noto Serif SC", "Times New Roman", serif;
+        font-size: clamp(2.5rem, 5vw, 3.9rem);
+        font-weight: 400;
+        line-height: 1.05;
+        letter-spacing: -0.04em;
+        color: var(--accent);
+        margin: 20px 0 18px;
+        text-wrap: balance;
+      }
+      .intro p {
+        color: var(--muted);
+        font-size: 0.94rem;
+        line-height: 1.72;
+        max-width: 38ch;
+        margin: 0;
+        text-wrap: pretty;
+      }
+      /* Zero CJK orphan wraps: balances "把日常的小仪式，" / "留在这里。" into 2 clean lines */
+      :lang(zh) h1 {
+        font-size: clamp(2.1rem, 3.8vw, 3.05rem);
+        line-height: 1.2;
+        letter-spacing: -0.015em;
+        max-width: 8.2em;
+        text-wrap: initial;
+      }
+      :lang(zh) .intro p {
+        max-width: 24em;
+        text-wrap: pretty;
+      }
+      .note {
+        margin-top: 38px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--muted);
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .note::before {
+        content: "";
+        height: 1.5px;
+        width: 32px;
+        background: color-mix(in srgb, var(--accent) 45%, #c5b4a8);
+      }
+      /* Elevated Kyoto Porcelain Journal Card */
+      .journal-frame {
+        flex: none;
+        padding: 6px;
+        border-radius: 32px;
+        background: linear-gradient(
+          155deg,
+          rgba(255, 255, 255, 0.92) 0%,
+          rgba(226, 216, 202, 0.56) 100%
+        );
+        box-shadow:
+          0 32px 64px -20px rgba(72, 42, 28, 0.2),
+          0 10px 24px -8px rgba(72, 42, 28, 0.08),
+          inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      }
+      .journal {
+        position: relative;
+        width: 426px;
+        max-width: calc(100vw - 44px);
+        height: 576px;
+        border: 1px solid var(--rim);
+        border-radius: 26px;
+        background: linear-gradient(180deg, #fffdfa 0%, var(--porcelain) 55%, #f5efe6 100%);
+        box-shadow: inset 0 1px 0 #ffffff;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .journal-head {
+        padding: 22px 26px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(100, 45, 43, 0.09);
+      }
+      .journal-head strong {
+        font-family: Georgia, "Songti SC", serif;
+        font-size: 1.32rem;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        color: var(--accent);
+      }
+      .reset {
+        border: 1px solid rgba(100, 45, 43, 0.2);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.72);
+        color: #543e37;
+        font-size: 0.76rem;
+        font-weight: 550;
+        min-height: 34px;
+        padding: 6px 13px;
+        transition:
+          background-color 160ms ease,
+          border-color 160ms ease;
+      }
+      @media (hover: hover) {
+        .reset:hover:not(:disabled) {
+          background: #ffffff;
+          border-color: var(--accent);
+          color: var(--accent);
+        }
+      }
+      .reset:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .journal-body {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+        overscroll-behavior: contain;
+        padding: 12px 26px 8px;
+      }
+      .empty {
+        padding: 28px 8px 10px;
+        text-align: center;
+      }
+      .empty-art {
+        width: 118px;
+        height: 108px;
+        margin: 0 auto 12px;
+        display: block;
+      }
+      .empty h2 {
+        font-family: Georgia, "Songti SC", serif;
+        font-size: 1.55rem;
+        letter-spacing: -0.025em;
+        font-weight: 500;
+        margin: 0 0 8px;
+        color: var(--accent);
+      }
+      .empty p {
+        font-size: 0.84rem;
+        line-height: 1.6;
+        color: var(--muted);
+        max-width: 26ch;
+        margin: 0 auto;
+        text-wrap: pretty;
+      }
+      .collection {
+        list-style: none;
+        margin: 0;
+        padding: 4px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .collection li {
+        display: flex;
+        gap: 13px;
+        align-items: center;
+        padding: 12px 14px;
+        border-radius: 16px;
+        background: #ffffff;
+        border: 1px solid rgba(100, 45, 43, 0.1);
+        box-shadow: 0 4px 12px -6px rgba(72, 42, 28, 0.12);
+      }
+      .item-icon {
+        flex: none;
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(145deg, #f6ece2 0%, #eadac9 100%);
+        color: var(--accent);
+        border-radius: 12px;
+        border: 1px solid rgba(100, 45, 43, 0.12);
+      }
+      .item-icon svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .item-copy {
+        min-width: 0;
+        flex: 1;
+      }
+      .item-copy strong {
+        font-size: 0.88rem;
+        font-weight: 600;
+        display: block;
+        color: var(--ink);
+        overflow-wrap: anywhere;
+      }
+      .item-copy small {
+        display: block;
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-top: 3px;
+        overflow-wrap: anywhere;
+      }
+      .remove {
+        margin-left: auto;
+        border: 0;
+        background: rgba(100, 45, 43, 0.06);
+        color: #5a423a;
+        border-radius: 50%;
+        width: 32px;
+        height: 32px;
+        display: grid;
+        place-items: center;
+        font-size: 1.1rem;
+      }
+      @media (hover: hover) {
+        .remove:hover {
+          background: rgba(100, 45, 43, 0.14);
+          color: var(--accent);
+        }
+      }
+      /* Glossy Espresso-Mahogany SVG Metaball Dock */
+      .menu-area {
+        padding: 4px 18px 14px;
+        text-align: center;
+        flex: none;
+      }
+      .menu {
+        height: 112px;
+        width: 320px;
+        max-width: 100%;
+        margin: 0 auto;
+        position: relative;
+      }
+      .menu::before {
+        content: "";
+        position: absolute;
+        left: 22px;
+        right: 22px;
+        top: 50%;
+        height: 82px;
+        transform: translateY(-50%);
+        border-radius: 999px;
+        background: linear-gradient(
+          180deg,
+          rgba(96, 52, 42, 0.06) 0%,
+          rgba(255, 255, 255, 0.48) 100%
+        );
+        border: 1px solid rgba(100, 45, 43, 0.08);
+        box-shadow: inset 0 2px 6px rgba(72, 42, 28, 0.07);
+        pointer-events: none;
+      }
+      .goo {
+        position: absolute;
+        inset: 0;
+        filter: url(#liquid-filter);
+        pointer-events: none;
+      }
+      .blob,
+      .hit {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: var(--size);
+        height: var(--size);
+        margin: calc(var(--size) / -2);
+        border-radius: 50%;
+      }
+      .blob {
+        background: var(--accent);
+        transition: transform 0.52s var(--ease);
+      }
+      .blob.left,
+      .blob.right {
+        transform: scale(0.6);
+      }
+      .menu.open .blob.left {
+        transform: translateX(calc(-1 * var(--spread)));
+      }
+      .menu.open .blob.right {
+        transform: translateX(var(--spread));
+      }
+      .menu.open[data-hover="left"] .blob.left {
+        transform: translateX(calc(-1 * var(--spread) + 8px)) scale(1.07);
+      }
+      .menu.open[data-hover="left"] .blob.center {
+        transform: translateX(-9px) scale(1.05);
+      }
+      .menu.open[data-hover="right"] .blob.right {
+        transform: translateX(calc(var(--spread) - 8px)) scale(1.07);
+      }
+      .menu.open[data-hover="right"] .blob.center {
+        transform: translateX(9px) scale(1.05);
+      }
+      .menu.open[data-hover="center"] .blob.left {
+        transform: translateX(calc(-1 * var(--spread) + 6px));
+      }
+      .menu.open[data-hover="center"] .blob.right {
+        transform: translateX(calc(var(--spread) - 6px));
+      }
+      .menu.open[data-hover="center"] .blob.center {
+        transform: scale(1.08);
+      }
+      .hit {
+        border: 0;
+        background: transparent;
+        color: #fff6ec;
+        display: grid;
+        place-items: center;
+        padding: 0;
+        z-index: 2;
+        transition:
+          transform 0.52s var(--ease),
+          opacity 0.16s ease;
+      }
+      /* Crisp espresso top specular gloss above the SVG gooey layer */
+      .hit::before {
+        content: "";
+        position: absolute;
+        inset: 4px 8px 34px;
+        border-radius: 50%;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 246, 236, 0.28) 0%,
+          rgba(255, 246, 236, 0) 100%
+        );
+        pointer-events: none;
+      }
+      .hit svg {
+        position: relative;
+        z-index: 1;
+        height: 27px;
+        width: 27px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .hit.side {
+        opacity: 0;
+        visibility: hidden;
+      }
+      .menu.open .hit.side {
+        opacity: 1;
+        visibility: visible;
+        transition:
+          transform 0.52s var(--ease),
+          opacity 0.22s 0.12s ease;
+      }
+      .menu.open .hit.left {
+        transform: translateX(calc(-1 * var(--spread)));
+      }
+      .menu.open .hit.right {
+        transform: translateX(var(--spread));
+      }
+      .hub svg {
+        width: 24px;
+        height: 24px;
+        stroke-width: 2;
+        transition: transform 0.45s var(--ease);
+      }
+      .menu.open .hub svg {
+        transform: rotate(45deg);
+      }
+      .menu-labels {
+        display: flex;
+        justify-content: center;
+        gap: 0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.68rem;
+        font-weight: 600;
+        color: #554239;
+        letter-spacing: 0.05em;
+        min-height: 18px;
+        margin-top: 2px;
+      }
+      .menu-labels span {
+        width: 92px;
+        white-space: nowrap;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+      .menu-labels.open span {
+        opacity: 1;
+      }
+      .menu-labels span:nth-child(2) {
+        opacity: 1;
+      }
+      .status {
+        font-size: 0.76rem;
+        color: var(--muted);
+        text-align: center;
+        min-height: 18px;
+        line-height: 1.5;
+        margin: 0 18px 14px;
+      }
+      dialog {
+        border: 1px solid var(--rim);
+        border-radius: 26px;
+        width: min(370px, calc(100vw - 32px));
+        padding: 26px;
+        color: var(--ink);
+        background: #fffdf9;
+        box-shadow: 0 28px 70px rgba(49, 21, 14, 0.22);
+        overscroll-behavior: contain;
+      }
+      dialog::backdrop {
+        background: rgba(56, 35, 25, 0.42);
+        backdrop-filter: blur(5px);
+      }
+      dialog h2 {
+        font-family: Georgia, "Songti SC", serif;
+        letter-spacing: -0.025em;
+        font-size: 1.65rem;
+        font-weight: 500;
+        color: var(--accent);
+        margin: 10px 0 18px;
+      }
+      .close {
+        float: right;
+        border: 1px solid rgba(100, 45, 43, 0.14);
+        background: #f5ece2;
+        border-radius: 50%;
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        color: var(--accent);
+        font-size: 1.1rem;
+      }
+      label {
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--ink);
+        margin: 14px 0 7px;
+      }
+      input {
+        width: 100%;
+        border: 1.5px solid #d5c5b8;
+        border-radius: 12px;
+        padding: 12px 14px;
+        background: #fffdf9;
+        color: var(--ink);
+        font-size: 1rem;
+      }
+      .save {
+        width: 100%;
+        border: 0;
+        border-radius: 13px;
+        background: var(--accent);
+        background-image: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.14) 0%,
+          rgba(0, 0, 0, 0.12) 100%
+        );
+        color: #fff6ec;
+        font-size: 0.9rem;
+        font-weight: 600;
+        min-height: 46px;
+        padding: 12px 16px;
+        margin-top: 20px;
+        box-shadow: 0 10px 20px -6px color-mix(in srgb, var(--accent) 45%, rgba(45, 18, 12, 0.35));
+      }
+      .dialog-note {
+        font-size: 0.74rem;
+        color: var(--muted);
+        margin: 13px 0 0;
+        line-height: 1.5;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 840px) {
+        .layout {
+          flex-direction: column;
+          padding: 24px 18px 28px;
+          gap: 24px;
+        }
+        .intro {
+          max-width: 430px;
+          width: 100%;
+        }
+        h1 {
+          font-size: 2.2rem;
+          margin: 14px 0 12px;
+        }
+        :lang(zh) h1 {
+          font-size: 2rem;
+        }
+        .intro p {
+          font-size: 0.88rem;
+          max-width: 38ch;
+        }
+        .note {
+          display: none;
+        }
+        .journal {
+          height: 536px;
+        }
+        .empty {
+          padding-top: 18px;
+        }
+      }
+      @media (max-width: 360px) {
+        :root {
+          --size: 64px;
+          --spread: 78px;
+        }
+        .journal-head {
+          padding: 18px 20px;
+        }
+        .journal-body {
+          padding-left: 20px;
+          padding-right: 20px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+        .goo {
+          filter: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="layout">
+      <header class="intro">
+        <div class="eyebrow">Made for everyday rituals</div>
+        <h1 data-skill-field="title">{{title}}</h1>
+        <p data-skill-field="subtitle">{{subtitle}}</p>
+        <div class="note">A little movement. A richer moment.</div>
+      </header>
+      <div class="journal-frame">
+        <section class="journal" aria-label="Coffee journal demo">
+          <header class="journal-head">
+            <strong>Daily grounds</strong>
+            <button class="reset" type="button" disabled>Clear journal</button>
+          </header>
+          <div class="journal-body">
+            <div class="empty">
+              <!-- Bespoke Kyoto pour-over coffee & botanical cherry sprig vignette -->
+              <svg class="empty-art" viewBox="0 0 132 118" fill="none" aria-hidden="true">
+                <!-- Soft ceramic saucer wash -->
+                <ellipse cx="66" cy="100" rx="46" ry="8" fill="var(--accent)" fill-opacity="0.08" />
+                <line
+                  x1="24"
+                  y1="100"
+                  x2="108"
+                  y2="100"
+                  stroke="var(--accent)"
+                  stroke-opacity="0.28"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                />
+                <!-- Botanical coffee branch on left -->
+                <path
+                  d="M22 92 C20 72 28 54 42 42"
+                  stroke="#9d7754"
+                  stroke-width="1.35"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M24 72 C13 68 11 58 21 55 C26 60 27 66 24 72 Z"
+                  fill="#9d7754"
+                  fill-opacity="0.2"
+                  stroke="#8b6545"
+                  stroke-width="1.2"
+                />
+                <path
+                  d="M31 56 C27 46 34 38 43 43 C42 50 37 55 31 56 Z"
+                  fill="#9d7754"
+                  fill-opacity="0.2"
+                  stroke="#8b6545"
+                  stroke-width="1.2"
+                />
+                <circle cx="28" cy="79" r="3" fill="var(--accent)" fill-opacity="0.72" />
+                <circle cx="33" cy="83" r="2.6" fill="#b77952" />
+                <!-- Glass range server & amber coffee pool -->
+                <path
+                  d="M46 66 H86 L92 94 C93 97 90 100 86 100 H46 C42 100 39 97 40 94 L46 66 Z"
+                  fill="#fffaf3"
+                  stroke="var(--accent)"
+                  stroke-width="1.65"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M43 82 C54 79 78 85 89 82 L91 93 C92 97 89 99 85 99 H47 C43 99 40 97 41 93 L43 82 Z"
+                  fill="var(--accent)"
+                  fill-opacity="0.18"
+                />
+                <path
+                  d="M87 72 H95 C100 72 103 76 102 82 C101 87 96 90 90 90"
+                  stroke="var(--accent)"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                />
+                <!-- Ribbed ceramic V60 dripper -->
+                <path
+                  d="M43 40 H89 L74 66 H58 L43 40 Z"
+                  fill="#fffdf9"
+                  stroke="var(--accent)"
+                  stroke-width="1.65"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M53 44 L61 63 M66 42 V64 M79 44 L71 63"
+                  stroke="#b58d67"
+                  stroke-width="1.1"
+                  stroke-linecap="round"
+                  opacity="0.65"
+                />
+                <path
+                  d="M41 66 H91"
+                  stroke="var(--accent)"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <!-- Delicate rising aroma steam -->
+                <path
+                  d="M57 32 C53 26 61 21 57 14"
+                  stroke="#a67c57"
+                  stroke-width="1.35"
+                  stroke-linecap="round"
+                  opacity="0.75"
+                />
+                <path
+                  d="M67 30 C63 23 71 18 67 10"
+                  stroke="var(--accent)"
+                  stroke-width="1.35"
+                  stroke-linecap="round"
+                  opacity="0.55"
+                />
+                <path
+                  d="M77 32 C73 26 81 21 77 14"
+                  stroke="#a67c57"
+                  stroke-width="1.35"
+                  stroke-linecap="round"
+                  opacity="0.75"
+                />
+              </svg>
+              <h2>No coffees yet</h2>
+              <p>Every good collection starts with a first cup.</p>
+            </div>
+            <ul class="collection" aria-label="Journal entries"></ul>
+          </div>
+          <div class="menu-area">
+            <div class="menu" role="group" aria-label="Add to journal">
+              <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+                <defs>
+                  <filter
+                    id="liquid-filter"
+                    x="-50%"
+                    y="-50%"
+                    width="200%"
+                    height="200%"
+                    color-interpolation-filters="sRGB"
+                  >
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur" />
+                    <feColorMatrix
+                      in="blur"
+                      type="matrix"
+                      values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"
+                    />
+                    <feComposite in="SourceGraphic" operator="over" />
+                  </filter>
+                </defs>
+              </svg>
+              <div class="goo" aria-hidden="true">
+                <i class="blob left"></i>
+                <i class="blob center"></i>
+                <i class="blob right"></i>
+              </div>
+              <button
+                type="button"
+                class="hit side left"
+                data-side="left"
+                aria-label="Add beans"
+                inert
+              >
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <ellipse cx="13" cy="18" rx="7" ry="11" transform="rotate(-30 13 18)" />
+                  <path d="M8 11c5 3 2 9 9 14M20 6a7 11 28 0 1 6 18M22 7c-2 6 3 8 0 13" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="hit hub"
+                data-side="center"
+                aria-label="Open journal actions"
+                aria-expanded="false"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" /></svg>
+              </button>
+              <button
+                type="button"
+                class="hit side right"
+                data-side="right"
+                aria-label="Log a cup"
+                inert
+              >
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <path
+                    d="M6 13h17v7a8 8 0 0 1-17 0v-7Zm17 2h2a4 4 0 0 1 0 8h-3M5 29h21M11 4c-3 3.5 3 3.5 0 7m7-7c-3 3.5 3 3.5 0 7"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div class="menu-labels" aria-hidden="true">
+              <span>ADD BEANS</span>
+              <span class="center-label">ADD A MEMORY</span>
+              <span>LOG A CUP</span>
+            </div>
+          </div>
+          <p class="status" role="status" aria-live="polite">
+            Your journal lives in this preview only.
+          </p>
+        </section>
+      </div>
+    </main>
+    <dialog aria-labelledby="dialog-title">
+      <button type="button" class="close" aria-label="Close dialog">×</button>
+      <div class="eyebrow">A new entry</div>
+      <h2 id="dialog-title">Log a cup</h2>
+      <form>
+        <label for="coffee">Coffee name</label>
+        <input id="coffee" required maxlength="60" placeholder="e.g. Sunday flat white" />
+        <label for="notes">A short note (optional)</label>
+        <input id="notes" maxlength="100" placeholder="Chocolate, hazelnut, a slow morning" />
+        <button class="save" type="submit">Save to journal</button>
+        <p class="dialog-note">Stored in memory for this preview. Refreshing clears entries.</p>
+      </form>
+    </dialog>
+    <!-- usefulshelf-runtime:start -->
+    <script>
+      // Inlined into each downloadable template: no sibling runtime is required.
+      (() => {
+        "use strict";
+        const dictionary = {
+          "A little movement. A richer moment.": "一点动作，留住一个时刻。",
+          "A new entry": "新增记录",
+          "A quiet home for your favorite coffees. Open the liquid menu to add beans or remember a cup.":
+            "展开液态菜单，记一款豆子，或留住一杯好咖啡。",
+          "A short note (optional)": "简短备注（选填）",
+          "ADD A MEMORY": "留下记忆",
+          "ADD BEANS": "添加咖啡豆",
+          Add: "添加",
+          "Add beans": "记一款豆子",
+          "Add to journal": "添加记录",
+          "Add your beans": "记下喜欢的豆子",
+          Beans: "豆子",
+          CLOSE: "收起",
+          "Chocolate, hazelnut, a slow morning": "巧克力、榛果，或一个慢悠悠的早晨",
+          "Clear journal": "清空记录",
+          "Close dialog": "关闭对话框",
+          "Close journal actions": "收起记录菜单",
+          "Coffee journal demo": "咖啡记录演示",
+          "Coffee name": "咖啡名称",
+          Cup: "咖啡",
+          "Daily grounds": "日常咖啡簿",
+          "Enter a coffee name.": "请填写咖啡名称。",
+          "Every good collection starts with a first cup.": "每一份收藏，都从第一杯开始。",
+          Home: "首页",
+          "Journal cleared. Ready for a fresh start.": "记录已清空，可以重新开始。",
+          "Journal entries": "咖啡记录",
+          "LOG A CUP": "记下一杯",
+          List: "列表",
+          "Log a cup": "记一杯咖啡",
+          "Log a good cup": "留住一杯好咖啡",
+          "Made for everyday rituals": "为日常的小仪式而做",
+          New: "新建",
+          "No coffees yet": "还没有咖啡记录",
+          "Open journal actions": "展开记录菜单",
+          Remove: "移除",
+          "Save to journal": "保存记录",
+          Select: "选择",
+          "Small rituals, worth keeping.": "把日常的小仪式，留在这里。",
+          "Stored in memory for this preview. Refreshing clears entries.":
+            "数据只在当前页面内存中，刷新会清空。",
+          "Your journal lives in this preview only.": "记录仅保留在本次预览中。",
+          "added to your journal.": "已加入咖啡记录。",
+          "e.g. Ethiopia natural roast": "例如：埃塞俄比亚日晒豆",
+          "e.g. Sunday flat white": "例如：周日的馥芮白",
+          name: "名称",
+          "removed.": "已移除。",
+          star: "星星",
+        };
+        const normalize = (value) => value.replace(/\s+/g, " ").trim();
+        const normalizeLang = (value) => {
+          if (!value) return "";
+          const lower = String(value).trim().toLowerCase();
+          if (lower === "zh" || lower.startsWith("zh-")) return "zh";
+          if (lower === "en" || lower.startsWith("en-")) return "en";
+          return "";
+        };
+        const readQueryLang = () => {
+          try {
+            return normalizeLang(new URLSearchParams(location.search).get("lang"));
+          } catch {
+            return "";
+          }
+        };
+        const resolveLang = () =>
+          readQueryLang() ||
+          normalizeLang(document.documentElement.dataset.skillLang) ||
+          (normalizeLang(document.documentElement.lang) === "zh" ? "zh" : "en");
+
+        let currentLang = resolveLang();
+        let chinese = currentLang === "zh";
+        document.documentElement.lang = chinese ? "zh-CN" : "en";
+
+        const actionZh = { receive: "收款", send: "发送", swap: "兑换" };
+        const flavorZh = {
+          vanilla: "香草",
+          berry: "莓果",
+          matcha: "抹茶",
+          cocoa: "可可",
+          citrus: "柑橘",
+          peach: "蜜桃",
+        };
+        const localizedAttrs = ["aria-label", "placeholder", "title", "data-hint"];
+        const skipSelector =
+          "script,style,pre,code,textarea,[contenteditable],[data-skill-custom-text]";
+        const originalTextNodes = new WeakMap();
+        const originalAttrs = new WeakMap();
+        let originalDocumentTitle = null;
+
+        window.__usefulshelfConfigure = (config) => {
+          const accent = document.documentElement.dataset.skillAccent;
+          return /^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(accent || "")
+            ? { ...config, accent }
+            : config;
+        };
+
+        window.__usefulshelfText = (value) => {
+          if (!chinese || typeof value !== "string") return value;
+          const normalized = normalize(value);
+          if (!normalized) return value;
+          const exact = dictionary[normalized];
+          if (exact !== undefined) return exact;
+          return value
+            .replace(/What is ([^?]+)\?/g, "什么是 $1？")
+            .replace(/(\d+) of 4 memories discovered/g, "已发现 $1 / 4 段回忆")
+            .replace(/PLAYING\s+(\d+)\s*\/\s*(\d+)/g, "正在播放 $1 / $2")
+            .replace(
+              /^(Vanilla|Berry|Matcha|Cocoa|Citrus|Peach)\s*·\s*(\d+)\s+bites?\s+to happiness$/i,
+              (_, flavor, count) =>
+                `${flavorZh[flavor.toLowerCase()] || flavor} · 还有 ${count} 口小快乐`,
+            )
+            .replace(/(\d+)\s+bites?\s+to happiness/g, "还有 $1 口小快乐")
+            .replace(/All gone!\s*(\d+)\s+cookies?\s+enjoyed\./g, "吃完啦！已享用 $1 枚饼干。")
+            .replace(
+              /\bPreview\s+(Receive|Send|Swap)\b/gi,
+              (_, action) => `预览${actionZh[action.toLowerCase()] || action}`,
+            )
+            .replace(
+              /^(Receive|Send|Swap)\s+preview:\s*(\$[\d.,]+)\s*·\s*no transaction sent$/i,
+              (_, action, amount) =>
+                `${actionZh[action.toLowerCase()] || action}预览：${amount} · 未发送真实交易`,
+            )
+            .replace(/(\d+)\s*\/\s*12\s+STICKERS/g, "$1 / 12 张贴纸")
+            .replace(/(\d+)\s+stickers? on your sheet\./g, "画布上有 $1 张贴纸。")
+            .replace(
+              /Landed in column (\d+)\.\s*Try a different launch position\./g,
+              "落在第 $1 列。换个发射位置试试。",
+            )
+            .replace(/Landed in column (\d+)\./g, "落在第 $1 列。")
+            .replace(/Try a different launch position\./g, "换个发射位置试试。")
+            .replace(/Selected sticker rotated to\s*(-?\d+)\s*degrees\./g, "所选贴纸旋转至 $1 度。")
+            .replace(/Selected sticker rotated to/g, "所选贴纸旋转至")
+            .replace(/collection opened\. Pick a shape to add\./g, "集合已展开，选一个图形加入。")
+            .replace(/added to your journal\./g, "已加入咖啡记录。")
+            .replace(/(\d+)\s+wish(?:es)?\s+added to your sky\./g, "$1 个愿望已加入夜空。")
+            .replace(/added to your sky\./g, "已加入夜空。")
+            .replace(/(\d+)\s+little clouds?\s+drifting by\./g, "$1 朵小云正轻轻飘过。")
+            .replace(/(\d+)\s+little clouds?/g, "$1 朵小云")
+            .replace(/drifting by\./g, "正轻轻飘过。")
+            .replace(
+              /Files stay on this device\. Maximum (\d+) MB\./g,
+              "文件留在此设备，最大 $1 MB。",
+            )
+            .replace(
+              /Packed ([\d,]+) bytes\. CRC32 ([0-9a-f]+)\. Download contains the complete file, ready to decode\./gi,
+              "已打包 $1 字节。CRC32 $2。下载文件包含完整内容，可直接解码。",
+            )
+            .replace(/· no transaction sent/g, "· 未发送真实交易");
+        };
+
+        function isCustomDocumentTitle(sourceTitle) {
+          const titleEl = document.querySelector("title");
+          if (titleEl?.hasAttribute("data-skill-custom-text")) return true;
+          const normalizedTitle = normalize(sourceTitle || "");
+          if (!normalizedTitle) return false;
+          for (const element of document.querySelectorAll("[data-skill-custom-text]")) {
+            if (normalize(element.textContent || "") === normalizedTitle) return true;
+          }
+          return false;
+        }
+
+        function applyLanguage(nextLang) {
+          const resolved = normalizeLang(nextLang) || "en";
+          currentLang = resolved;
+          chinese = resolved === "zh";
+          document.documentElement.lang = chinese ? "zh-CN" : "en";
+          if (!document.body) return;
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            if (node.parentElement?.closest(skipSelector)) continue;
+            if (chinese) {
+              const source = originalTextNodes.has(node)
+                ? originalTextNodes.get(node)
+                : node.textContent;
+              const next = window.__usefulshelfText(source);
+              if (next !== source) {
+                if (!originalTextNodes.has(node)) originalTextNodes.set(node, source);
+                if (node.textContent !== next) node.textContent = next;
+              }
+            } else if (originalTextNodes.has(node)) {
+              const source = originalTextNodes.get(node);
+              if (node.textContent !== source) node.textContent = source;
+            }
+          }
+
+          for (const element of document.querySelectorAll(
+            "[aria-label],[placeholder],[title],[data-hint]",
+          )) {
+            if (element.closest("[data-skill-custom-text]")) continue;
+            let saved = originalAttrs.get(element);
+            for (const name of localizedAttrs) {
+              if (!element.hasAttribute(name)) continue;
+              if (chinese) {
+                const source =
+                  saved && Object.prototype.hasOwnProperty.call(saved, name)
+                    ? saved[name]
+                    : element.getAttribute(name);
+                const next = window.__usefulshelfText(source);
+                if (next !== source) {
+                  if (!saved) {
+                    saved = {};
+                    originalAttrs.set(element, saved);
+                  }
+                  if (!Object.prototype.hasOwnProperty.call(saved, name)) {
+                    saved[name] = source;
+                  }
+                  if (element.getAttribute(name) !== next) element.setAttribute(name, next);
+                }
+              } else if (saved && Object.prototype.hasOwnProperty.call(saved, name)) {
+                if (element.getAttribute(name) !== saved[name]) {
+                  element.setAttribute(name, saved[name]);
+                }
+              }
+            }
+          }
+
+          if (!isCustomDocumentTitle(originalDocumentTitle)) {
+            const targetTitle = chinese
+              ? window.__usefulshelfText(originalDocumentTitle)
+              : originalDocumentTitle;
+            if (document.title !== targetTitle) document.title = targetTitle;
+          }
+        }
+
+        window.__usefulshelfSetLang = (lang) => {
+          const resolved = normalizeLang(lang) || "en";
+          if (document.documentElement.dataset.skillLang !== resolved) {
+            document.documentElement.dataset.skillLang = resolved;
+          }
+          applyLanguage(resolved);
+        };
+
+        function boot() {
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+          if (chinese) applyLanguage("zh");
+
+          let langObserver;
+          if (typeof MutationObserver === "function") {
+            langObserver = new MutationObserver(() => {
+              const next =
+                normalizeLang(document.documentElement.dataset.skillLang) || resolveLang();
+              if (next !== currentLang) applyLanguage(next);
+            });
+            langObserver.observe(document.documentElement, {
+              attributes: true,
+              attributeFilter: ["data-skill-lang"],
+            });
+            window.addEventListener("pagehide", () => langObserver.disconnect(), { once: true });
+          }
+
+          if (parent === window) return;
+          // Freeze viewport-based demo heights before measuring, avoiding vh feedback
+          // when the parent grows the iframe. Intentional inner demo scrollers remain.
+          const initialHeight = Math.max(360, Math.min(760, innerHeight));
+          function fixRules(rules) {
+            for (const rule of rules) {
+              if (rule.cssRules) fixRules(rule.cssRules);
+              if (!rule.style) continue;
+              if (/v[hbs]/.test(rule.style.minHeight))
+                rule.style.setProperty("min-height", "0", "important");
+              if (/v[hbs]/.test(rule.style.height))
+                rule.style.setProperty("height", `${initialHeight}px`, "important");
+            }
+          }
+          for (const sheet of document.styleSheets) {
+            try {
+              fixRules(sheet.cssRules);
+            } catch {
+              /* Same-file styles are sufficient. */
+            }
+          }
+          for (const element of [document.documentElement, document.body]) {
+            element.style.setProperty("height", "auto", "important");
+            element.style.setProperty("min-height", "0", "important");
+          }
+          document.documentElement.style.overflowX = "clip";
+          let frame = 0,
+            lastHeight = 0;
+          const measure = () => {
+            frame = 0;
+            const height = Math.ceil(
+              Math.max(document.body.scrollHeight, document.body.getBoundingClientRect().height),
+            );
+            if (height > 0 && height <= 20000 && height !== lastHeight) {
+              lastHeight = height;
+              parent.postMessage({ type: "usefulshelf:resize", height }, "*");
+            }
+          };
+          const schedule = () => {
+            if (!frame) frame = requestAnimationFrame(measure);
+          };
+          const observer = new ResizeObserver(schedule);
+          observer.observe(document.body);
+          window.addEventListener("resize", schedule);
+          const onMessage = (event) => {
+            if (event.source === parent && event.data?.type === "usefulshelf:measure") {
+              // The first resize may precede parent hydration. A measurement request
+              // must acknowledge even an unchanged height, so that message is recovered.
+              lastHeight = 0;
+              schedule();
+            }
+          };
+          window.addEventListener("message", onMessage);
+          document.fonts?.ready.then(schedule);
+          window.addEventListener(
+            "pagehide",
+            () => {
+              observer.disconnect();
+              cancelAnimationFrame(frame);
+              window.removeEventListener("resize", schedule);
+              window.removeEventListener("message", onMessage);
+            },
+            { once: true },
+          );
+          schedule();
+        }
+        if (document.readyState === "loading")
+          document.addEventListener("DOMContentLoaded", boot, { once: true });
+        else boot();
+      })();
+    </script>
+    <!-- usefulshelf-runtime:end -->
+    <script>
+      const config = window.__usefulshelfConfigure({{config}});
+      const menu = document.querySelector(".menu"),
+        hub = document.querySelector(".hub"),
+        sides = [...document.querySelectorAll(".side")],
+        buttons = [...menu.querySelectorAll("button")],
+        labels = document.querySelector(".menu-labels"),
+        dialog = document.querySelector("dialog"),
+        form = document.querySelector("form"),
+        coffee = document.querySelector("#coffee"),
+        notes = document.querySelector("#notes"),
+        list = document.querySelector(".collection"),
+        empty = document.querySelector(".empty"),
+        status = document.querySelector(".status"),
+        reset = document.querySelector(".reset");
+      let opened = false,
+        kind = "cup",
+        entries = [],
+        nextId = 1,
+        returnTo = hub;
+      const beanIcon =
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="10.5" cy="13" rx="4.8" ry="7.2" transform="rotate(-28 10.5 13)"/><path d="M7.5 8.5c3 2 1.2 6 5.5 9"/></svg>';
+      const cupIcon =
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h12v5a6 6 0 0 1-12 0v-5Zm12 1.5h1.5a2.8 2.8 0 0 1 0 5.6H16.5M4 21h14"/></svg>';
+      function setOpen(value) {
+        opened = value;
+        menu.classList.toggle("open", value);
+        labels.classList.toggle("open", value);
+        labels.querySelector(".center-label").textContent = window.__usefulshelfText(
+          value ? "CLOSE" : "ADD A MEMORY",
+        );
+        hub.setAttribute("aria-expanded", String(value));
+        hub.setAttribute(
+          "aria-label",
+          value
+            ? window.__usefulshelfText("Close journal actions")
+            : window.__usefulshelfText("Open journal actions"),
+        );
+        sides.forEach((b) => (b.inert = !value));
+        if (!value) menu.dataset.hover = "";
+      }
+      hub.addEventListener("click", () => setOpen(!opened));
+      buttons.forEach((b) => {
+        b.addEventListener("pointerenter", () => (menu.dataset.hover = b.dataset.side));
+        b.addEventListener("focus", () => (menu.dataset.hover = b.dataset.side));
+      });
+      menu.addEventListener("pointerleave", () => (menu.dataset.hover = ""));
+      menu.addEventListener("focusout", (e) => {
+        if (!menu.contains(e.relatedTarget)) menu.dataset.hover = "";
+      });
+      menu.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && opened) {
+          setOpen(false);
+          hub.focus();
+          return;
+        }
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+        e.preventDefault();
+        if (!opened) setOpen(true);
+        let i = buttons.indexOf(document.activeElement);
+        i =
+          e.key === "Home"
+            ? 0
+            : e.key === "End"
+              ? 2
+              : (i + (e.key === "ArrowRight" ? 1 : -1) + 3) % 3;
+        buttons[i].focus();
+      });
+      sides.forEach((b) =>
+        b.addEventListener("click", () => {
+          kind = b.classList.contains("left") ? "beans" : "cup";
+          returnTo = b;
+          document.querySelector("#dialog-title").textContent =
+            kind === "beans"
+              ? window.__usefulshelfText("Add your beans")
+              : window.__usefulshelfText("Log a good cup");
+          coffee.placeholder =
+            kind === "beans"
+              ? window.__usefulshelfText("e.g. Ethiopia natural roast")
+              : window.__usefulshelfText("e.g. Sunday flat white");
+          form.reset();
+          dialog.showModal();
+          coffee.focus();
+        }),
+      );
+      dialog.querySelector(".close").addEventListener("click", () => dialog.close());
+      dialog.addEventListener("close", () => returnTo.focus());
+      function render() {
+        list.replaceChildren();
+        empty.hidden = entries.length > 0;
+        reset.disabled = entries.length === 0;
+        entries.forEach((item) => {
+          const row = document.createElement("li"),
+            icon = document.createElement("span"),
+            text = document.createElement("div"),
+            name = document.createElement("strong"),
+            detail = document.createElement("small"),
+            remove = document.createElement("button");
+          icon.className = "item-icon";
+          icon.innerHTML = item.kind === "beans" ? beanIcon : cupIcon;
+          icon.setAttribute("aria-hidden", "true");
+          text.className = "item-copy";
+          name.textContent = item.name;
+          detail.textContent =
+            (item.kind === "beans"
+              ? window.__usefulshelfText("Beans")
+              : window.__usefulshelfText("Cup")) + (item.note ? " · " + item.note : "");
+          text.append(name, detail);
+          remove.type = "button";
+          remove.className = "remove";
+          remove.textContent = "×";
+          remove.setAttribute("aria-label", window.__usefulshelfText("Remove ") + item.name);
+          remove.addEventListener("click", () => {
+            entries = entries.filter((e) => e.id !== item.id);
+            render();
+            status.textContent = item.name + window.__usefulshelfText(" removed.");
+            hub.focus();
+          });
+          row.append(icon, text, remove);
+          list.append(row);
+        });
+      }
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!coffee.value.trim()) {
+          coffee.setCustomValidity(window.__usefulshelfText("Enter a coffee name."));
+          coffee.reportValidity();
+          return;
+        }
+        entries.unshift({
+          id: nextId++,
+          kind,
+          name: coffee.value.trim(),
+          note: notes.value.trim(),
+        });
+        render();
+        status.textContent =
+          coffee.value.trim() + window.__usefulshelfText(" added to your journal.");
+        dialog.close();
+      });
+      coffee.addEventListener("input", () => coffee.setCustomValidity(""));
+      reset.addEventListener("click", () => {
+        entries = [];
+        render();
+        status.textContent = window.__usefulshelfText("Journal cleared. Ready for a fresh start.");
+        hub.focus();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title data-skill-field="title">{{title}}</title>
+    <style>
+      :root {
+        --accent: {{accent}};
+        --bg: #07060d;
+        --surface: rgba(18, 16, 32, 0.78);
+        --surface-strong: rgba(25, 22, 44, 0.9);
+        --ink: #f5f2ff;
+        --muted: #b6aed0;
+        --subtle: #978eb6;
+        --border: rgba(255, 255, 255, 0.1);
+        --border-strong: rgba(255, 255, 255, 0.18);
+        font-family:
+          "SF Pro Display",
+          -apple-system,
+          BlinkMacSystemFont,
+          "PingFang SC",
+          "Hiragino Sans GB",
+          "Noto Sans SC",
+          "Helvetica Neue",
+          sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        color-scheme: dark;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background-color: var(--bg);
+        background-image:
+          radial-gradient(ellipse 68% 58% at 72% 38%, rgba(111, 101, 246, 0.16), transparent 68%),
+          radial-gradient(ellipse 52% 48% at 18% 82%, rgba(189, 168, 255, 0.08), transparent 70%);
+        color: var(--ink);
+      }
+      button,
+      input {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      canvas:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+      .shell {
+        max-width: 1240px;
+        margin: auto;
+        padding: 20px 4.5% 22px;
+        min-height: 700px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        font-size: 0.875rem;
+        color: #f6f3ff;
+      }
+      .brand span {
+        color: var(--accent);
+        text-shadow: 0 0 14px var(--accent);
+        font-size: 1rem;
+        line-height: 1;
+      }
+      .demo-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font:
+          500 0.72rem/1 ui-monospace,
+          "SF Mono",
+          Menlo,
+          monospace;
+        letter-spacing: 0.08em;
+        color: #ccc4e4;
+        background: rgba(255, 255, 255, 0.045);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 8px 13px;
+        border-radius: 999px;
+      }
+      .demo-label::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 10px var(--accent);
+      }
+      .main {
+        display: grid;
+        grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+        gap: 4.5%;
+        align-items: center;
+        margin-top: 20px;
+      }
+      .copy-col {
+        min-width: 0;
+      }
+      .eyebrow {
+        font:
+          500 0.75rem/1.3 ui-monospace,
+          "SF Mono",
+          Menlo,
+          monospace;
+        color: var(--accent);
+        letter-spacing: 0.1em;
+      }
+      h1 {
+        white-space: pre-line;
+        font-size: clamp(2.4rem, 4.4vw, 4.1rem);
+        line-height: 1.06;
+        letter-spacing: -0.04em;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+        margin: 14px 0 14px;
+        color: #faf8ff;
+        text-wrap: balance;
+      }
+      :lang(zh) h1 {
+        letter-spacing: -0.02em;
+        line-height: 1.16;
+        font-size: clamp(2.25rem, 3.9vw, 3.6rem);
+      }
+      .intro {
+        font-size: 0.9375rem;
+        line-height: 1.65;
+        color: var(--muted);
+        max-width: 39ch;
+        margin: 0;
+        text-wrap: pretty;
+      }
+      .modes {
+        display: inline-flex;
+        gap: 6px;
+        margin-top: 20px;
+        padding: 5px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        flex-wrap: wrap;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
+      button {
+        border: 1px solid var(--border-strong);
+        color: #dbd4ee;
+        background: rgba(255, 255, 255, 0.04);
+        padding: 9px 16px;
+        min-height: 38px;
+        border-radius: 10px;
+        font-size: 0.84rem;
+        font-weight: 500;
+        transition:
+          background-color 0.2s ease,
+          border-color 0.2s ease,
+          color 0.2s ease,
+          box-shadow 0.2s ease,
+          transform 0.15s ease;
+      }
+      .modes button {
+        border-color: transparent;
+        background: transparent;
+        border-radius: 9px;
+        padding: 8px 16px;
+        min-height: 36px;
+      }
+      button[aria-pressed="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #120d21;
+        font-weight: 600;
+        box-shadow:
+          0 0 22px color-mix(in srgb, var(--accent) 42%, transparent),
+          inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      }
+      @media (hover: hover) {
+        button:hover:not([aria-pressed="true"]) {
+          background: rgba(255, 255, 255, 0.1);
+          border-color: rgba(255, 255, 255, 0.24);
+          color: #ffffff;
+        }
+        button[aria-pressed="true"]:hover {
+          filter: brightness(1.06);
+        }
+      }
+      #modeNote {
+        font-size: 0.84rem;
+        color: #bcb4d6;
+        line-height: 1.55;
+        margin: 14px 0 0;
+        min-height: 24px;
+        max-width: 40ch;
+      }
+      .signal-wrap {
+        margin-top: 16px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: rgba(12, 10, 22, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        max-width: 340px;
+      }
+      .signal {
+        display: flex;
+        gap: 4px;
+        height: 30px;
+        align-items: center;
+      }
+      .signal i {
+        flex: 1;
+        min-width: 3px;
+        background: linear-gradient(
+          180deg,
+          #ffffff 0%,
+          var(--accent) 55%,
+          rgba(111, 101, 246, 0.6) 100%
+        );
+        opacity: 0.78;
+        border-radius: 999px;
+        box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 45%, transparent);
+        transition:
+          height 0.18s ease,
+          opacity 0.18s ease;
+      }
+      .stage {
+        height: 420px;
+        position: relative;
+        min-width: 0;
+        border-radius: 26px;
+        background:
+          radial-gradient(ellipse 68% 64% at 50% 52%, rgba(56, 39, 98, 0.34), transparent 72%),
+          linear-gradient(180deg, #100e1c 0%, #090812 100%);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow:
+          0 28px 64px rgba(0, 0, 0, 0.58),
+          inset 0 1px 0 rgba(255, 255, 255, 0.14),
+          inset 0 0 40px rgba(0, 0, 0, 0.45);
+        overflow: hidden;
+      }
+      .stage::before,
+      .stage::after {
+        content: "";
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        pointer-events: none;
+        border-color: rgba(255, 255, 255, 0.22);
+        border-style: solid;
+        z-index: 2;
+      }
+      .stage::before {
+        top: 14px;
+        left: 14px;
+        border-width: 1px 0 0 1px;
+        border-top-left-radius: 4px;
+      }
+      .stage::after {
+        bottom: 14px;
+        right: 14px;
+        border-width: 0 1px 1px 0;
+        border-bottom-right-radius: 4px;
+      }
+      canvas {
+        display: block;
+        height: 100%;
+        width: 100%;
+        cursor: pointer;
+        user-select: none;
+      }
+      .stage-top {
+        position: absolute;
+        left: 26px;
+        right: 26px;
+        top: 18px;
+        display: flex;
+        justify-content: space-between;
+        color: #b4abd0;
+        font:
+          500 0.7rem/1 ui-monospace,
+          "SF Mono",
+          Menlo,
+          monospace;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.12em;
+        pointer-events: none;
+        z-index: 2;
+      }
+      .stage-bottom {
+        position: absolute;
+        bottom: 18px;
+        left: 26px;
+        right: 26px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font:
+          500 0.72rem/1 ui-monospace,
+          "SF Mono",
+          Menlo,
+          monospace;
+        letter-spacing: 0.08em;
+        color: #ddd6f2;
+        pointer-events: none;
+        z-index: 2;
+      }
+      .stage-bottom span:last-child {
+        color: #b4abd0;
+      }
+      .controls {
+        margin-top: 20px;
+        padding: 16px 20px;
+        border-radius: 20px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        box-shadow:
+          0 16px 40px rgba(0, 0, 0, 0.38),
+          inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        display: grid;
+        grid-template-columns: auto minmax(200px, 1.2fr) auto;
+        gap: 28px;
+        align-items: center;
+      }
+      .label {
+        font:
+          500 0.72rem/1.2 ui-monospace,
+          "SF Mono",
+          Menlo,
+          monospace;
+        letter-spacing: 0.08em;
+        color: #bfb7d8;
+        margin-bottom: 10px;
+      }
+      .palette {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .swatch {
+        width: 38px;
+        height: 38px;
+        min-height: 38px;
+        border-radius: 50%;
+        padding: 0;
+        position: relative;
+        border: 2px solid rgba(10, 9, 18, 0.9);
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.22),
+          inset 0 2px 5px rgba(255, 255, 255, 0.55),
+          inset 0 -3px 6px rgba(0, 0, 0, 0.35);
+      }
+      .swatch[aria-pressed="true"] {
+        border-color: #0c0a18;
+        box-shadow:
+          0 0 0 2px #f6f2ff,
+          0 0 18px color-mix(in srgb, var(--accent) 55%, transparent),
+          inset 0 2px 5px rgba(255, 255, 255, 0.65);
+      }
+      .swatch:nth-child(1) {
+        background: radial-gradient(circle at 32% 28%, #f8e5ff 0%, #bda8ff 44%, #5d4ce0 100%);
+      }
+      .swatch:nth-child(2) {
+        background: radial-gradient(circle at 32% 28%, #e4fff6 0%, #6ce8cf 44%, #2568c4 100%);
+      }
+      .swatch:nth-child(3) {
+        background: radial-gradient(circle at 32% 28%, #fff0d4 0%, #ffad72 44%, #d63d6a 100%);
+      }
+      .energy-label {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        color: #dfd8f3;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        margin-bottom: 10px;
+      }
+      .energy-label output {
+        font:
+          600 0.8125rem/1 ui-monospace,
+          "SF Mono",
+          Menlo,
+          monospace;
+        font-variant-numeric: tabular-nums;
+        color: var(--accent);
+      }
+      input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+        accent-color: var(--accent);
+        cursor: pointer;
+        margin: 8px 0;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #ffffff;
+        border: 3px solid var(--accent);
+        box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 70%, transparent);
+        cursor: pointer;
+      }
+      input[type="range"]::-moz-range-thumb {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #ffffff;
+        border: 3px solid var(--accent);
+        box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 70%, transparent);
+        cursor: pointer;
+      }
+      .play {
+        display: flex;
+        justify-content: flex-end;
+      }
+      .play button {
+        border-radius: 999px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        color: #f6f2ff;
+        padding: 12px 22px;
+        min-height: 44px;
+        white-space: nowrap;
+        font-weight: 500;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      }
+      .play button[aria-pressed="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #130e24;
+      }
+      footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 18px;
+        line-height: 1.5;
+        color: #aba2c7;
+        font:
+          400 0.72rem/1.5 ui-monospace,
+          "SF Mono",
+          Menlo,
+          monospace;
+        margin-top: 16px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      #status {
+        color: #dcd4f2;
+      }
+      @media (max-width: 820px) {
+        .shell {
+          padding: 18px 20px 22px;
+          min-height: 0;
+        }
+        .main {
+          grid-template-columns: 1fr;
+          gap: 18px;
+          margin-top: 16px;
+        }
+        h1 {
+          font-size: 2.35rem;
+          margin: 10px 0 10px;
+        }
+        .intro {
+          max-width: none;
+        }
+        .modes {
+          margin-top: 16px;
+        }
+        .signal-wrap {
+          display: none;
+        }
+        #modeNote {
+          min-height: 0;
+          margin: 10px 0 0;
+        }
+        .stage {
+          height: 310px;
+          border-radius: 22px;
+        }
+        .controls {
+          grid-template-columns: 1fr;
+          gap: 18px;
+          margin-top: 16px;
+          padding: 16px;
+          border-radius: 18px;
+        }
+        .play {
+          justify-content: stretch;
+        }
+        .play button {
+          width: 100%;
+        }
+        .demo-label {
+          font-size: 0.68rem;
+          padding: 6px 10px;
+        }
+        footer {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 6px;
+          margin-top: 14px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <div class="brand">
+          <span>◉</span>
+          INNER / SPACE
+        </div>
+        <span class="demo-label" data-i="demoLabel">演示信号 · 无需麦克风</span>
+      </header>
+      <section class="main">
+        <div class="copy-col">
+          <div class="eyebrow" data-i="eyebrow">让声音，有自己的形状。</div>
+          <h1 data-skill-field="title">{{title}}</h1>
+          <p class="intro" data-i="intro">
+            一颗安静的小宇宙。换一种状态、挑一种颜色，再给它一点能量，看看它如何回应你。
+          </p>
+          <div class="modes" role="group" aria-label="声纹状态">
+            <button data-mode="idle" aria-pressed="false" data-i="idle">静候</button>
+            <button data-mode="listen" aria-pressed="false" data-i="listen">聆听</button>
+            <button data-mode="speak" aria-pressed="true" data-i="speak">表达</button>
+          </div>
+          <p id="modeNote">起伏的丝带，像一句正在展开的话。</p>
+          <div class="signal-wrap" aria-hidden="true">
+            <div class="signal"></div>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="stage-top">
+            <span>PROCEDURAL / 03</span>
+            <span id="energyReadout">ENERGY 55</span>
+          </div>
+          <canvas tabindex="0" role="button" aria-label="点击或按回车，释放脉冲"></canvas>
+          <div class="stage-bottom">
+            <span id="stateLabel">表达 / SPEAKING</span>
+            <span data-i="tap">点一下 · 释放脉冲</span>
+          </div>
+        </div>
+      </section>
+      <section class="controls" aria-label="声纹控制">
+        <div>
+          <div class="label" data-i="palette">选择色域</div>
+          <div class="palette" role="group" aria-label="色域">
+            <button
+              class="swatch"
+              data-palette="0"
+              aria-label="紫色星云"
+              aria-pressed="true"
+            ></button>
+            <button
+              class="swatch"
+              data-palette="1"
+              aria-label="青色极光"
+              aria-pressed="false"
+            ></button>
+            <button
+              class="swatch"
+              data-palette="2"
+              aria-label="珊瑚日落"
+              aria-pressed="false"
+            ></button>
+          </div>
+        </div>
+        <div>
+          <label class="energy-label" for="energy">
+            <span data-i="energy">手动能量</span>
+            <output id="energyValue">55%</output>
+          </label>
+          <input id="energy" type="range" min="0" max="100" value="55" />
+        </div>
+        <div class="play">
+          <button id="play" aria-pressed="false" data-i="play">▷ 播放 12 秒演示</button>
+        </div>
+      </section>
+      <footer>
+        <span data-i="footer">程序化丝带 / 玻璃高光 / 合成声纹</span>
+        <span role="status" aria-live="polite" id="status">轻触球体，唤醒一次脉冲。</span>
+      </footer>
+    </main>
+    <!-- usefulshelf-runtime:start -->
+    <script>
+      // Inlined into each downloadable template: no sibling runtime is required.
+      (() => {
+        "use strict";
+        const dictionary = {};
+        const normalize = (value) => value.replace(/\s+/g, " ").trim();
+        const normalizeLang = (value) => {
+          if (!value) return "";
+          const lower = String(value).trim().toLowerCase();
+          if (lower === "zh" || lower.startsWith("zh-")) return "zh";
+          if (lower === "en" || lower.startsWith("en-")) return "en";
+          return "";
+        };
+        const readQueryLang = () => {
+          try {
+            return normalizeLang(new URLSearchParams(location.search).get("lang"));
+          } catch {
+            return "";
+          }
+        };
+        const resolveLang = () =>
+          readQueryLang() ||
+          normalizeLang(document.documentElement.dataset.skillLang) ||
+          (normalizeLang(document.documentElement.lang) === "zh" ? "zh" : "en");
+
+        let currentLang = resolveLang();
+        let chinese = currentLang === "zh";
+        document.documentElement.lang = chinese ? "zh-CN" : "en";
+
+        const actionZh = { receive: "收款", send: "发送", swap: "兑换" };
+        const flavorZh = {
+          vanilla: "香草",
+          berry: "莓果",
+          matcha: "抹茶",
+          cocoa: "可可",
+          citrus: "柑橘",
+          peach: "蜜桃",
+        };
+        const localizedAttrs = ["aria-label", "placeholder", "title", "data-hint"];
+        const skipSelector =
+          "script,style,pre,code,textarea,[contenteditable],[data-skill-custom-text]";
+        const originalTextNodes = new WeakMap();
+        const originalAttrs = new WeakMap();
+        let originalDocumentTitle = null;
+
+        window.__usefulshelfConfigure = (config) => {
+          const accent = document.documentElement.dataset.skillAccent;
+          return /^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(accent || "")
+            ? { ...config, accent }
+            : config;
+        };
+
+        window.__usefulshelfText = (value) => {
+          if (!chinese || typeof value !== "string") return value;
+          const normalized = normalize(value);
+          if (!normalized) return value;
+          const exact = dictionary[normalized];
+          if (exact !== undefined) return exact;
+          return value
+            .replace(/What is ([^?]+)\?/g, "什么是 $1？")
+            .replace(/(\d+) of 4 memories discovered/g, "已发现 $1 / 4 段回忆")
+            .replace(/PLAYING\s+(\d+)\s*\/\s*(\d+)/g, "正在播放 $1 / $2")
+            .replace(
+              /^(Vanilla|Berry|Matcha|Cocoa|Citrus|Peach)\s*·\s*(\d+)\s+bites?\s+to happiness$/i,
+              (_, flavor, count) =>
+                `${flavorZh[flavor.toLowerCase()] || flavor} · 还有 ${count} 口小快乐`,
+            )
+            .replace(/(\d+)\s+bites?\s+to happiness/g, "还有 $1 口小快乐")
+            .replace(/All gone!\s*(\d+)\s+cookies?\s+enjoyed\./g, "吃完啦！已享用 $1 枚饼干。")
+            .replace(
+              /\bPreview\s+(Receive|Send|Swap)\b/gi,
+              (_, action) => `预览${actionZh[action.toLowerCase()] || action}`,
+            )
+            .replace(
+              /^(Receive|Send|Swap)\s+preview:\s*(\$[\d.,]+)\s*·\s*no transaction sent$/i,
+              (_, action, amount) =>
+                `${actionZh[action.toLowerCase()] || action}预览：${amount} · 未发送真实交易`,
+            )
+            .replace(/(\d+)\s*\/\s*12\s+STICKERS/g, "$1 / 12 张贴纸")
+            .replace(/(\d+)\s+stickers? on your sheet\./g, "画布上有 $1 张贴纸。")
+            .replace(
+              /Landed in column (\d+)\.\s*Try a different launch position\./g,
+              "落在第 $1 列。换个发射位置试试。",
+            )
+            .replace(/Landed in column (\d+)\./g, "落在第 $1 列。")
+            .replace(/Try a different launch position\./g, "换个发射位置试试。")
+            .replace(/Selected sticker rotated to\s*(-?\d+)\s*degrees\./g, "所选贴纸旋转至 $1 度。")
+            .replace(/Selected sticker rotated to/g, "所选贴纸旋转至")
+            .replace(/collection opened\. Pick a shape to add\./g, "集合已展开，选一个图形加入。")
+            .replace(/added to your journal\./g, "已加入咖啡记录。")
+            .replace(/(\d+)\s+wish(?:es)?\s+added to your sky\./g, "$1 个愿望已加入夜空。")
+            .replace(/added to your sky\./g, "已加入夜空。")
+            .replace(/(\d+)\s+little clouds?\s+drifting by\./g, "$1 朵小云正轻轻飘过。")
+            .replace(/(\d+)\s+little clouds?/g, "$1 朵小云")
+            .replace(/drifting by\./g, "正轻轻飘过。")
+            .replace(
+              /Files stay on this device\. Maximum (\d+) MB\./g,
+              "文件留在此设备，最大 $1 MB。",
+            )
+            .replace(
+              /Packed ([\d,]+) bytes\. CRC32 ([0-9a-f]+)\. Download contains the complete file, ready to decode\./gi,
+              "已打包 $1 字节。CRC32 $2。下载文件包含完整内容，可直接解码。",
+            )
+            .replace(/· no transaction sent/g, "· 未发送真实交易");
+        };
+
+        function isCustomDocumentTitle(sourceTitle) {
+          const titleEl = document.querySelector("title");
+          if (titleEl?.hasAttribute("data-skill-custom-text")) return true;
+          const normalizedTitle = normalize(sourceTitle || "");
+          if (!normalizedTitle) return false;
+          for (const element of document.querySelectorAll("[data-skill-custom-text]")) {
+            if (normalize(element.textContent || "") === normalizedTitle) return true;
+          }
+          return false;
+        }
+
+        function applyLanguage(nextLang) {
+          const resolved = normalizeLang(nextLang) || "en";
+          currentLang = resolved;
+          chinese = resolved === "zh";
+          document.documentElement.lang = chinese ? "zh-CN" : "en";
+          if (!document.body) return;
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            if (node.parentElement?.closest(skipSelector)) continue;
+            if (chinese) {
+              const source = originalTextNodes.has(node)
+                ? originalTextNodes.get(node)
+                : node.textContent;
+              const next = window.__usefulshelfText(source);
+              if (next !== source) {
+                if (!originalTextNodes.has(node)) originalTextNodes.set(node, source);
+                if (node.textContent !== next) node.textContent = next;
+              }
+            } else if (originalTextNodes.has(node)) {
+              const source = originalTextNodes.get(node);
+              if (node.textContent !== source) node.textContent = source;
+            }
+          }
+
+          for (const element of document.querySelectorAll(
+            "[aria-label],[placeholder],[title],[data-hint]",
+          )) {
+            if (element.closest("[data-skill-custom-text]")) continue;
+            let saved = originalAttrs.get(element);
+            for (const name of localizedAttrs) {
+              if (!element.hasAttribute(name)) continue;
+              if (chinese) {
+                const source =
+                  saved && Object.prototype.hasOwnProperty.call(saved, name)
+                    ? saved[name]
+                    : element.getAttribute(name);
+                const next = window.__usefulshelfText(source);
+                if (next !== source) {
+                  if (!saved) {
+                    saved = {};
+                    originalAttrs.set(element, saved);
+                  }
+                  if (!Object.prototype.hasOwnProperty.call(saved, name)) {
+                    saved[name] = source;
+                  }
+                  if (element.getAttribute(name) !== next) element.setAttribute(name, next);
+                }
+              } else if (saved && Object.prototype.hasOwnProperty.call(saved, name)) {
+                if (element.getAttribute(name) !== saved[name]) {
+                  element.setAttribute(name, saved[name]);
+                }
+              }
+            }
+          }
+
+          if (!isCustomDocumentTitle(originalDocumentTitle)) {
+            const targetTitle = chinese
+              ? window.__usefulshelfText(originalDocumentTitle)
+              : originalDocumentTitle;
+            if (document.title !== targetTitle) document.title = targetTitle;
+          }
+        }
+
+        window.__usefulshelfSetLang = (lang) => {
+          const resolved = normalizeLang(lang) || "en";
+          if (document.documentElement.dataset.skillLang !== resolved) {
+            document.documentElement.dataset.skillLang = resolved;
+          }
+          applyLanguage(resolved);
+        };
+
+        function boot() {
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+          if (chinese) applyLanguage("zh");
+
+          let langObserver;
+          if (typeof MutationObserver === "function") {
+            langObserver = new MutationObserver(() => {
+              const next =
+                normalizeLang(document.documentElement.dataset.skillLang) || resolveLang();
+              if (next !== currentLang) applyLanguage(next);
+            });
+            langObserver.observe(document.documentElement, {
+              attributes: true,
+              attributeFilter: ["data-skill-lang"],
+            });
+            window.addEventListener("pagehide", () => langObserver.disconnect(), { once: true });
+          }
+
+          if (parent === window) return;
+          // Freeze viewport-based demo heights before measuring, avoiding vh feedback
+          // when the parent grows the iframe. Intentional inner demo scrollers remain.
+          const initialHeight = Math.max(360, Math.min(760, innerHeight));
+          function fixRules(rules) {
+            for (const rule of rules) {
+              if (rule.cssRules) fixRules(rule.cssRules);
+              if (!rule.style) continue;
+              if (/v[hbs]/.test(rule.style.minHeight))
+                rule.style.setProperty("min-height", "0", "important");
+              if (/v[hbs]/.test(rule.style.height))
+                rule.style.setProperty("height", `${initialHeight}px`, "important");
+            }
+          }
+          for (const sheet of document.styleSheets) {
+            try {
+              fixRules(sheet.cssRules);
+            } catch {
+              /* Same-file styles are sufficient. */
+            }
+          }
+          for (const element of [document.documentElement, document.body]) {
+            element.style.setProperty("height", "auto", "important");
+            element.style.setProperty("min-height", "0", "important");
+          }
+          document.documentElement.style.overflowX = "clip";
+          let frame = 0,
+            lastHeight = 0;
+          const measure = () => {
+            frame = 0;
+            const height = Math.ceil(
+              Math.max(document.body.scrollHeight, document.body.getBoundingClientRect().height),
+            );
+            if (height > 0 && height <= 20000 && height !== lastHeight) {
+              lastHeight = height;
+              parent.postMessage({ type: "usefulshelf:resize", height }, "*");
+            }
+          };
+          const schedule = () => {
+            if (!frame) frame = requestAnimationFrame(measure);
+          };
+          const observer = new ResizeObserver(schedule);
+          observer.observe(document.body);
+          window.addEventListener("resize", schedule);
+          const onMessage = (event) => {
+            if (event.source === parent && event.data?.type === "usefulshelf:measure") {
+              // The first resize may precede parent hydration. A measurement request
+              // must acknowledge even an unchanged height, so that message is recovered.
+              lastHeight = 0;
+              schedule();
+            }
+          };
+          window.addEventListener("message", onMessage);
+          document.fonts?.ready.then(schedule);
+          window.addEventListener(
+            "pagehide",
+            () => {
+              observer.disconnect();
+              cancelAnimationFrame(frame);
+              window.removeEventListener("resize", schedule);
+              window.removeEventListener("message", onMessage);
+            },
+            { once: true },
+          );
+          schedule();
+        }
+        if (document.readyState === "loading")
+          document.addEventListener("DOMContentLoaded", boot, { once: true });
+        else boot();
+      })();
+    </script>
+    <!-- usefulshelf-runtime:end -->
+    <script>
+      const config = window.__usefulshelfConfigure({{config}}),
+        resolvedLang =
+          new URLSearchParams(location.search).get("lang") ||
+          document.documentElement.dataset.skillLang ||
+          (/^zh/i.test(document.documentElement.lang) ? "zh" : "en"),
+        en = resolvedLang !== "zh";
+      document.documentElement.lang = en ? "en" : "zh-CN";
+      const texts = {
+        demoLabel: "DEMO SIGNAL · NO MICROPHONE",
+        eyebrow: "GIVE SOUND A SHAPE OF ITS OWN.",
+        intro:
+          "A quiet little universe. Change its state, pick a color, and give it some energy. See how it answers.",
+        idle: "Idle",
+        listen: "Listening",
+        speak: "Speaking",
+        tap: "TAP TO PULSE",
+        palette: "COLOR SPACE",
+        energy: "Manual energy",
+        play: "▷ Play 12-second demo",
+        footer: "Procedural ribbons / Glass highlights / Synthetic waveform",
+      };
+      if (en) {
+        document.querySelectorAll("[data-i]").forEach((e) => (e.textContent = texts[e.dataset.i]));
+        document.querySelector(".modes")?.setAttribute("aria-label", "Voice states");
+        document.querySelector(".controls")?.setAttribute("aria-label", "Orb controls");
+        document.querySelector(".palette")?.setAttribute("aria-label", "Color space");
+      }
+      document.querySelector("h1").textContent =
+        config.title ?? (en ? "A little\nuniverse." : "一个会回应的\n小宇宙。");
+      document.title = config.title ?? (en ? "A little universe." : "一个会回应的小宇宙。");
+      const c = document.querySelector("canvas"),
+        ctx = c.getContext("2d"),
+        energy = document.querySelector("#energy"),
+        status = document.querySelector("#status"),
+        play = document.querySelector("#play"),
+        motion = matchMedia("(prefers-reduced-motion: reduce)");
+      c.setAttribute(
+        "aria-label",
+        en ? "Click or press Enter to release a pulse" : "点击或按回车，释放脉冲",
+      );
+      const rawAccent = getComputedStyle(document.documentElement)
+          .getPropertyValue("--accent")
+          .trim(),
+        accentHex =
+          rawAccent.length === 4
+            ? "#" + [...rawAccent.slice(1)].map((ch) => ch + ch).join("")
+            : rawAccent;
+      const palettes = [
+        [accentHex, "#6f65f6", "#f3c8ff", "#48d6ff"],
+        ["#6cf0d6", "#3774eb", "#d6ffef", "#93a5ff"],
+        ["#ffca7a", "#e84a7c", "#fff0d6", "#ff7c5c"],
+      ];
+      let w = 1,
+        h = 1,
+        mode = "speak",
+        palette = 0,
+        raf = 0,
+        playing = false,
+        pulsing = false,
+        started = 0,
+        phase = 1.2;
+      energy.value = config.intensity;
+      const signal = document.querySelector(".signal");
+      const signalBars = [];
+      for (let i = 0; i < 36; i++) {
+        const b = document.createElement("i");
+        signal.append(b);
+        signalBars.push(b);
+      }
+      if (en)
+        document
+          .querySelectorAll("[data-palette]")
+          .forEach((b, i) =>
+            b.setAttribute("aria-label", ["Violet nebula", "Mint aurora", "Coral sunset"][i]),
+          );
+      function updateSignal(t = phase, boost = 0) {
+        const level = Number(energy.value) / 100,
+          colors = palettes[palette],
+          drive =
+            (mode === "idle" ? 0.2 : mode === "listen" ? 0.52 : 0.88) * (0.25 + level * 0.75) +
+            boost * 0.35;
+        for (let i = 0; i < signalBars.length; i++) {
+          const norm = (i / (signalBars.length - 1)) * 2 - 1,
+            envelope = Math.exp(-norm * norm * 2.1),
+            wave =
+              Math.abs(Math.sin(i * (mode === "listen" ? 0.9 : 0.45) + t * 2.2)) * 0.65 +
+              Math.abs(Math.cos(i * 0.27 - t * 1.4)) * 0.35,
+            px = 4 + 24 * envelope * Math.min(1, drive * wave + 0.08);
+          signalBars[i].style.height = px.toFixed(1) + "px";
+          signalBars[i].style.opacity = (0.35 + 0.65 * envelope).toFixed(2);
+          signalBars[i].style.background =
+            `linear-gradient(180deg, ${colors[2]} 0%, ${colors[0]} 52%, ${colors[1]} 100%)`;
+        }
+      }
+      function draw(t = phase, boost = 0) {
+        updateSignal(t, boost);
+        if (w < 8 || h < 8) return;
+        ctx.clearRect(0, 0, w, h);
+        const cx = w / 2,
+          cy = h * 0.5,
+          r = Math.max(8, Math.min(w * 0.31, h * 0.37)),
+          level = Number(energy.value) / 100,
+          colors = palettes[palette],
+          amp = (mode === "idle" ? 0.12 : mode === "listen" ? 0.35 : 0.58) * level + boost * 0.24;
+
+        // Ambient deep cosmic starlight field
+        for (let i = 0; i < 64; i++) {
+          const sx = (Math.sin(i * 127.1 + 1.3) * 0.5 + 0.5) * w,
+            sy = (Math.cos(i * 311.7 + 0.7) * 0.5 + 0.5) * h,
+            dist = Math.hypot(sx - cx, sy - cy);
+          if (dist < r * 1.04) continue;
+          const twinkle = 0.2 + 0.55 * Math.abs(Math.sin(i * 2.1 + t * 0.55));
+          ctx.fillStyle = i % 5 === 0 ? colors[2] : "#ffffff";
+          ctx.globalAlpha = twinkle * 0.55;
+          ctx.beginPath();
+          ctx.arc(sx, sy, i % 11 === 0 ? 1.4 : 0.75, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Subtle acoustic calibration rings around the orb
+        for (let ring = 1; ring <= 2; ring++) {
+          const rr = r * (1.16 + ring * 0.2 + boost * 0.05 * ring);
+          ctx.beginPath();
+          ctx.arc(cx, cy, rr, 0, Math.PI * 2);
+          ctx.strokeStyle = colors[0];
+          ctx.globalAlpha = ring === 1 ? 0.14 + boost * 0.1 : 0.06;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+
+        // Volumetric outer bioluminescent aura bloom
+        const outerGlow = ctx.createRadialGradient(
+          cx,
+          cy,
+          r * 0.55,
+          cx,
+          cy,
+          r * (1.85 + boost * 0.28),
+        );
+        outerGlow.addColorStop(0, colors[1] + "52");
+        outerGlow.addColorStop(0.38, colors[0] + "2e");
+        outerGlow.addColorStop(0.72, colors[3] + "12");
+        outerGlow.addColorStop(1, colors[0] + "00");
+        ctx.fillStyle = outerGlow;
+        ctx.fillRect(0, 0, w, h);
+
+        // Ground shadow & reflected light pool
+        const pool = ctx.createRadialGradient(cx, cy + r * 1.18, 2, cx, cy + r * 1.18, r * 0.92);
+        pool.addColorStop(0, colors[0] + "36");
+        pool.addColorStop(0.55, colors[1] + "14");
+        pool.addColorStop(1, "#00000000");
+        ctx.save();
+        ctx.translate(cx, cy + r * 1.18);
+        ctx.scale(1, 0.16);
+        ctx.fillStyle = pool;
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.92, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Clipped crystal sphere interior
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.clip();
+
+        const coreBg = ctx.createRadialGradient(-r * 0.28, -r * 0.42, r * 0.05, 0, 0, r);
+        coreBg.addColorStop(0, "#292246");
+        coreBg.addColorStop(0.52, "#0d0a1f");
+        coreBg.addColorStop(0.86, "#161133");
+        coreBg.addColorStop(1, "#2a1f4d");
+        ctx.fillStyle = coreBg;
+        ctx.fillRect(-r, -r, 2 * r, 2 * r);
+
+        // Soft volumetric plasma clouds inside the sphere
+        ctx.globalCompositeOperation = "lighter";
+        for (let k = 0; k < 3; k++) {
+          const ang = t * (0.55 + k * 0.22) + k * 2.1,
+            ox = Math.cos(ang) * r * (0.24 + amp * 0.14),
+            oy = Math.sin(ang * 1.2) * r * (0.22 + amp * 0.12),
+            cloud = ctx.createRadialGradient(ox, oy, 0, ox, oy, r * (0.78 + amp * 0.18));
+          cloud.addColorStop(0, colors[k] + "48");
+          cloud.addColorStop(0.55, colors[(k + 1) % 4] + "1a");
+          cloud.addColorStop(1, "#00000000");
+          ctx.fillStyle = cloud;
+          ctx.fillRect(-r, -r, 2 * r, 2 * r);
+        }
+
+        // 65 additive plasma acoustic ribbons with layered luminescence
+        const freq = mode === "listen" ? 6.2 : mode === "idle" ? 2.5 : 3.9;
+        for (let j = 0; j < 65; j++) {
+          const offset = (j - 32) / 32;
+          const isLead = j % 9 === 0;
+          ctx.beginPath();
+          for (let i = 0; i <= 96; i++) {
+            const u = i / 48 - 1,
+              x = u * r,
+              sphereMask = Math.pow(Math.max(0, 1 - u * u), 0.65),
+              y =
+                offset * r * 0.66 +
+                Math.sin(u * freq + t * 1.15 + j * 0.068) *
+                  (r * 0.12 + r * amp * 0.56) *
+                  sphereMask +
+                Math.cos(u * 2.8 - t * 0.8 + offset * 2.2) * r * (0.12 + amp * 0.14) * sphereMask;
+            i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+          }
+          const pulseWave = Math.pow(Math.sin(j * 0.14 + t * 1.1) * 0.5 + 0.5, 2);
+          ctx.strokeStyle = isLead ? colors[2] : colors[j % 4];
+          ctx.globalAlpha = isLead ? 0.34 + 0.36 * pulseWave : 0.1 + 0.24 * pulseWave;
+          ctx.lineWidth = isLead ? 2.1 : j % 5 === 0 ? 1.25 : 0.72;
+          ctx.stroke();
+        }
+
+        // Bright horizontal acoustic equator caustic core
+        const coreGrad = ctx.createLinearGradient(-r, 0, r, 0);
+        coreGrad.addColorStop(0, colors[1] + "00");
+        coreGrad.addColorStop(0.25, colors[0] + "aa");
+        coreGrad.addColorStop(0.5, "#ffffffdd");
+        coreGrad.addColorStop(0.75, colors[3] + "aa");
+        coreGrad.addColorStop(1, colors[1] + "00");
+        ctx.beginPath();
+        for (let i = 0; i <= 96; i++) {
+          const u = i / 48 - 1,
+            x = u * r,
+            mask = Math.max(0, 1 - u * u),
+            y = Math.sin(u * (freq + 0.8) + t * 1.35) * r * (0.09 + amp * 0.36) * mask;
+          i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+        }
+        ctx.strokeStyle = coreGrad;
+        ctx.globalAlpha = 0.55 + boost * 0.3;
+        ctx.lineWidth = 2.4;
+        ctx.stroke();
+
+        // Deterministic interior starlight motes
+        for (let i = 0; i < 68; i++) {
+          const a = i * 2.39996 + t * 0.04,
+            rr = r * Math.sqrt((i + 0.5) / 68) * 0.9,
+            x = Math.cos(a) * rr,
+            y = Math.sin(a) * rr;
+          ctx.globalAlpha = 0.18 + 0.72 * Math.abs(Math.sin(i * 3.4 + t * 0.7));
+          ctx.fillStyle = i % 3 === 0 ? "#ffffff" : colors[2];
+          ctx.beginPath();
+          ctx.arc(x, y, i % 9 === 0 ? 1.45 : 0.7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Inner Fresnel chromatic rim glow
+        ctx.globalCompositeOperation = "source-over";
+        ctx.globalAlpha = 1;
+        const fresnel = ctx.createRadialGradient(0, 0, r * 0.68, 0, 0, r);
+        fresnel.addColorStop(0, "#00000000");
+        fresnel.addColorStop(0.78, colors[1] + "28");
+        fresnel.addColorStop(0.94, colors[0] + "66");
+        fresnel.addColorStop(1, colors[2] + "99");
+        ctx.fillStyle = fresnel;
+        ctx.fillRect(-r, -r, 2 * r, 2 * r);
+
+        // Sculpted top-left glass specular crescent
+        const shine = ctx.createRadialGradient(
+          -r * 0.36,
+          -r * 0.52,
+          0,
+          -r * 0.28,
+          -r * 0.42,
+          r * 0.72,
+        );
+        shine.addColorStop(0, "rgba(255,255,255,0.34)");
+        shine.addColorStop(0.28, "rgba(255,255,255,0.09)");
+        shine.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = shine;
+        ctx.fillRect(-r, -r, 2 * r, 2 * r);
+
+        ctx.restore();
+
+        // Precision outer glass rim & top-left specular arc
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.strokeStyle = colors[0] + "99";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, Math.max(1, r - 1.5), Math.PI * 1.08, Math.PI * 1.48);
+        ctx.strokeStyle = "rgba(255,255,255,0.65)";
+        ctx.lineWidth = 1.9;
+        ctx.lineCap = "round";
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, Math.max(1, r - 2.5), Math.PI * 0.16, Math.PI * 0.42);
+        ctx.strokeStyle = colors[3] + "78";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+      function resize() {
+        const b = c.getBoundingClientRect();
+        w = b.width;
+        h = b.height;
+        const d = Math.min(devicePixelRatio || 1, 2);
+        c.width = w * d;
+        c.height = h * d;
+        ctx.setTransform(d, 0, 0, d, 0, 0);
+        draw();
+      }
+      new ResizeObserver(resize).observe(c);
+      function note() {
+        const notes = {
+          idle: en
+            ? "A quiet breath, with room for the next thought."
+            : "安静地呼吸，为下一个念头留一点空间。",
+          listen: en
+            ? "Fine, attentive ripples gather around the signal."
+            : "细密的涟漪，围绕信号轻轻聚拢。",
+          speak: en
+            ? "Flowing ribbons, like a thought finding its voice."
+            : "起伏的丝带，像一句正在展开的话。",
+        };
+        document.querySelector("#modeNote").textContent = notes[mode];
+        document.querySelector("#stateLabel").textContent = en
+          ? { idle: "IDLE", listen: "LISTENING", speak: "SPEAKING" }[mode]
+          : { idle: "静候 / IDLE", listen: "聆听 / LISTENING", speak: "表达 / SPEAKING" }[mode];
+      }
+      function stop(message) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        playing = false;
+        pulsing = false;
+        play.setAttribute("aria-pressed", "false");
+        play.textContent = en ? texts.play : "▷ 播放 12 秒演示";
+        if (message) status.textContent = message;
+        draw();
+      }
+      function frame(now) {
+        const elapsed = now - started,
+          max = playing ? 12000 : 1800;
+        if (elapsed >= max || document.hidden) {
+          stop(
+            en
+              ? "Signal settled. Try another state or pulse."
+              : "信号已停稳。试试另一种状态，或再次释放脉冲。",
+          );
+          return;
+        }
+        phase = 1.2 + elapsed / 900;
+        const boost = playing
+          ? (Math.sin(elapsed * 0.009) * 0.5 + 0.5) * (0.6 + 0.4 * Math.sin(elapsed * 0.002))
+          : Math.sin((elapsed / max) * Math.PI);
+        draw(phase, boost);
+        raf = requestAnimationFrame(frame);
+      }
+      function pulse() {
+        stop();
+        if (motion.matches) {
+          phase += 0.8;
+          draw();
+          status.textContent = en
+            ? "Static pulse preview · reduced motion enabled."
+            : "静态脉冲预览 · 已启用减少动态效果。";
+          return;
+        }
+        pulsing = true;
+        started = performance.now();
+        status.textContent = en ? "Pulse released." : "脉冲已释放。";
+        raf = requestAnimationFrame(frame);
+      }
+      play.onclick = () => {
+        if (playing) {
+          stop(en ? "Demo paused." : "演示已暂停。");
+          return;
+        }
+        stop();
+        if (motion.matches) {
+          phase += 0.8;
+          draw();
+          status.textContent = en
+            ? "Static demo · reduced motion enabled."
+            : "静态演示 · 已启用减少动态效果。";
+          return;
+        }
+        playing = true;
+        started = performance.now();
+        play.setAttribute("aria-pressed", "true");
+        play.textContent = en ? "Ⅱ Pause demo" : "Ⅱ 暂停演示";
+        status.textContent = en
+          ? "Playing a synthetic waveform · stops after 12 seconds."
+          : "正在播放合成波形 · 12 秒后自动停止。";
+        raf = requestAnimationFrame(frame);
+      };
+      document.querySelectorAll("[data-mode]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            mode = b.dataset.mode;
+            document
+              .querySelectorAll("[data-mode]")
+              .forEach((e) => e.setAttribute("aria-pressed", String(e === b)));
+            note();
+            draw();
+            status.textContent = en ? `State: ${texts[mode]}` : `状态：${b.textContent}`;
+          }),
+      );
+      document.querySelectorAll("[data-palette]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            palette = Number(b.dataset.palette);
+            document
+              .querySelectorAll("[data-palette]")
+              .forEach((e) => e.setAttribute("aria-pressed", String(e === b)));
+            draw();
+            status.textContent = b.getAttribute("aria-label");
+          }),
+      );
+      energy.oninput = () => {
+        document.querySelector("#energyValue").textContent = energy.value + "%";
+        document.querySelector("#energyReadout").textContent = "ENERGY " + energy.value;
+        draw();
+      };
+      energy.oninput();
+      c.onclick = pulse;
+      c.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          pulse();
+        }
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stop(en ? "Demo paused while hidden." : "页面隐藏，演示已暂停。");
+      });
+      motion.addEventListener("change", () => {
+        if (motion.matches) stop(en ? "Reduced motion enabled." : "已启用减少动态效果。");
+      });
+      note();
+      status.textContent = en ? "Tap the orb to wake a pulse." : "轻触球体，唤醒一次脉冲。";
+    </script>
+  </body>
+</html>

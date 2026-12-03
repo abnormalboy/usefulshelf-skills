@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-skill-field="title">{{title}}</title>
+    <style>
+      :root {
+        --bg: {{bg}};
+        --surface: {{surface}};
+        --hover: {{hover}};
+        --text: {{text}};
+        --muted: {{muted}};
+        --section: {{section}};
+        --accent: {{accent}};
+        --border: {{border}};
+        --tree: {{tree}};
+        --sidebar-w: {{sidebarWidth}};
+        --radius: 8px;
+        --row-h: 36px;
+        --font: {{fontFamily}};
+        --duration: {{transitionMs}}ms;
+        --trans: var(--duration) cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        background-image:
+          radial-gradient(
+            ellipse 65% 42% at 62% 0%,
+            color-mix(in srgb, var(--accent) 11%, transparent),
+            transparent 64%
+          ),
+          radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.06), transparent 44%);
+      }
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 12;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        min-height: 58px;
+        flex-wrap: wrap;
+        padding: 0 22px;
+        border-bottom: 1px solid var(--border);
+        background: color-mix(in srgb, var(--bg) 82%, transparent);
+        backdrop-filter: blur(18px) saturate(1.4);
+        -webkit-backdrop-filter: blur(18px) saturate(1.4);
+        box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.03);
+        flex-shrink: 0;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 560;
+        font-size: 15px;
+      }
+      .logo {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(
+          145deg,
+          color-mix(in srgb, var(--accent) 28%, #1d2636),
+          #101521
+        );
+        border: 1px solid color-mix(in srgb, var(--accent) 44%, rgba(255, 255, 255, 0.14));
+        box-shadow:
+          0 4px 14px color-mix(in srgb, var(--accent) 22%, rgba(0, 0, 0, 0.4)),
+          inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        color: var(--accent);
+      }
+      .logo svg {
+        width: 17px;
+        height: 17px;
+        display: block;
+      }
+      .brand-name {
+        color: var(--text);
+        font-weight: 650;
+        letter-spacing: -0.015em;
+      }
+      .brand-docs {
+        color: var(--muted);
+        font-weight: 500;
+        font-size: 13.5px;
+      }
+      .brand-divider {
+        width: 1px;
+        height: 15px;
+        background: var(--tree);
+        margin: 0 1px;
+      }
+      .topbar-meta {
+        margin-left: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .kbd-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: color-mix(in srgb, var(--surface) 75%, transparent);
+        color: var(--muted);
+        font:
+          500 11.5px/1.2 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      }
+      .kbd-pill kbd {
+        display: inline-grid;
+        place-items: center;
+        min-width: 20px;
+        height: 19px;
+        padding: 0 5px;
+        border-radius: 5px;
+        border: 1px solid var(--tree);
+        background: var(--bg);
+        color: var(--text);
+        font:
+          600 10px/1 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+      }
+      .menu-toggle {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 34px;
+        padding: 0 11px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface);
+        color: var(--text);
+        font: inherit;
+        font-size: 12.5px;
+        font-weight: 500;
+        cursor: pointer;
+        margin-left: auto;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+          background var(--trans),
+          border-color var(--trans);
+      }
+      @media (hover: hover) {
+        .menu-toggle:hover {
+          background: var(--hover);
+          border-color: var(--tree);
+        }
+      }
+      .menu-toggle svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+      }
+      .tabs {
+        display: flex;
+        align-items: stretch;
+        gap: 6px;
+        height: 58px;
+        max-width: 100%;
+      }
+      .tab {
+        position: relative;
+        display: flex;
+        align-items: center;
+        padding: 0 14px;
+        height: 100%;
+        color: var(--muted);
+        font-size: 13.5px;
+        font-weight: 500;
+        background: transparent;
+        border: 0;
+        cursor: pointer;
+        border-radius: 0;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+          color var(--trans),
+          background var(--trans);
+      }
+      @media (hover: hover) {
+        .tab:hover {
+          color: var(--text);
+        }
+      }
+      .tab[aria-selected="true"] {
+        color: var(--text);
+        font-weight: 550;
+        background: transparent;
+      }
+      .tab[aria-selected="true"]::after {
+        content: "";
+        position: absolute;
+        left: 10px;
+        right: 10px;
+        bottom: 0;
+        height: 2px;
+        background: var(--accent);
+        border-radius: 2px 2px 0 0;
+        box-shadow: 0 -2px 12px color-mix(in srgb, var(--accent) 65%, transparent);
+      }
+      .layout {
+        display: flex;
+        flex: 1;
+        min-height: 0;
+      }
+      .sidebar {
+        width: var(--sidebar-w);
+        max-width: 100%;
+        flex-shrink: 0;
+        border-right: 1px solid var(--border);
+        background: color-mix(in srgb, var(--surface) 38%, var(--bg));
+        padding: 20px 14px 28px;
+        overflow: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: var(--tree) transparent;
+      }
+      .section {
+        margin-bottom: 22px;
+      }
+      .section-label {
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--section);
+        font-weight: 600;
+        padding: 4px 12px 10px;
+        user-select: none;
+      }
+      .nav {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .nav-item {
+        margin: 2px 0;
+      }
+      .nav-btn {
+        position: relative;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: var(--row-h);
+        padding: 0 11px 0 12px;
+        border: 1px solid transparent;
+        border-radius: var(--radius);
+        background: transparent;
+        color: var(--muted);
+        font: inherit;
+        font-size: 13.5px;
+        font-weight: 450;
+        cursor: pointer;
+        text-align: left;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+          background var(--trans),
+          color var(--trans),
+          border-color var(--trans);
+      }
+      .nav-btn .ico {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 18px;
+        display: grid;
+        place-items: center;
+        opacity: 0.86;
+      }
+      .nav-btn .ico svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .nav-btn .label {
+        flex: 1;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .nav-btn .chev {
+        width: 14px;
+        height: 14px;
+        opacity: 0.55;
+        flex: 0 0 14px;
+        transition:
+          transform var(--trans),
+          opacity var(--trans);
+      }
+      .nav-btn .chev svg {
+        width: 14px;
+        height: 14px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.7;
+      }
+      @media (hover: hover) {
+        .nav-btn:hover {
+          background: var(--hover);
+          color: var(--text);
+        }
+      }
+      .nav-btn:focus-visible {
+        background: var(--hover);
+        color: var(--text);
+        outline: none;
+      }
+      .nav-btn[aria-current="page"] {
+        background: color-mix(in srgb, var(--accent) 11%, var(--surface));
+        border-color: color-mix(in srgb, var(--accent) 26%, var(--border));
+        color: var(--text);
+        font-weight: 550;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
+      .nav-btn[aria-current="page"]::before {
+        content: "";
+        position: absolute;
+        left: -1px;
+        top: 7px;
+        bottom: 7px;
+        width: 3px;
+        border-radius: 0 3px 3px 0;
+        background: var(--accent);
+        box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 75%, transparent);
+      }
+      .nav-btn[aria-current="page"] .ico {
+        color: var(--accent);
+        opacity: 1;
+      }
+      .nav-btn[aria-expanded="true"] .chev {
+        transform: rotate(90deg);
+        opacity: 0.9;
+      }
+      .sub {
+        list-style: none;
+        margin: 3px 0 7px;
+        padding: 0;
+        overflow: hidden;
+        max-height: 0;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          max-height var(--trans),
+          opacity var(--trans);
+      }
+      .sub.open {
+        max-height: 420px;
+        opacity: 1;
+        visibility: visible;
+      }
+      .sub-wrap {
+        position: relative;
+        margin-left: 19px;
+        padding-left: 14px;
+      }
+      .sub-wrap::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 4px;
+        bottom: 10px;
+        width: 0;
+        border-left: 1px dashed var(--tree);
+      }
+      .sub-btn {
+        position: relative;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        height: 32px;
+        padding: 0 10px 0 12px;
+        border: 1px solid transparent;
+        border-radius: var(--radius);
+        background: transparent;
+        color: var(--muted);
+        font: inherit;
+        font-size: 13px;
+        font-weight: 450;
+        cursor: pointer;
+        text-align: left;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+          background var(--trans),
+          color var(--trans),
+          border-color var(--trans);
+      }
+      .sub-btn::before {
+        content: "";
+        position: absolute;
+        left: -14px;
+        top: 50%;
+        width: 10px;
+        height: 0;
+        border-top: 1px dashed var(--tree);
+      }
+      @media (hover: hover) {
+        .sub-btn:hover {
+          background: var(--hover);
+          color: var(--text);
+        }
+      }
+      .sub-btn:focus-visible {
+        background: var(--hover);
+        color: var(--text);
+        outline: none;
+      }
+      .sub-btn[aria-current="page"] {
+        background: color-mix(in srgb, var(--accent) 11%, var(--surface));
+        border-color: color-mix(in srgb, var(--accent) 26%, var(--border));
+        color: var(--text);
+        font-weight: 550;
+      }
+      .sub-btn[aria-current="page"]::after {
+        content: "";
+        position: absolute;
+        left: -1px;
+        top: 6px;
+        bottom: 6px;
+        width: 2.5px;
+        border-radius: 0 3px 3px 0;
+        background: var(--accent);
+        box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 70%, transparent);
+      }
+      .main {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        padding: 36px 46px 44px;
+        overflow: auto;
+        color: var(--muted);
+      }
+      #content {
+        max-width: 810px;
+      }
+      .doc-crumb {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 14px;
+        font:
+          500 11.5px/1.3 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        color: var(--accent);
+        letter-spacing: 0.04em;
+      }
+      .doc-crumb span {
+        color: var(--section);
+      }
+      .main h1 {
+        margin: 0 0 12px;
+        color: var(--text);
+        font-size: clamp(26px, 2.8vw, 34px);
+        font-weight: 650;
+        line-height: 1.18;
+        letter-spacing: -0.025em;
+      }
+      .main > #content > p {
+        max-width: 60ch;
+        line-height: 1.65;
+        font-size: 15.5px;
+        margin: 0;
+        color: #b4bece;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 20px;
+        padding: 7px 13px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: color-mix(in srgb, var(--surface) 75%, transparent);
+        font-size: 12px;
+        color: var(--muted);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      }
+      .badge i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 8px var(--accent);
+        display: inline-block;
+        flex-shrink: 0;
+      }
+      .doc-callout {
+        margin-top: 26px;
+        padding: 16px 18px;
+        border-radius: 12px;
+        border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border));
+        border-left: 3px solid var(--accent);
+        background: linear-gradient(
+          135deg,
+          color-mix(in srgb, var(--accent) 8%, var(--surface)) 0%,
+          color-mix(in srgb, var(--surface) 65%, var(--bg)) 100%
+        );
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
+      .doc-callout-icon {
+        width: 20px;
+        height: 20px;
+        color: var(--accent);
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+      .doc-callout-icon svg {
+        width: 18px;
+        height: 18px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+      }
+      .doc-callout-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text);
+        margin: 0 0 4px;
+      }
+      .doc-callout-body {
+        font-size: 13px;
+        line-height: 1.58;
+        color: var(--muted);
+        margin: 0;
+      }
+      .doc-code-card {
+        margin-top: 20px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: linear-gradient(180deg, #10141e 0%, #0b0e16 100%);
+        overflow: hidden;
+        box-shadow:
+          0 16px 36px rgba(0, 0, 0, 0.36),
+          inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      }
+      .doc-code-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 16px;
+        border-bottom: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.02);
+        font:
+          500 11.5px ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        color: var(--muted);
+      }
+      .doc-code-head strong {
+        color: var(--text);
+        font-weight: 550;
+      }
+      .doc-code-tag {
+        padding: 2px 8px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--accent);
+        font-size: 10.5px;
+      }
+      .doc-code-card pre {
+        margin: 0;
+        padding: 16px 18px;
+        overflow-x: auto;
+        font:
+          12.5px/1.72 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          Consolas,
+          monospace;
+        color: #d7e2f4;
+      }
+      .tok-kw {
+        color: var(--accent);
+        font-weight: 500;
+      }
+      .tok-str {
+        color: #f3d28f;
+      }
+      .tok-num {
+        color: #7dd3fc;
+      }
+      .tok-key {
+        color: #c7d2fe;
+      }
+      .doc-cards {
+        margin-top: 20px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .doc-card {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        padding: 15px 16px;
+        border-radius: 11px;
+        border: 1px solid var(--border);
+        background: color-mix(in srgb, var(--surface) 64%, var(--bg));
+        color: var(--text);
+        text-decoration: none;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        transition:
+          border-color var(--trans),
+          background var(--trans),
+          transform 160ms ease;
+      }
+      @media (hover: hover) {
+        .doc-card:hover {
+          border-color: color-mix(in srgb, var(--accent) 48%, var(--border));
+          background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+          transform: translateY(-1px);
+        }
+      }
+      .doc-card strong {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .doc-card strong i {
+        font-style: normal;
+        color: var(--accent);
+      }
+      .doc-card span {
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: var(--muted);
+        text-wrap: balance;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--accent) !important;
+        outline-offset: 2px;
+      }
+      @media (max-width: 720px) {
+        .topbar-meta {
+          display: none;
+        }
+        .menu-toggle {
+          display: inline-flex;
+        }
+        .sidebar {
+          display: none;
+          position: relative;
+          width: 100%;
+          border-right: 0;
+          border-bottom: 1px solid var(--border);
+          max-height: 58vh;
+        }
+        .sidebar.mobile-open {
+          display: block;
+          padding-bottom: 0;
+        }
+        .sidebar.mobile-open .section:last-child {
+          margin-bottom: 0;
+          padding-bottom: 34px;
+        }
+        .sidebar.mobile-open::after {
+          content: "";
+          display: block;
+          position: sticky;
+          bottom: 0;
+          height: 36px;
+          margin: -36px -14px 0;
+          pointer-events: none;
+          background: linear-gradient(
+            to bottom,
+            transparent 0%,
+            color-mix(in srgb, var(--surface) 38%, var(--bg)) 88%
+          );
+        }
+        .layout {
+          flex-direction: column;
+        }
+        .main {
+          padding: 22px 18px 28px;
+        }
+        .topbar {
+          gap: 8px 10px;
+          padding: 8px 14px 0;
+        }
+        .tabs {
+          width: 100%;
+          height: 44px;
+        }
+        .tab {
+          padding: 0 10px;
+          font-size: 12.5px;
+        }
+        .doc-cards {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body data-active="{{activeId}}">
+    <header class="topbar" role="banner">
+      <a
+        class="brand"
+        href="#"
+        aria-label="{{brandName}} {{brandDocs}}"
+      >
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M12 3L20.5 7.75L12 12.5L3.5 7.75Z"
+              fill="currentColor"
+              fill-opacity="0.28"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M3.5 12L12 16.75L20.5 12"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M3.5 16.25L12 21L20.5 16.25"
+              fill="none"
+              stroke="currentColor"
+              stroke-opacity="0.6"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        <span class="brand-name" data-skill-field="brandName">{{brandName}}</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-docs" data-skill-field="brandDocs">{{brandDocs}}</span>
+      </a>
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="docs-sidebar"
+        aria-label="Toggle navigation"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <span>Navigation menu</span>
+      </button>
+      <nav class="tabs" role="tablist" aria-label="Docs areas">
+        <button
+          class="tab"
+          role="tab"
+          id="tab-documentation"
+          aria-controls="content"
+          data-tab="documentation"
+          aria-selected="true"
+          tabindex="0"
+        >
+          Documentation
+        </button>
+        <button
+          class="tab"
+          role="tab"
+          id="tab-query"
+          aria-controls="content"
+          data-tab="query"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          Query Reference
+        </button>
+      </nav>
+      <div class="topbar-meta" aria-hidden="true">
+        <span class="kbd-pill">
+          <kbd>←</kbd>
+          <kbd>→</kbd>
+          <span>v2.4</span>
+        </span>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="docs-sidebar" aria-label="Documentation sidebar">
+        <div class="section" data-section="platform">
+          <div class="section-label">Platform Overview</div>
+          <ul class="nav">
+            <li class="nav-item">
+              <button class="nav-btn" data-id="what" aria-current="page">
+                <span class="ico">{{icon_doc}}</span>
+                <span class="label">What is {{brandName}}?</span>
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-btn" data-id="quickstart">
+                <span class="ico">{{icon_rocket}}</span>
+                <span class="label">Quickstart</span>
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-btn" data-id="architecture">
+                <span class="ico">{{icon_arch}}</span>
+                <span class="label">Architecture</span>
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-btn" data-id="features">
+                <span class="ico">{{icon_star}}</span>
+                <span class="label">Features</span>
+              </button>
+            </li>
+            <li class="nav-item">
+              <button
+                class="nav-btn expandable"
+                data-id="fundamentals"
+                aria-expanded="false"
+                aria-controls="sub-fundamentals"
+              >
+                <span class="ico">{{icon_orbit}}</span>
+                <span class="label">Fundamentals</span>
+                <span class="chev" aria-hidden="true">{{icon_chev}}</span>
+              </button>
+              <ul class="sub" id="sub-fundamentals" inert>
+                <li>
+                  <div class="sub-wrap">
+                    <button class="sub-btn" data-id="datasets">Datasets</button>
+                    <button class="sub-btn" data-id="edge">Edge deployments</button>
+                    <button class="sub-btn" data-id="limits">Limits</button>
+                    <button class="sub-btn" data-id="performance">Performance</button>
+                    <button class="sub-btn" data-id="optimize">Optimize usage</button>
+                    <button class="sub-btn" data-id="requirements">Requirements</button>
+                    <button class="sub-btn" data-id="semantic">Semantic conventions</button>
+                    <button class="sub-btn" data-id="glossary">Glossary</button>
+                  </div>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <button class="nav-btn" data-id="security">
+                <span class="ico">{{icon_shield}}</span>
+                <span class="label">Security</span>
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-btn" data-id="roadmap">
+                <span class="ico">{{icon_map}}</span>
+                <span class="label">Roadmap</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div class="section" data-section="send">
+          <div class="section-label">Send Data</div>
+          <ul class="nav">
+            <li class="nav-item">
+              <button class="nav-btn" data-id="ref-arch">
+                <span class="ico">{{icon_stack}}</span>
+                <span class="label">Reference architectures</span>
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-btn" data-id="methods">
+                <span class="ico">{{icon_input}}</span>
+                <span class="label">Methods</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div class="section" data-section="understand">
+          <div class="section-label">Understand Data</div>
+          <ul class="nav">
+            <li class="nav-item">
+              <button
+                class="nav-btn expandable"
+                data-id="console"
+                aria-expanded="false"
+                aria-controls="sub-console"
+              >
+                <span class="ico">{{icon_game}}</span>
+                <span class="label">Console</span>
+                <span class="chev" aria-hidden="true">{{icon_chev}}</span>
+              </button>
+              <ul class="sub" id="sub-console" inert>
+                <li>
+                  <div class="sub-wrap">
+                    <button class="sub-btn" data-id="console-home">Overview</button>
+                    <button class="sub-btn" data-id="console-query">Query</button>
+                    <button class="sub-btn" data-id="console-dash">Dashboards</button>
+                    <button class="sub-btn" data-id="console-stream">Stream</button>
+                  </div>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div id="content" role="tabpanel" aria-labelledby="tab-documentation" tabindex="0">
+          <div class="doc-crumb" aria-hidden="true">
+            <span id="crumb-area">Platform Overview</span>
+            <span>/</span>
+            <code id="crumb-slug">what</code>
+          </div>
+          <h1 id="page-title">What is {{brandName}}?</h1>
+          <p id="page-body" data-skill-field="intro">{{intro}}</p>
+          <div class="badge">
+            <i></i>
+            Hover sidebar rows · expand Fundamentals / Console · tabs switch accent underline
+          </div>
+          <div class="doc-callout">
+            <span class="doc-callout-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 8.5v.2M12 12v4" stroke-linecap="round" />
+              </svg>
+            </span>
+            <div>
+              <p class="doc-callout-title" id="callout-title">Platform Overview</p>
+              <p class="doc-callout-body" id="callout-body">
+                Core concepts that underpin ingest, storage, and query behavior.
+              </p>
+            </div>
+          </div>
+          <div class="doc-code-card">
+            <div class="doc-code-head">
+              <strong id="snippet-file">atlas.config.ts</strong>
+              <span class="doc-code-tag" id="snippet-lang">TS</span>
+            </div>
+            <pre><code id="snippet-code">import { createClient } from "@atlas/sdk";
+
+const client = createClient({
+  region: "edge-auto",
+  dataset: "telemetry-prod",
+  batchSize: 500,
+});</code></pre>
+          </div>
+          <div class="doc-cards">
+            <a class="doc-card" href="#quickstart" data-jump="quickstart">
+              <strong>
+                <span>Quickstart</span>
+                <i aria-hidden="true">→</i>
+              </strong>
+              <span>
+                Get from zero to first query: create a dataset, send events, open the console.
+              </span>
+            </a>
+            <a class="doc-card" href="#edge" data-jump="edge">
+              <strong>
+                <span>Edge deployments</span>
+                <i aria-hidden="true">→</i>
+              </strong>
+              <span>
+                Run collectors closer to your traffic edge for lower latency and regional buffering.
+              </span>
+            </a>
+          </div>
+        </div>
+      </main>
+    </div>
+    <!-- usefulshelf-runtime:start -->
+    <script>
+      // Inlined into each downloadable template: no sibling runtime is required.
+      (() => {
+        "use strict";
+        const dictionary = {
+          Architecture: "架构",
+          "Close navigation": "收起导航",
+          Console: "控制台",
+          "Console overview": "控制台概览",
+          "Console query": "控制台查询",
+          "Core concepts that underpin ingest, storage, and query behavior.":
+            "了解数据接入、存储与查询背后的核心概念。",
+          "Dark documentation navigation": "深色文档导航",
+          Dashboards: "仪表板",
+          Datasets: "数据集",
+          Docs: "文档",
+          "Docs areas": "文档分区",
+          Documentation: "使用文档",
+          "Documentation sidebar": "文档侧栏",
+          "Edge deployments": "边缘部署",
+          "Explore the platform, follow the quickstart, and learn the core concepts.":
+            "从快速开始出发，了解平台的基本概念。",
+          Features: "功能",
+          Fundamentals: "基本概念",
+          "Get from zero to first query: create a dataset, send events, open the console.":
+            "从创建数据集、发送事件到打开控制台，完成第一次查询。",
+          Glossary: "术语表",
+          "Guidance for query shape, indexing hints, and ingest batching.":
+            "查询组织、索引与批量接入的参考方法。",
+          Home: "首页",
+          "Hover sidebar rows · expand Fundamentals / Console · tabs switch accent underline":
+            "悬停侧栏、展开基本概念与控制台，切换顶部标签查看选中状态。",
+          Limits: "使用限制",
+          List: "列表",
+          Methods: "方法",
+          "Navigation menu": "导航菜单",
+          "Open navigation": "展开导航",
+          "Optimize usage": "用法优化",
+          Overview: "概览",
+          Performance: "性能",
+          Platform: "平台",
+          "Platform Overview": "平台概览",
+          Query: "查询",
+          "Query Reference": "查询参考",
+          "Query operators, functions, and examples. Replace this sample content with your reference documentation.":
+            "运算符、函数与示例。接入项目时请替换为自己的参考文档。",
+          Quickstart: "快速开始",
+          "Rate limits, retention windows, and plan ceilings that shape how you design pipelines.":
+            "设计数据管道时需确认请求限制、保留时间与服务边界。",
+          "Reference architectures": "参考架构",
+          "Replace this sample text with documentation for the selected page.":
+            "请将示例文字替换为所选页面的真实文档。",
+          Requirements: "前置要求",
+          Roadmap: "路线图",
+          "Run collectors closer to your traffic edge for lower latency and regional buffering.":
+            "在靠近数据来源的位置运行采集器，降低延迟并提供区域缓冲。",
+          Security: "安全",
+          Select: "选择",
+          "Semantic conventions": "语义约定",
+          Send: "发送",
+          "Send Data": "发送数据",
+          Stream: "数据流",
+          "Toggle navigation": "切换导航菜单",
+          "Understand Data": "理解数据",
+          name: "名称",
+          send: "发送",
+          star: "星星",
+        };
+        const normalize = (value) => value.replace(/\s+/g, " ").trim();
+        const normalizeLang = (value) => {
+          if (!value) return "";
+          const lower = String(value).trim().toLowerCase();
+          if (lower === "zh" || lower.startsWith("zh-")) return "zh";
+          if (lower === "en" || lower.startsWith("en-")) return "en";
+          return "";
+        };
+        const readQueryLang = () => {
+          try {
+            return normalizeLang(new URLSearchParams(location.search).get("lang"));
+          } catch {
+            return "";
+          }
+        };
+        const resolveLang = () =>
+          readQueryLang() ||
+          normalizeLang(document.documentElement.dataset.skillLang) ||
+          (normalizeLang(document.documentElement.lang) === "zh" ? "zh" : "en");
+
+        let currentLang = resolveLang();
+        let chinese = currentLang === "zh";
+        document.documentElement.lang = chinese ? "zh-CN" : "en";
+
+        const actionZh = { receive: "收款", send: "发送", swap: "兑换" };
+        const flavorZh = {
+          vanilla: "香草",
+          berry: "莓果",
+          matcha: "抹茶",
+          cocoa: "可可",
+          citrus: "柑橘",
+          peach: "蜜桃",
+        };
+        const localizedAttrs = ["aria-label", "placeholder", "title", "data-hint"];
+        const skipSelector =
+          "script,style,pre,code,textarea,[contenteditable],[data-skill-custom-text]";
+        const originalTextNodes = new WeakMap();
+        const originalAttrs = new WeakMap();
+        let originalDocumentTitle = null;
+
+        window.__usefulshelfConfigure = (config) => {
+          const accent = document.documentElement.dataset.skillAccent;
+          return /^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(accent || "")
+            ? { ...config, accent }
+            : config;
+        };
+
+        window.__usefulshelfText = (value) => {
+          if (!chinese || typeof value !== "string") return value;
+          const normalized = normalize(value);
+          if (!normalized) return value;
+          const exact = dictionary[normalized];
+          if (exact !== undefined) return exact;
+          return value
+            .replace(/What is ([^?]+)\?/g, "什么是 $1？")
+            .replace(/(\d+) of 4 memories discovered/g, "已发现 $1 / 4 段回忆")
+            .replace(/PLAYING\s+(\d+)\s*\/\s*(\d+)/g, "正在播放 $1 / $2")
+            .replace(
+              /^(Vanilla|Berry|Matcha|Cocoa|Citrus|Peach)\s*·\s*(\d+)\s+bites?\s+to happiness$/i,
+              (_, flavor, count) =>
+                `${flavorZh[flavor.toLowerCase()] || flavor} · 还有 ${count} 口小快乐`,
+            )
+            .replace(/(\d+)\s+bites?\s+to happiness/g, "还有 $1 口小快乐")
+            .replace(/All gone!\s*(\d+)\s+cookies?\s+enjoyed\./g, "吃完啦！已享用 $1 枚饼干。")
+            .replace(
+              /\bPreview\s+(Receive|Send|Swap)\b/gi,
+              (_, action) => `预览${actionZh[action.toLowerCase()] || action}`,
+            )
+            .replace(
+              /^(Receive|Send|Swap)\s+preview:\s*(\$[\d.,]+)\s*·\s*no transaction sent$/i,
+              (_, action, amount) =>
+                `${actionZh[action.toLowerCase()] || action}预览：${amount} · 未发送真实交易`,
+            )
+            .replace(/(\d+)\s*\/\s*12\s+STICKERS/g, "$1 / 12 张贴纸")
+            .replace(/(\d+)\s+stickers? on your sheet\./g, "画布上有 $1 张贴纸。")
+            .replace(
+              /Landed in column (\d+)\.\s*Try a different launch position\./g,
+              "落在第 $1 列。换个发射位置试试。",
+            )
+            .replace(/Landed in column (\d+)\./g, "落在第 $1 列。")
+            .replace(/Try a different launch position\./g, "换个发射位置试试。")
+            .replace(/Selected sticker rotated to\s*(-?\d+)\s*degrees\./g, "所选贴纸旋转至 $1 度。")
+            .replace(/Selected sticker rotated to/g, "所选贴纸旋转至")
+            .replace(/collection opened\. Pick a shape to add\./g, "集合已展开，选一个图形加入。")
+            .replace(/added to your journal\./g, "已加入咖啡记录。")
+            .replace(/(\d+)\s+wish(?:es)?\s+added to your sky\./g, "$1 个愿望已加入夜空。")
+            .replace(/added to your sky\./g, "已加入夜空。")
+            .replace(/(\d+)\s+little clouds?\s+drifting by\./g, "$1 朵小云正轻轻飘过。")
+            .replace(/(\d+)\s+little clouds?/g, "$1 朵小云")
+            .replace(/drifting by\./g, "正轻轻飘过。")
+            .replace(
+              /Files stay on this device\. Maximum (\d+) MB\./g,
+              "文件留在此设备，最大 $1 MB。",
+            )
+            .replace(
+              /Packed ([\d,]+) bytes\. CRC32 ([0-9a-f]+)\. Download contains the complete file, ready to decode\./gi,
+              "已打包 $1 字节。CRC32 $2。下载文件包含完整内容，可直接解码。",
+            )
+            .replace(/· no transaction sent/g, "· 未发送真实交易");
+        };
+
+        function isCustomDocumentTitle(sourceTitle) {
+          const titleEl = document.querySelector("title");
+          if (titleEl?.hasAttribute("data-skill-custom-text")) return true;
+          const normalizedTitle = normalize(sourceTitle || "");
+          if (!normalizedTitle) return false;
+          for (const element of document.querySelectorAll("[data-skill-custom-text]")) {
+            if (normalize(element.textContent || "") === normalizedTitle) return true;
+          }
+          return false;
+        }
+
+        function applyLanguage(nextLang) {
+          const resolved = normalizeLang(nextLang) || "en";
+          currentLang = resolved;
+          chinese = resolved === "zh";
+          document.documentElement.lang = chinese ? "zh-CN" : "en";
+          if (!document.body) return;
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            if (node.parentElement?.closest(skipSelector)) continue;
+            if (chinese) {
+              const source = originalTextNodes.has(node)
+                ? originalTextNodes.get(node)
+                : node.textContent;
+              const next = window.__usefulshelfText(source);
+              if (next !== source) {
+                if (!originalTextNodes.has(node)) originalTextNodes.set(node, source);
+                if (node.textContent !== next) node.textContent = next;
+              }
+            } else if (originalTextNodes.has(node)) {
+              const source = originalTextNodes.get(node);
+              if (node.textContent !== source) node.textContent = source;
+            }
+          }
+
+          for (const element of document.querySelectorAll(
+            "[aria-label],[placeholder],[title],[data-hint]",
+          )) {
+            if (element.closest("[data-skill-custom-text]")) continue;
+            let saved = originalAttrs.get(element);
+            for (const name of localizedAttrs) {
+              if (!element.hasAttribute(name)) continue;
+              if (chinese) {
+                const source =
+                  saved && Object.prototype.hasOwnProperty.call(saved, name)
+                    ? saved[name]
+                    : element.getAttribute(name);
+                const next = window.__usefulshelfText(source);
+                if (next !== source) {
+                  if (!saved) {
+                    saved = {};
+                    originalAttrs.set(element, saved);
+                  }
+                  if (!Object.prototype.hasOwnProperty.call(saved, name)) {
+                    saved[name] = source;
+                  }
+                  if (element.getAttribute(name) !== next) element.setAttribute(name, next);
+                }
+              } else if (saved && Object.prototype.hasOwnProperty.call(saved, name)) {
+                if (element.getAttribute(name) !== saved[name]) {
+                  element.setAttribute(name, saved[name]);
+                }
+              }
+            }
+          }
+
+          if (!isCustomDocumentTitle(originalDocumentTitle)) {
+            const targetTitle = chinese
+              ? window.__usefulshelfText(originalDocumentTitle)
+              : originalDocumentTitle;
+            if (document.title !== targetTitle) document.title = targetTitle;
+          }
+        }
+
+        window.__usefulshelfSetLang = (lang) => {
+          const resolved = normalizeLang(lang) || "en";
+          if (document.documentElement.dataset.skillLang !== resolved) {
+            document.documentElement.dataset.skillLang = resolved;
+          }
+          applyLanguage(resolved);
+        };
+
+        function boot() {
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+          if (chinese) applyLanguage("zh");
+
+          let langObserver;
+          if (typeof MutationObserver === "function") {
+            langObserver = new MutationObserver(() => {
+              const next =
+                normalizeLang(document.documentElement.dataset.skillLang) || resolveLang();
+              if (next !== currentLang) applyLanguage(next);
+            });
+            langObserver.observe(document.documentElement, {
+              attributes: true,
+              attributeFilter: ["data-skill-lang"],
+            });
+            window.addEventListener("pagehide", () => langObserver.disconnect(), { once: true });
+          }
+
+          if (parent === window) return;
+          // Freeze viewport-based demo heights before measuring, avoiding vh feedback
+          // when the parent grows the iframe. Intentional inner demo scrollers remain.
+          const initialHeight = Math.max(360, Math.min(760, innerHeight));
+          function fixRules(rules) {
+            for (const rule of rules) {
+              if (rule.cssRules) fixRules(rule.cssRules);
+              if (!rule.style) continue;
+              if (/v[hbs]/.test(rule.style.minHeight))
+                rule.style.setProperty("min-height", "0", "important");
+              if (/v[hbs]/.test(rule.style.height))
+                rule.style.setProperty("height", `${initialHeight}px`, "important");
+            }
+          }
+          for (const sheet of document.styleSheets) {
+            try {
+              fixRules(sheet.cssRules);
+            } catch {
+              /* Same-file styles are sufficient. */
+            }
+          }
+          for (const element of [document.documentElement, document.body]) {
+            element.style.setProperty("height", "auto", "important");
+            element.style.setProperty("min-height", "0", "important");
+          }
+          document.documentElement.style.overflowX = "clip";
+          let frame = 0,
+            lastHeight = 0;
+          const measure = () => {
+            frame = 0;
+            const height = Math.ceil(
+              Math.max(document.body.scrollHeight, document.body.getBoundingClientRect().height),
+            );
+            if (height > 0 && height <= 20000 && height !== lastHeight) {
+              lastHeight = height;
+              parent.postMessage({ type: "usefulshelf:resize", height }, "*");
+            }
+          };
+          const schedule = () => {
+            if (!frame) frame = requestAnimationFrame(measure);
+          };
+          const observer = new ResizeObserver(schedule);
+          observer.observe(document.body);
+          window.addEventListener("resize", schedule);
+          const onMessage = (event) => {
+            if (event.source === parent && event.data?.type === "usefulshelf:measure") {
+              // The first resize may precede parent hydration. A measurement request
+              // must acknowledge even an unchanged height, so that message is recovered.
+              lastHeight = 0;
+              schedule();
+            }
+          };
+          window.addEventListener("message", onMessage);
+          document.fonts?.ready.then(schedule);
+          window.addEventListener(
+            "pagehide",
+            () => {
+              observer.disconnect();
+              cancelAnimationFrame(frame);
+              window.removeEventListener("resize", schedule);
+              window.removeEventListener("message", onMessage);
+            },
+            { once: true },
+          );
+          schedule();
+        }
+        if (document.readyState === "loading")
+          document.addEventListener("DOMContentLoaded", boot, { once: true });
+        else boot();
+      })();
+    </script>
+    <!-- usefulshelf-runtime:end -->
+    <script>
+      (function () {
+        const titles = {{titles_json}};
+        const bodies = {{bodies_json}};
+        const customMeta = {{custom_meta_json}};
+        const customTitles = new Set(customMeta.titles || []);
+        const customBodies = new Set(customMeta.bodies || []);
+        const pageTitle = document.getElementById("page-title");
+        const pageBody = document.getElementById("page-body");
+        const sidebar = document.getElementById("docs-sidebar");
+        const menuToggle = document.getElementById("menu-toggle");
+        const mobileMq = matchMedia("(max-width: 720px)");
+        const allNav = [...document.querySelectorAll(".nav-btn[data-id], .sub-btn[data-id]")];
+
+        function setSidebarOpen(open) {
+          if (!sidebar || !menuToggle) return;
+          const isMobile = mobileMq.matches;
+          const expanded = isMobile && open;
+          sidebar.classList.toggle("mobile-open", expanded);
+          sidebar.inert = isMobile && !expanded;
+          menuToggle.setAttribute("aria-expanded", String(expanded));
+        }
+
+        if (menuToggle) {
+          menuToggle.addEventListener("click", () => {
+            const open = menuToggle.getAttribute("aria-expanded") === "true";
+            setSidebarOpen(!open);
+          });
+        }
+        document.addEventListener("keydown", (event) => {
+          if (
+            event.key === "Escape" &&
+            mobileMq.matches &&
+            menuToggle &&
+            menuToggle.getAttribute("aria-expanded") === "true"
+          ) {
+            setSidebarOpen(false);
+            menuToggle.focus();
+          }
+        });
+        mobileMq.addEventListener("change", () => setSidebarOpen(false));
+        setSidebarOpen(false);
+
+        const crumbArea = document.getElementById("crumb-area");
+        const crumbSlug = document.getElementById("crumb-slug");
+        const snippetFile = document.getElementById("snippet-file");
+        const snippetLang = document.getElementById("snippet-lang");
+        const snippetCode = document.getElementById("snippet-code");
+        const snippets = {
+          what: {
+            file: "atlas.config.ts",
+            lang: "TS",
+            code: 'import { createClient } from "@atlas/sdk";\n\nconst client = createClient({\n  region: "edge-auto",\n  dataset: "telemetry-prod",\n  batchSize: 500,\n});',
+          },
+          quickstart: {
+            file: "ingest.sh",
+            lang: "SHELL",
+            code: 'atlas ingest --dataset telemetry-prod \\\n  --region edge-auto \\\n  --payload \'[{"service":"checkout","latency_ms":42,"ok":true}]\'',
+          },
+          edge: {
+            file: "edge-collector.yaml",
+            lang: "YAML",
+            code: "collector:\n  mode: regional-edge\n  flush_interval: 250ms\n  buffer_limit_mb: 64\n  compression: zstd",
+          },
+          query: {
+            file: "latency.apl",
+            lang: "APL",
+            code: "['telemetry-prod']\n| where _time > ago(1h) and status >= 500\n| summarize p95 = percentile(latency_ms, 95) by service\n| sort by p95 desc",
+          },
+          "console-query": {
+            file: "console.apl",
+            lang: "APL",
+            code: "['events-live']\n| where route startswith '/v2/'\n| summarize count() by bin(_time, 5m), region",
+          },
+        };
+
+        function paintSnippet(target, source) {
+          if (!target) return;
+          target.textContent = "";
+          const rx =
+            /("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|\b(import|from|const|where|summarize|sort|by|and|atlas|ingest)\b|\b([a-zA-Z_][\w-]*)(?=:)|\b(\d+(?:ms|m|h)?)\b/g;
+          let pos = 0;
+          let m;
+          while ((m = rx.exec(source))) {
+            if (m.index > pos) target.append(document.createTextNode(source.slice(pos, m.index)));
+            const s = document.createElement("span");
+            s.className = m[1] ? "tok-str" : m[2] ? "tok-kw" : m[3] ? "tok-key" : "tok-num";
+            s.textContent = m[0];
+            target.append(s);
+            pos = rx.lastIndex;
+          }
+          if (pos < source.length) target.append(document.createTextNode(source.slice(pos)));
+        }
+
+        function updateSnippet(key, areaLabel, slugLabel) {
+          const entry = snippets[key] || snippets.what;
+          if (crumbArea && areaLabel) crumbArea.textContent = areaLabel;
+          if (crumbSlug && slugLabel) crumbSlug.textContent = slugLabel;
+          if (snippetFile) snippetFile.textContent = entry.file;
+          if (snippetLang) snippetLang.textContent = entry.lang;
+          paintSnippet(snippetCode, entry.code);
+        }
+
+        function setActive(id) {
+          allNav.forEach((el) => {
+            if (el.dataset.id === id) el.setAttribute("aria-current", "page");
+            else el.removeAttribute("aria-current");
+          });
+          const activeBtn = allNav.find((el) => el.dataset.id === id);
+          const secLabel = activeBtn
+            ?.closest(".section")
+            ?.querySelector(".section-label")
+            ?.textContent?.trim();
+          const rawTitle = titles[id] || id;
+          pageTitle.textContent = customTitles.has(id)
+            ? rawTitle
+            : window.__usefulshelfText(rawTitle);
+          const body = bodies[id] || bodies._default;
+          pageBody.textContent = customBodies.has(id) ? body : window.__usefulshelfText(body);
+          document.body.dataset.active = id;
+          updateSnippet(id, secLabel || window.__usefulshelfText("Platform Overview"), id);
+        }
+
+        document.querySelectorAll("[data-jump]").forEach((link) => {
+          link.addEventListener("click", (event) => {
+            event.preventDefault();
+            const targetId = link.dataset.jump;
+            const targetBtn = allNav.find((el) => el.dataset.id === targetId);
+            if (!targetBtn) return;
+            const parentSub = targetBtn.closest(".sub");
+            if (parentSub && !parentSub.classList.contains("open")) {
+              parentSub.inert = false;
+              parentSub.classList.add("open");
+              document
+                .querySelector(`[aria-controls="${parentSub.id}"]`)
+                ?.setAttribute("aria-expanded", "true");
+            }
+            activateDocumentation();
+            setActive(targetId);
+          });
+        });
+
+        document.querySelectorAll(".nav-btn.expandable").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const open = btn.getAttribute("aria-expanded") === "true";
+            const sub = document.getElementById(btn.getAttribute("aria-controls"));
+            btn.setAttribute("aria-expanded", open ? "false" : "true");
+            if (sub) {
+              sub.classList.toggle("open", !open);
+              sub.inert = open;
+            }
+            activateDocumentation();
+            setActive(btn.dataset.id);
+          });
+        });
+
+        document.querySelectorAll(".nav-btn:not(.expandable), .sub-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activateDocumentation();
+            setActive(btn.dataset.id);
+            if (mobileMq.matches) setSidebarOpen(false);
+          });
+        });
+
+        const tabs = [...document.querySelectorAll(".tab")];
+        function selectTab(tab) {
+          tabs.forEach((item) => {
+            item.setAttribute("aria-selected", String(item === tab));
+            item.tabIndex = item === tab ? 0 : -1;
+          });
+          document.getElementById("content").setAttribute("aria-labelledby", tab.id);
+          if (tab.dataset.tab === "query") {
+            pageTitle.textContent = window.__usefulshelfText("Query Reference");
+            pageBody.textContent = window.__usefulshelfText(
+              "Query operators, functions, and examples. Replace this sample content with your reference documentation.",
+            );
+            updateSnippet("query", window.__usefulshelfText("Query Reference"), "apl-operators");
+          } else {
+            setActive(document.body.dataset.active || "what");
+          }
+        }
+        function activateDocumentation() {
+          selectTab(tabs[0]);
+        }
+        tabs.forEach((tab, index) => {
+          tab.addEventListener("click", () => selectTab(tab));
+          tab.addEventListener("keydown", (event) => {
+            let next;
+            if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+            if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+            if (event.key === "Home") next = 0;
+            if (event.key === "End") next = tabs.length - 1;
+            if (next === undefined) return;
+            event.preventDefault();
+            tabs[next].focus();
+            selectTab(tabs[next]);
+          });
+        });
+
+        const initial = document.body.dataset.active || "what";
+        setActive(initial);
+        const selected = allNav.find((item) => item.dataset.id === initial);
+        const submenu = selected?.closest(".sub");
+        if (submenu) {
+          submenu.inert = false;
+          submenu.classList.add("open");
+          document
+            .querySelector(`[aria-controls="${submenu.id}"]`)
+            .setAttribute("aria-expanded", "true");
+        }
+      })();
+    </script>
+  </body>
+</html>

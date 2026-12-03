@@ -1,0 +1,1786 @@
+<!doctype html>
+<html lang="{{htmlLang}}" {{htmlLangAttr}}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title {{titleCustomAttr}}>{{title}}</title>
+    <style>
+      :root {
+        --bg: #0a0d0d;
+        --surface: #111616;
+        --surface-elevated: #151c1b;
+        --line: #232c28;
+        --line-strong: #313d37;
+        --ink: #f2f5f0;
+        --muted: #98a69a;
+        --accent: {{accent}};
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 84px;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background-color: var(--bg);
+        background-image:
+          radial-gradient(
+            circle at 74% 20%,
+            color-mix(in srgb, var(--accent) 12%, transparent),
+            transparent 44%
+          ),
+          radial-gradient(circle at 18% 8%, rgba(255, 255, 255, 0.03), transparent 38%),
+          radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+        background-size:
+          auto,
+          auto,
+          24px 24px;
+        font:
+          15px/1.58 -apple-system,
+          BlinkMacSystemFont,
+          "PingFang SC",
+          "Segoe UI",
+          "Helvetica Neue",
+          Arial,
+          sans-serif;
+      }
+      button,
+      a {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      textarea:focus-visible {
+        outline: 2.5px solid var(--accent);
+        outline-offset: 3px;
+      }
+      button:disabled {
+        cursor: wait;
+        opacity: 0.65;
+      }
+      .mono {
+        font:
+          500 11px/1.5 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          Consolas,
+          monospace;
+        letter-spacing: 0.06em;
+      }
+      header {
+        height: 68px;
+        padding: 0 5vw;
+        border-bottom: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        background: color-mix(in srgb, var(--bg) 84%, transparent);
+        backdrop-filter: blur(16px) saturate(1.4);
+        -webkit-backdrop-filter: blur(16px) saturate(1.4);
+        z-index: 10;
+      }
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        max-width: 50%;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        overflow-wrap: anywhere;
+        color: var(--ink);
+      }
+      .logo b {
+        display: block;
+        width: 24px;
+        height: 24px;
+        background: linear-gradient(
+          145deg,
+          color-mix(in srgb, var(--accent) 65%, #ffffff),
+          var(--accent)
+        );
+        clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+        filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 42%, transparent));
+        flex-shrink: 0;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+      nav a {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--muted);
+        transition: color 160ms ease;
+      }
+      @media (hover: hover) {
+        nav a:hover {
+          color: var(--ink);
+        }
+      }
+      .nav-cta {
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        padding: 8px 16px;
+        color: var(--ink);
+        background: color-mix(in srgb, var(--surface-elevated) 80%, transparent);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        transition:
+          border-color 160ms ease,
+          background-color 160ms ease;
+      }
+      @media (hover: hover) {
+        .nav-cta:hover {
+          border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+          background: color-mix(in srgb, var(--accent) 10%, var(--surface-elevated));
+        }
+      }
+      .menu {
+        display: none;
+        background: var(--surface);
+        border: 1px solid var(--line-strong);
+        border-radius: 8px;
+        color: var(--ink);
+        padding: 8px 13px;
+      }
+      main {
+        max-width: 1440px;
+        margin: auto;
+      }
+      .hero {
+        padding: 44px 5vw 46px;
+        display: grid;
+        grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+        gap: 4.5vw;
+        align-items: center;
+      }
+      .eyebrow {
+        color: var(--accent);
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--line));
+        background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+      }
+      .eyebrow:before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+        box-shadow: 0 0 10px currentColor;
+      }
+      h1 {
+        font-weight: 600;
+        font-size: clamp(40px, 4.7vw, 66px);
+        line-height: 1.04;
+        letter-spacing: -0.04em;
+        margin: 22px 0 18px;
+        max-width: 600px;
+        overflow-wrap: anywhere;
+        text-wrap: balance;
+        background: linear-gradient(180deg, #ffffff 15%, #cfd8d1 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      :lang(zh) h1 {
+        font-size: clamp(32px, 3.8vw, 52px);
+        line-height: 1.18;
+        letter-spacing: -0.02em;
+        word-break: keep-all;
+      }
+      .lead {
+        color: var(--muted);
+        max-width: 450px;
+        font-size: 15.5px;
+        line-height: 1.68;
+        margin: 0;
+        text-wrap: pretty;
+      }
+      :lang(zh) .lead {
+        max-width: 460px;
+      }
+      .actions {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+        margin-top: 28px;
+      }
+      .primary {
+        padding: 13px 22px;
+        background: linear-gradient(
+          180deg,
+          color-mix(in srgb, var(--accent) 88%, #ffffff),
+          var(--accent)
+        );
+        border: 1px solid color-mix(in srgb, var(--accent) 65%, #ffffff);
+        border-radius: 10px;
+        color: #081009;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        box-shadow:
+          0 12px 28px color-mix(in srgb, var(--accent) 26%, rgba(0, 0, 0, 0.4)),
+          inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        transition:
+          transform 160ms ease,
+          box-shadow 180ms ease,
+          filter 160ms ease;
+      }
+      @media (hover: hover) {
+        .primary:hover:not(:disabled) {
+          transform: translateY(-1.5px);
+          filter: brightness(1.05);
+          box-shadow:
+            0 16px 34px color-mix(in srgb, var(--accent) 34%, rgba(0, 0, 0, 0.45)),
+            inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        }
+      }
+      .text-link {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--ink);
+        border-bottom: 1px solid color-mix(in srgb, var(--muted) 60%, transparent);
+        padding: 8px 2px;
+        transition:
+          border-color 160ms ease,
+          color 160ms ease;
+      }
+      @media (hover: hover) {
+        .text-link:hover {
+          color: var(--accent);
+          border-color: var(--accent);
+        }
+      }
+      .terminal {
+        position: relative;
+        min-width: 0;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px;
+        background: linear-gradient(180deg, #161d1c 0%, #101514 100%);
+        box-shadow:
+          0 32px 72px rgba(0, 0, 0, 0.62),
+          0 0 0 1px rgba(0, 0, 0, 0.45),
+          0 0 64px color-mix(in srgb, var(--accent) 10%, transparent),
+          inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+      }
+      .terminal-head {
+        padding: 13px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.025);
+        color: var(--muted);
+      }
+      .terminal-file {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .win-dots {
+        display: inline-flex;
+        gap: 6px;
+      }
+      .win-dots em {
+        display: block;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+      .terminal-head > span:last-child {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--ink);
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--accent) 10%, rgba(255, 255, 255, 0.03));
+        border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+        font-size: 10px;
+      }
+      .terminal-head i {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 8px var(--accent);
+      }
+      .tabs {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 12px 18px 0;
+        border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+      }
+      .tab {
+        background: none;
+        color: var(--muted);
+        border: 0;
+        border-bottom: 2px solid transparent;
+        padding: 6px 10px 10px;
+        font:
+          500 11.5px ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        transition:
+          color 150ms ease,
+          border-color 150ms ease;
+      }
+      @media (hover: hover) {
+        .tab:hover {
+          color: var(--ink);
+        }
+      }
+      .tab[aria-pressed="true"] {
+        color: var(--ink);
+        border-color: var(--accent);
+      }
+      .copy {
+        margin-left: auto;
+        margin-bottom: 6px;
+        padding: 5px 11px;
+        border: 1px solid var(--line-strong);
+        border-radius: 7px;
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--ink);
+      }
+      @media (hover: hover) {
+        .copy:hover {
+          border-color: var(--accent);
+          color: var(--accent);
+        }
+      }
+      .code-note {
+        font:
+          11px/1.5 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        margin: 12px 18px 0;
+        color: var(--muted);
+      }
+      .code-frame {
+        position: relative;
+        margin: 10px 18px 14px;
+        border-radius: 10px;
+        border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+        background: #0b0f0f;
+        box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.45);
+        overflow: hidden;
+      }
+      .code-frame::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 44px;
+        pointer-events: none;
+        background: linear-gradient(
+          90deg,
+          rgba(11, 15, 15, 0) 0%,
+          rgba(11, 15, 15, 0.92) 84%,
+          #0b0f0f 100%
+        );
+        transition: opacity 160ms ease;
+      }
+      .code-frame.scrolled-end::after {
+        opacity: 0;
+      }
+      pre {
+        white-space: pre;
+        overflow-x: auto;
+        font:
+          11.5px/1.7 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          Consolas,
+          monospace;
+        margin: 0;
+        padding: 14px 36px 14px 16px;
+        background: transparent;
+        color: #d6e4d5;
+        min-height: 152px;
+      }
+      .tok-kw {
+        color: var(--accent);
+        font-weight: 500;
+      }
+      .tok-str {
+        color: #f4d38c;
+      }
+      .tok-num {
+        color: #7ee3d4;
+      }
+      .tok-fn {
+        color: #f4f8f5;
+      }
+      .tok-com {
+        color: #7c8c82;
+        font-style: italic;
+      }
+      .sample-input {
+        margin: 0 18px 14px;
+        padding: 0 12px;
+        border-radius: 9px;
+        border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+        background: rgba(255, 255, 255, 0.02);
+        color: var(--muted);
+      }
+      .sample-input summary {
+        cursor: pointer;
+        font:
+          500 11.5px ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        padding: 9px 0;
+        color: var(--ink);
+      }
+      .sample-input label {
+        display: block;
+        font:
+          10.5px/1.6 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        margin: 4px 0 6px;
+      }
+      .sample-input textarea {
+        width: 100%;
+        min-height: 118px;
+        resize: vertical;
+        background: #0a0d0d;
+        color: var(--ink);
+        border: 1px solid var(--line-strong);
+        border-radius: 8px;
+        padding: 10px 12px;
+        font:
+          12px/1.65 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+      }
+      .sample-presets {
+        display: flex;
+        gap: 10px;
+        margin: 10px 0 12px;
+      }
+      .sample-presets button {
+        background: var(--surface-elevated);
+        border: 1px solid var(--line-strong);
+        border-radius: 7px;
+        color: var(--ink);
+        font-size: 11px;
+        font-weight: 500;
+        padding: 6px 11px;
+      }
+      @media (hover: hover) {
+        .sample-presets button:hover:not(:disabled) {
+          border-color: var(--accent);
+          color: var(--accent);
+        }
+      }
+      #code {
+        max-height: 196px;
+        overflow: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #2f3b35 transparent;
+      }
+      .flow {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        padding: 12px 18px;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        background: rgba(0, 0, 0, 0.18);
+      }
+      .step {
+        padding: 9px 10px;
+        border-radius: 8px;
+        border: 1px solid color-mix(in srgb, var(--line) 90%, transparent);
+        background: rgba(255, 255, 255, 0.025);
+        text-align: center;
+        color: var(--muted);
+        font:
+          600 10.5px/1.3 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        letter-spacing: 0.04em;
+        transition:
+          background-color 180ms ease,
+          border-color 180ms ease,
+          color 180ms ease,
+          box-shadow 180ms ease;
+      }
+      .step[data-state="active"] {
+        background: color-mix(in srgb, var(--accent) 16%, #131c15);
+        border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+        color: var(--accent);
+        box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 22%, transparent);
+      }
+      .step[data-state="done"] {
+        background: color-mix(in srgb, var(--accent) 9%, #121914);
+        border-color: color-mix(in srgb, var(--accent) 36%, transparent);
+        color: var(--accent);
+      }
+      .step[data-state="error"] {
+        background: rgba(255, 168, 118, 0.12);
+        border-color: rgba(255, 176, 130, 0.5);
+        color: #ffc49a;
+      }
+      .result {
+        padding: 14px 18px;
+        color: #c2cfc5;
+        min-height: 62px;
+        font:
+          11px/1.65 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        overflow-wrap: anywhere;
+        background: rgba(0, 0, 0, 0.22);
+      }
+      .metrics {
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        background: linear-gradient(180deg, rgba(18, 24, 23, 0.72), rgba(11, 15, 15, 0.72));
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .metric {
+        padding: 26px 5vw;
+        border-right: 1px solid var(--line);
+      }
+      .metric:last-child {
+        border-right: 0;
+      }
+      .metric-label {
+        color: var(--muted);
+      }
+      .metric-value {
+        font-size: 38px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.04em;
+        margin: 8px 0 6px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--ink);
+      }
+      .metric-value svg {
+        width: 86px;
+        height: 36px;
+        color: var(--accent);
+        filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 32%, transparent));
+      }
+      .metric-note {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .products {
+        padding: 64px 5vw;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 5vw;
+        align-items: center;
+      }
+      h2 {
+        font-size: clamp(30px, 3.2vw, 46px);
+        font-weight: 600;
+        letter-spacing: -0.035em;
+        line-height: 1.12;
+        margin: 20px 0 26px;
+        color: var(--ink);
+      }
+      .accordion {
+        display: grid;
+        gap: 10px;
+      }
+      .acc-item {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: linear-gradient(180deg, rgba(22, 29, 28, 0.7), rgba(15, 20, 19, 0.85));
+        overflow: hidden;
+        transition: border-color 180ms ease;
+      }
+      .acc-button {
+        width: 100%;
+        background: none;
+        border: 0;
+        color: var(--ink);
+        text-align: left;
+        padding: 17px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 14.5px;
+        font-weight: 550;
+      }
+      .acc-button span {
+        display: inline-grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        border: 1px solid var(--line-strong);
+        background: rgba(255, 255, 255, 0.03);
+        font-size: 14px;
+        line-height: 1;
+        flex-shrink: 0;
+      }
+      .acc-button[aria-expanded="true"] {
+        color: var(--accent);
+        background: color-mix(in srgb, var(--accent) 6%, transparent);
+      }
+      .acc-button[aria-expanded="true"] span {
+        border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+        color: var(--accent);
+      }
+      .acc-body {
+        color: var(--muted);
+        font-size: 13.5px;
+        line-height: 1.65;
+        padding: 0 18px 18px;
+        max-width: 100%;
+        margin: 0;
+      }
+      .inspector {
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 16px;
+        background-color: #101614;
+        background-image:
+          radial-gradient(
+            circle at 50% 45%,
+            color-mix(in srgb, var(--accent) 8%, transparent),
+            transparent 64%
+          ),
+          linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+        background-size:
+          auto,
+          24px 24px,
+          24px 24px;
+        padding: 24px;
+        min-width: 0;
+        box-shadow:
+          0 24px 56px rgba(0, 0, 0, 0.48),
+          inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+      .inspect-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--accent);
+        margin-bottom: 22px;
+      }
+      .document {
+        max-width: 368px;
+        margin: auto;
+        background: linear-gradient(180deg, #f4f5ee 0%, #e7eae0 100%);
+        color: #1c2419;
+        padding: 24px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        box-shadow:
+          0 20px 38px rgba(0, 0, 0, 0.42),
+          0 1px 0 rgba(255, 255, 255, 0.9) inset;
+      }
+      .doc-header {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        border-bottom: 1px solid #c2cbb8;
+        padding-bottom: 18px;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+      }
+      .doc-title {
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        margin: 18px 0;
+        padding: 4px 6px;
+        border-radius: 5px;
+      }
+      .doc-lines {
+        display: grid;
+        gap: 8px;
+        margin: 18px 0 22px;
+      }
+      .doc-lines span {
+        height: 5px;
+        border-radius: 99px;
+        background: #c5cebc;
+      }
+      .doc-lines span:nth-child(2) {
+        width: 72%;
+      }
+      .doc-lines span:nth-child(4) {
+        width: 46%;
+      }
+      .doc-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        border-top: 1px solid #c7d0be;
+        padding: 9px 6px;
+        font-size: 11.5px;
+        border-radius: 5px;
+      }
+      .highlight {
+        outline: 2px solid #2d7a47;
+        outline-offset: 2px;
+        background: rgba(124, 212, 118, 0.18);
+      }
+      .inspect-bottom {
+        color: var(--accent);
+        margin-top: 20px;
+        padding: 11px 14px;
+        border-radius: 9px;
+        background: rgba(0, 0, 0, 0.34);
+        border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--line));
+        min-height: 44px;
+        font-size: 11px;
+      }
+      footer {
+        padding: 20px 5vw;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        color: var(--muted);
+        font-size: 10.5px;
+      }
+      dialog {
+        border: 1px solid var(--line-strong);
+        border-radius: 14px;
+        background: var(--surface-elevated);
+        color: var(--ink);
+        padding: 24px;
+        max-width: 90vw;
+        box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65);
+      }
+      dialog::backdrop {
+        background: rgba(4, 7, 6, 0.72);
+        backdrop-filter: blur(6px);
+      }
+      dialog textarea {
+        width: min(500px, 75vw);
+        height: 220px;
+        background: var(--bg);
+        color: var(--ink);
+        border: 1px solid var(--line-strong);
+        border-radius: 8px;
+        padding: 14px;
+        font:
+          12px/1.6 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+      }
+      dialog button {
+        margin-top: 14px;
+      }
+      #feedback {
+        font-size: 11.5px;
+        color: var(--muted);
+        min-height: 18px;
+        margin-top: 12px;
+      }
+      @media (max-width: 840px) {
+        header {
+          height: 64px;
+        }
+        .menu {
+          display: block;
+        }
+        nav {
+          display: none;
+          position: absolute;
+          top: 64px;
+          left: 0;
+          right: 0;
+          flex-direction: column;
+          align-items: stretch;
+          padding: 20px 5vw;
+          background: color-mix(in srgb, var(--bg) 96%, transparent);
+          backdrop-filter: blur(16px);
+          border-bottom: 1px solid var(--line);
+          gap: 16px;
+        }
+        nav[data-open="true"] {
+          display: flex;
+        }
+        .hero,
+        .products {
+          grid-template-columns: 1fr;
+          padding: 32px 5vw;
+          gap: 30px;
+        }
+        h1 {
+          font-size: clamp(36px, 9.5vw, 52px);
+        }
+        :lang(zh) h1 {
+          font-size: clamp(28px, 7.8vw, 38px);
+        }
+        .metrics {
+          grid-template-columns: 1fr;
+        }
+        .metric {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+          padding: 18px 5vw;
+        }
+        .metric:last-child {
+          border: 0;
+        }
+        .metric-value {
+          font-size: 30px;
+        }
+        .inspector {
+          padding: 18px;
+        }
+        .document {
+          padding: 18px;
+        }
+        .actions {
+          flex-wrap: wrap;
+        }
+        footer {
+          padding: 18px 5vw;
+          flex-direction: column;
+          gap: 6px;
+        }
+        .hero .lead {
+          max-width: 100%;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="#top" class="logo" {{brandCustomAttr}}>
+        <b aria-hidden="true"></b>
+        {{brand}}
+      </a>
+      <button class="menu mono" aria-controls="navigation" aria-expanded="false">Menu</button>
+      <nav id="navigation">
+        <a href="#products">Platform</a>
+        <a href="#metrics">Observability</a>
+        <a href="#demo" class="nav-cta">Try the playground ↗</a>
+      </nav>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <div>
+          <div class="mono eyebrow">Infrastructure for what comes next</div>
+          <h1 {{titleCustomAttr}}>{{title}}</h1>
+          <p class="lead" {{descriptionCustomAttr}}>
+            {{description}}
+          </p>
+          <div class="actions">
+            <button class="primary" id="run">Run sample pipeline ↗</button>
+            <a href="#products" class="text-link">Explore the platform ↓</a>
+          </div>
+          <div id="feedback" role="status">Local playground · no account required</div>
+        </div>
+        <div class="terminal" id="demo">
+          <div class="terminal-head mono">
+            <div class="terminal-file">
+              <div class="win-dots" aria-hidden="true">
+                <em></em>
+                <em></em>
+                <em></em>
+              </div>
+              <span id="code-filename">invoice-parser.js</span>
+            </div>
+            <span>
+              <i></i>
+              LOCAL PLAYGROUND
+            </span>
+          </div>
+          <div class="tabs" aria-label="Code language">
+            <button class="tab" data-lang="javascript" aria-pressed="true">JavaScript</button>
+            <button class="tab" data-lang="python" aria-pressed="false">Python outline</button>
+            <button class="tab copy" id="copy">Copy ↗</button>
+          </div>
+          <p class="code-note" id="code-note">Actual JavaScript parser used by this playground.</p>
+          <div class="code-frame" id="code-frame">
+            <pre id="code">The JavaScript parser loads here.</pre>
+          </div>
+          <details class="sample-input">
+            <summary>Edit sample invoice text</summary>
+            <label for="invoice-text">
+              Plain text input · maximum 4,000 characters · USD workflow
+            </label>
+            <textarea id="invoice-text" maxlength="4000" spellcheck="false">
+INVOICE
+Vendor: Northline Studio
+Currency: USD
+Amount due: 2,450.00</textarea
+            >
+            <div class="sample-presets">
+              <button id="valid-sample">Valid sample</button>
+              <button id="invalid-sample">Invalid sample</button>
+            </div>
+          </details>
+          <div class="flow">
+            <div class="step" data-state="idle">01 / INGEST</div>
+            <div class="step" data-state="idle">02 / EXTRACT</div>
+            <div class="step" data-state="idle">03 / VALIDATE</div>
+          </div>
+          <div class="result" id="result" aria-live="polite">
+            Ready when you are.
+            <br />
+            Run the sample to inspect the result.
+          </div>
+        </div>
+      </section>
+      <section class="metrics" id="metrics" aria-label="Local sample metrics">
+        <div class="metric">
+          <div class="mono metric-label">COMPLETED RUNS</div>
+          <div class="metric-value">
+            <span id="runs">00</span>
+            <svg viewBox="0 0 80 35" aria-hidden="true">
+              <path
+                d="M0 30H15V22H30V26H45V13H60V6H80"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+            </svg>
+          </div>
+          <span class="metric-note">Your activity in this session</span>
+        </div>
+        <div class="metric">
+          <div class="mono metric-label">DOCUMENT FIELDS</div>
+          <div class="metric-value">
+            <span id="fields">—</span>
+            <svg viewBox="0 0 80 35" aria-hidden="true">
+              <path
+                d="M4 35V20M15 35V10M26 35V17M37 35V5M48 35V14M59 35V2M70 35V10"
+                stroke="currentColor"
+                stroke-width="6"
+              />
+            </svg>
+          </div>
+          <span class="metric-note">Structured from the sample invoice</span>
+        </div>
+        <div class="metric">
+          <div class="mono metric-label">PROCESSING MODE</div>
+          <div class="metric-value">
+            Sandbox
+            <span style="font-size: 17px; color: var(--accent)">↗</span>
+          </div>
+          <span class="metric-note">Text parsing in your browser · no upload</span>
+        </div>
+      </section>
+      <section class="products" id="products">
+        <div>
+          <div class="mono eyebrow">A clearer path from input to insight</div>
+          <h2>
+            Complex documents.
+            <br />
+            Simple building blocks.
+          </h2>
+          <div class="accordion">
+            <div class="acc-item">
+              <button class="acc-button" aria-expanded="true" aria-controls="body-0" data-mode="0">
+                01 — Classify the input
+                <span>−</span>
+              </button>
+              <p class="acc-body" id="body-0">
+                Identify the document type before your workflow begins. Give every input the right
+                route through your system.
+              </p>
+            </div>
+            <div class="acc-item">
+              <button class="acc-button" aria-expanded="false" aria-controls="body-1" data-mode="1">
+                02 — Extract what matters
+                <span>+</span>
+              </button>
+              <p class="acc-body" id="body-1" hidden>
+                Map unstructured content into named fields. Keep vendor, currency, and totals
+                readable and ready for the next step.
+              </p>
+            </div>
+            <div class="acc-item">
+              <button class="acc-button" aria-expanded="false" aria-controls="body-2" data-mode="2">
+                03 — Validate the result
+                <span>+</span>
+              </button>
+              <p class="acc-body" id="body-2" hidden>
+                Check required fields and currency before accepting a record. Make a clear boundary
+                between complete and incomplete data.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="inspector">
+          <div class="inspect-top mono">
+            <span>Document inspector</span>
+            <span id="mode-label">01 / CLASSIFY</span>
+          </div>
+          <div class="document">
+            <div class="doc-header">
+              <b>
+                NORTHLINE
+                <br />
+                STUDIO
+              </b>
+              <span>
+                INV–0248
+                <br />
+                SEP 26, 2026
+              </span>
+            </div>
+            <div class="doc-title highlight" id="doc-type">Invoice</div>
+            <div class="doc-lines" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="doc-row" id="vendor">
+              <span>Vendor</span>
+              <strong>Northline Studio</strong>
+            </div>
+            <div class="doc-row" id="currency">
+              <span>Currency</span>
+              <strong>USD</strong>
+            </div>
+            <div class="doc-row" id="total">
+              <span>Amount due</span>
+              <strong>$2,450.00</strong>
+            </div>
+          </div>
+          <div class="inspect-bottom mono" id="inspect-status">
+            Type identified → INVOICE
+            <br />
+            Route → invoice-flow
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="mono">
+      <span>{{brand}} / BUILT FOR THE NEXT STEP</span>
+      <span>LOCAL INTERACTIVE DEMO</span>
+    </footer>
+    <dialog id="copy-dialog">
+      <h3>Copy code</h3>
+      <p>Select and copy the code below.</p>
+      <textarea aria-label="Code to copy" readonly></textarea>
+      <br />
+      <button class="primary" id="close-dialog">Done</button>
+    </dialog>
+    <!-- usefulshelf-runtime:start -->
+    <script>
+      // Inlined into each downloadable template: no sibling runtime is required.
+      (() => {
+        "use strict";
+        const dictionary = {
+          "01 / CLASSIFY": "01 / 分类",
+          "01 / INGEST": "01 / 读取",
+          "01 — Classify the input": "01 — 识别输入类型",
+          "02 / EXTRACT": "02 / 提取",
+          "02 — Extract what matters": "02 — 提取关键字段",
+          "03 / VALIDATE": "03 / 校验",
+          "03 — Validate the result": "03 — 校验结果",
+          "A clearer path from input to insight": "从输入到结果，看清每一步。",
+          "Actual JavaScript parser used by this playground.":
+            "此演示实际使用的 JavaScript 解析器。",
+          "Amount due": "应付金额",
+          "Amount due must be a non-negative amount with up to two decimal places, at most 999,999,999.99":
+            "应付金额须为最多两位小数的非负数，且不超过 999999999.99",
+          "COMPLETED RUNS": "完成次数",
+          "Check required fields and currency before accepting a record. Make a clear boundary between complete and incomplete data.":
+            "接收记录前校验必填字段和货币，区分完整与不完整的数据。",
+          "Code copied to clipboard.": "代码已复制到剪贴板。",
+          "Code language": "代码语言",
+          "Code to copy": "待复制的代码",
+          "Complete. Text parsed and validated locally.": "已完成，文字已在本地解析并校验。",
+          "Complex documents.": "复杂文档。",
+          "Copy code": "复制代码",
+          "Copy ↗": "复制 ↗",
+          Currency: "货币",
+          "Currency must be a three-letter code": "货币需使用三字母代码",
+          "DOCUMENT FIELDS": "文档字段",
+          "Document inspector": "文档检查器",
+          Done: "完成",
+          "Edit sample invoice text": "编辑示例发票文本",
+          "Explore the platform ↓": "了解功能 ↓",
+          "Identify the document type before your workflow begins. Give every input the right route through your system.":
+            "在流程开始前识别文档类型，让每种输入进入合适的处理路径。",
+          "Illustrative pseudocode only. This tab is not executed.":
+            "仅供说明的伪代码，本页签不会执行。",
+          "Infrastructure for what comes next": "为下一步，搭好结构。",
+          "Invalid amount": "金额无效",
+          "Invalid sample": "无效示例",
+          "Invalid sample loaded. Run to see validation errors.":
+            "无效示例已载入，运行后查看校验错误。",
+          Invoice: "发票",
+          "LOCAL INTERACTIVE DEMO": "本地交互演示",
+          "LOCAL PLAYGROUND": "本地演示",
+          "Less plumbing.": "少一点繁琐。",
+          "Less plumbing. More possibility.": "少一点繁琐，多一些可能。",
+          List: "列表",
+          "Local playground · no account required": "本地演示 · 无需账号",
+          "Local sample metrics": "本地示例指标",
+          "Map unstructured content into named fields. Keep vendor, currency, and totals readable and ready for the next step.":
+            "将非结构化文本整理成具名字段，清楚保留供应方、货币与金额。",
+          Menu: "菜单",
+          Missing: "缺失",
+          "Missing INVOICE heading": "缺少 INVOICE 标题",
+          "More possibility.": "多一些可能。",
+          Observability: "可观测性",
+          "PROCESSING MODE": "处理方式",
+          "Parsed with validation errors. Edit the sample text and run again.":
+            "解析完成但校验未通过，请编辑示例后重试。",
+          "Parsing labeled document fields…": "正在解析具名字段…",
+          "Plain text input · maximum 4,000 characters · USD workflow":
+            "纯文本输入 · 最多 4000 字符 · 美元示例流程",
+          Platform: "平台",
+          "Processing sample…": "正在处理示例…",
+          "Processing stopped. Review the input and retry.": "处理已停止，请检查输入后重试。",
+          "Python outline": "Python 说明草图",
+          "Reading invoice text…": "正在读取发票文本…",
+          "Reading local text…": "正在读取本地文字…",
+          "Ready when you are.": "准备好就可以运行。",
+          "Route → invoice-flow": "处理路径 → invoice-flow",
+          "Run sample again ↗": "再次运行示例 ↗",
+          "Run sample pipeline ↗": "运行示例流程 ↗",
+          "Run the sample to inspect the result.": "运行示例，查看处理结果。",
+          "Sample document → INVOICE Run the parser to inspect your input.":
+            "示例文档 → INVOICE\n运行解析，检查输入。",
+          "Sample fields → vendor · currency · total": "示例字段 → 供应方 · 货币 · 总额",
+          Sandbox: "本地演示",
+          Select: "选择",
+          "Select and copy the code below.": "选择并复制下面的代码。",
+          "Simple building blocks.": "清晰模块。",
+          "Structured from the sample invoice": "从示例发票中提取的结构",
+          "Text parsing in your browser · no upload": "在浏览器中解析文字 · 不上传",
+          "The JavaScript parser loads here.": "此处显示实际使用的 JavaScript 解析器。",
+          "This workflow accepts USD only": "此示例流程仅接受 USD",
+          "Try the playground ↗": "试试本地演示 ↗",
+          "Turn complex documents into dependable workflows. One modular platform for everything you build next.":
+            "把复杂文档变成可靠的处理流程，用清晰模块搭起下一步。",
+          "Type identified → INVOICE": "识别类型 → INVOICE",
+          "USD workflow Run to validate your input.": "美元处理流程\n运行校验，检查输入。",
+          "Unknown document": "未知文档",
+          "Valid sample": "有效示例",
+          "Valid sample loaded. Run to parse and validate.": "有效示例已载入，运行以解析和校验。",
+          "Validating amount and currency…": "正在校验金额与货币…",
+          "Validation failed": "校验失败",
+          "Validation passed ✓ Required fields present · currency is USD":
+            "校验通过 ✓\n必填字段齐全 · 货币为 USD",
+          Vendor: "供应方",
+          "Vendor is required": "供应方不能为空",
+          "Your activity in this session": "本次访问中的操作",
+          name: "名称",
+          star: "星星",
+        };
+        const normalize = (value) => value.replace(/\s+/g, " ").trim();
+        const normalizeLang = (value) => {
+          if (!value) return "";
+          const lower = String(value).trim().toLowerCase();
+          if (lower === "zh" || lower.startsWith("zh-")) return "zh";
+          if (lower === "en" || lower.startsWith("en-")) return "en";
+          return "";
+        };
+        const readQueryLang = () => {
+          try {
+            return normalizeLang(new URLSearchParams(location.search).get("lang"));
+          } catch {
+            return "";
+          }
+        };
+        const resolveLang = () =>
+          readQueryLang() ||
+          normalizeLang(document.documentElement.dataset.skillLang) ||
+          (normalizeLang(document.documentElement.lang) === "zh" ? "zh" : "en");
+
+        let currentLang = resolveLang();
+        let chinese = currentLang === "zh";
+        document.documentElement.lang = chinese ? "zh-CN" : "en";
+
+        const actionZh = { receive: "收款", send: "发送", swap: "兑换" };
+        const flavorZh = {
+          vanilla: "香草",
+          berry: "莓果",
+          matcha: "抹茶",
+          cocoa: "可可",
+          citrus: "柑橘",
+          peach: "蜜桃",
+        };
+        const localizedAttrs = ["aria-label", "placeholder", "title", "data-hint"];
+        const skipSelector =
+          "script,style,pre,code,textarea,[contenteditable],[data-skill-custom-text]";
+        const originalTextNodes = new WeakMap();
+        const originalAttrs = new WeakMap();
+        let originalDocumentTitle = null;
+
+        window.__usefulshelfConfigure = (config) => {
+          const accent = document.documentElement.dataset.skillAccent;
+          return /^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(accent || "")
+            ? { ...config, accent }
+            : config;
+        };
+
+        window.__usefulshelfText = (value) => {
+          if (!chinese || typeof value !== "string") return value;
+          const normalized = normalize(value);
+          if (!normalized) return value;
+          const exact = dictionary[normalized];
+          if (exact !== undefined) return exact;
+          return value
+            .replace(/What is ([^?]+)\?/g, "什么是 $1？")
+            .replace(/(\d+) of 4 memories discovered/g, "已发现 $1 / 4 段回忆")
+            .replace(/PLAYING\s+(\d+)\s*\/\s*(\d+)/g, "正在播放 $1 / $2")
+            .replace(
+              /^(Vanilla|Berry|Matcha|Cocoa|Citrus|Peach)\s*·\s*(\d+)\s+bites?\s+to happiness$/i,
+              (_, flavor, count) =>
+                `${flavorZh[flavor.toLowerCase()] || flavor} · 还有 ${count} 口小快乐`,
+            )
+            .replace(/(\d+)\s+bites?\s+to happiness/g, "还有 $1 口小快乐")
+            .replace(/All gone!\s*(\d+)\s+cookies?\s+enjoyed\./g, "吃完啦！已享用 $1 枚饼干。")
+            .replace(
+              /\bPreview\s+(Receive|Send|Swap)\b/gi,
+              (_, action) => `预览${actionZh[action.toLowerCase()] || action}`,
+            )
+            .replace(
+              /^(Receive|Send|Swap)\s+preview:\s*(\$[\d.,]+)\s*·\s*no transaction sent$/i,
+              (_, action, amount) =>
+                `${actionZh[action.toLowerCase()] || action}预览：${amount} · 未发送真实交易`,
+            )
+            .replace(/(\d+)\s*\/\s*12\s+STICKERS/g, "$1 / 12 张贴纸")
+            .replace(/(\d+)\s+stickers? on your sheet\./g, "画布上有 $1 张贴纸。")
+            .replace(
+              /Landed in column (\d+)\.\s*Try a different launch position\./g,
+              "落在第 $1 列。换个发射位置试试。",
+            )
+            .replace(/Landed in column (\d+)\./g, "落在第 $1 列。")
+            .replace(/Try a different launch position\./g, "换个发射位置试试。")
+            .replace(/Selected sticker rotated to\s*(-?\d+)\s*degrees\./g, "所选贴纸旋转至 $1 度。")
+            .replace(/Selected sticker rotated to/g, "所选贴纸旋转至")
+            .replace(/collection opened\. Pick a shape to add\./g, "集合已展开，选一个图形加入。")
+            .replace(/added to your journal\./g, "已加入咖啡记录。")
+            .replace(/(\d+)\s+wish(?:es)?\s+added to your sky\./g, "$1 个愿望已加入夜空。")
+            .replace(/added to your sky\./g, "已加入夜空。")
+            .replace(/(\d+)\s+little clouds?\s+drifting by\./g, "$1 朵小云正轻轻飘过。")
+            .replace(/(\d+)\s+little clouds?/g, "$1 朵小云")
+            .replace(/drifting by\./g, "正轻轻飘过。")
+            .replace(
+              /Files stay on this device\. Maximum (\d+) MB\./g,
+              "文件留在此设备，最大 $1 MB。",
+            )
+            .replace(
+              /Packed ([\d,]+) bytes\. CRC32 ([0-9a-f]+)\. Download contains the complete file, ready to decode\./gi,
+              "已打包 $1 字节。CRC32 $2。下载文件包含完整内容，可直接解码。",
+            )
+            .replace(/· no transaction sent/g, "· 未发送真实交易");
+        };
+
+        function isCustomDocumentTitle(sourceTitle) {
+          const titleEl = document.querySelector("title");
+          if (titleEl?.hasAttribute("data-skill-custom-text")) return true;
+          const normalizedTitle = normalize(sourceTitle || "");
+          if (!normalizedTitle) return false;
+          for (const element of document.querySelectorAll("[data-skill-custom-text]")) {
+            if (normalize(element.textContent || "") === normalizedTitle) return true;
+          }
+          return false;
+        }
+
+        function applyLanguage(nextLang) {
+          const resolved = normalizeLang(nextLang) || "en";
+          currentLang = resolved;
+          chinese = resolved === "zh";
+          document.documentElement.lang = chinese ? "zh-CN" : "en";
+          if (!document.body) return;
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            if (node.parentElement?.closest(skipSelector)) continue;
+            if (chinese) {
+              const source = originalTextNodes.has(node)
+                ? originalTextNodes.get(node)
+                : node.textContent;
+              const next = window.__usefulshelfText(source);
+              if (next !== source) {
+                if (!originalTextNodes.has(node)) originalTextNodes.set(node, source);
+                if (node.textContent !== next) node.textContent = next;
+              }
+            } else if (originalTextNodes.has(node)) {
+              const source = originalTextNodes.get(node);
+              if (node.textContent !== source) node.textContent = source;
+            }
+          }
+
+          for (const element of document.querySelectorAll(
+            "[aria-label],[placeholder],[title],[data-hint]",
+          )) {
+            if (element.closest("[data-skill-custom-text]")) continue;
+            let saved = originalAttrs.get(element);
+            for (const name of localizedAttrs) {
+              if (!element.hasAttribute(name)) continue;
+              if (chinese) {
+                const source =
+                  saved && Object.prototype.hasOwnProperty.call(saved, name)
+                    ? saved[name]
+                    : element.getAttribute(name);
+                const next = window.__usefulshelfText(source);
+                if (next !== source) {
+                  if (!saved) {
+                    saved = {};
+                    originalAttrs.set(element, saved);
+                  }
+                  if (!Object.prototype.hasOwnProperty.call(saved, name)) {
+                    saved[name] = source;
+                  }
+                  if (element.getAttribute(name) !== next) element.setAttribute(name, next);
+                }
+              } else if (saved && Object.prototype.hasOwnProperty.call(saved, name)) {
+                if (element.getAttribute(name) !== saved[name]) {
+                  element.setAttribute(name, saved[name]);
+                }
+              }
+            }
+          }
+
+          if (!isCustomDocumentTitle(originalDocumentTitle)) {
+            const targetTitle = chinese
+              ? window.__usefulshelfText(originalDocumentTitle)
+              : originalDocumentTitle;
+            if (document.title !== targetTitle) document.title = targetTitle;
+          }
+        }
+
+        window.__usefulshelfSetLang = (lang) => {
+          const resolved = normalizeLang(lang) || "en";
+          if (document.documentElement.dataset.skillLang !== resolved) {
+            document.documentElement.dataset.skillLang = resolved;
+          }
+          applyLanguage(resolved);
+        };
+
+        function boot() {
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+          if (chinese) applyLanguage("zh");
+
+          let langObserver;
+          if (typeof MutationObserver === "function") {
+            langObserver = new MutationObserver(() => {
+              const next =
+                normalizeLang(document.documentElement.dataset.skillLang) || resolveLang();
+              if (next !== currentLang) applyLanguage(next);
+            });
+            langObserver.observe(document.documentElement, {
+              attributes: true,
+              attributeFilter: ["data-skill-lang"],
+            });
+            window.addEventListener("pagehide", () => langObserver.disconnect(), { once: true });
+          }
+
+          if (parent === window) return;
+          // Freeze viewport-based demo heights before measuring, avoiding vh feedback
+          // when the parent grows the iframe. Intentional inner demo scrollers remain.
+          const initialHeight = Math.max(360, Math.min(760, innerHeight));
+          function fixRules(rules) {
+            for (const rule of rules) {
+              if (rule.cssRules) fixRules(rule.cssRules);
+              if (!rule.style) continue;
+              if (/v[hbs]/.test(rule.style.minHeight))
+                rule.style.setProperty("min-height", "0", "important");
+              if (/v[hbs]/.test(rule.style.height))
+                rule.style.setProperty("height", `${initialHeight}px`, "important");
+            }
+          }
+          for (const sheet of document.styleSheets) {
+            try {
+              fixRules(sheet.cssRules);
+            } catch {
+              /* Same-file styles are sufficient. */
+            }
+          }
+          for (const element of [document.documentElement, document.body]) {
+            element.style.setProperty("height", "auto", "important");
+            element.style.setProperty("min-height", "0", "important");
+          }
+          document.documentElement.style.overflowX = "clip";
+          let frame = 0,
+            lastHeight = 0;
+          const measure = () => {
+            frame = 0;
+            const height = Math.ceil(
+              Math.max(document.body.scrollHeight, document.body.getBoundingClientRect().height),
+            );
+            if (height > 0 && height <= 20000 && height !== lastHeight) {
+              lastHeight = height;
+              parent.postMessage({ type: "usefulshelf:resize", height }, "*");
+            }
+          };
+          const schedule = () => {
+            if (!frame) frame = requestAnimationFrame(measure);
+          };
+          const observer = new ResizeObserver(schedule);
+          observer.observe(document.body);
+          window.addEventListener("resize", schedule);
+          const onMessage = (event) => {
+            if (event.source === parent && event.data?.type === "usefulshelf:measure") {
+              // The first resize may precede parent hydration. A measurement request
+              // must acknowledge even an unchanged height, so that message is recovered.
+              lastHeight = 0;
+              schedule();
+            }
+          };
+          window.addEventListener("message", onMessage);
+          document.fonts?.ready.then(schedule);
+          window.addEventListener(
+            "pagehide",
+            () => {
+              observer.disconnect();
+              cancelAnimationFrame(frame);
+              window.removeEventListener("resize", schedule);
+              window.removeEventListener("message", onMessage);
+            },
+            { once: true },
+          );
+          schedule();
+        }
+        if (document.readyState === "loading")
+          document.addEventListener("DOMContentLoaded", boot, { once: true });
+        else boot();
+      })();
+    </script>
+    <!-- usefulshelf-runtime:end -->
+    <script>
+      (() => {
+        "use strict";
+        const $ = (s) => document.querySelector(s);
+        function parseInvoice(text) {
+          const field = (name) => {
+            const row = text
+              .split(/\r?\n/)
+              .find((line) => line.toLowerCase().startsWith(name.toLowerCase() + ":"));
+            return row ? row.slice(row.indexOf(":") + 1).trim() : "";
+          };
+          const amount = field("Amount due");
+          const amountFormat = /^(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?$/.test(amount);
+          const total = amountFormat ? Number(amount.replaceAll(",", "")) : null;
+          return {
+            type: /^INVOICE\s*$/im.test(text) ? "invoice" : "unknown",
+            vendor: field("Vendor"),
+            currency: field("Currency").toUpperCase(),
+            total,
+            amountFormat,
+          };
+        }
+        function validateInvoice(record) {
+          const errors = [];
+          if (record.type !== "invoice") errors.push("Missing INVOICE heading");
+          if (!record.vendor) errors.push("Vendor is required");
+          if (!/^[A-Z]{3}$/.test(record.currency))
+            errors.push("Currency must be a three-letter code");
+          else if (record.currency !== "USD") errors.push("This workflow accepts USD only");
+          if (
+            !record.amountFormat ||
+            !Number.isFinite(record.total) ||
+            record.total < 0 ||
+            record.total > 999999999.99
+          )
+            errors.push(
+              "Amount due must be a non-negative amount with up to two decimal places, at most 999,999,999.99",
+            );
+          return { valid: errors.length === 0, errors };
+        }
+        const samples = {
+          javascript: parseInvoice.toString() + "\n\n" + validateInvoice.toString(),
+          python:
+            '# Illustrative pseudocode only — not executed\n# The playground runs the JavaScript tab.\n\ntext = read_invoice_text()\nrecord = parse_labeled_fields(text)\ncheck_required_vendor(record)\ncheck_currency(record, expected="USD")\ncheck_non_negative_amount(record)\nshow_result_and_errors(record)',
+        };
+        function renderCode(source, lang) {
+          const pre = $("#code");
+          pre.textContent = "";
+          const pattern =
+            lang === "python"
+              ? /(#[^\n]*)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|\b(def|return|if|else|and|or|not|True|False|None)\b|\b(\d+(?:\.\d+)?)\b|\b([a-zA-Z_]\w*)(?=\()/g
+              : /(\/\/[^\n]*)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|\b(function|const|let|return|if|else|new|null|true|false)\b|\b(\d+(?:\.\d+)?)\b|\b([a-zA-Z_$][\w$]*)(?=\()/g;
+          let cursor = 0;
+          let match;
+          while ((match = pattern.exec(source))) {
+            if (match.index > cursor) {
+              pre.append(document.createTextNode(source.slice(cursor, match.index)));
+            }
+            const span = document.createElement("span");
+            span.className = match[1]
+              ? "tok-com"
+              : match[2]
+                ? "tok-str"
+                : match[3]
+                  ? "tok-kw"
+                  : match[4]
+                    ? "tok-num"
+                    : "tok-fn";
+            span.textContent = match[0];
+            pre.append(span);
+            cursor = pattern.lastIndex;
+          }
+          if (cursor < source.length) {
+            pre.append(document.createTextNode(source.slice(cursor)));
+          }
+          syncCodeFade();
+        }
+        function syncCodeFade() {
+          const pre = $("#code");
+          const frame = $("#code-frame");
+          if (!pre || !frame) return;
+          const atEnd =
+            pre.scrollWidth <= pre.clientWidth + 2 ||
+            pre.scrollLeft + pre.clientWidth >= pre.scrollWidth - 2;
+          frame.classList.toggle("scrolled-end", atEnd);
+        }
+        $("#code").addEventListener("scroll", syncCodeFade, { passive: true });
+        window.addEventListener("resize", syncCodeFade);
+        renderCode(samples.javascript, "javascript");
+        document.querySelectorAll("[data-lang]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              document
+                .querySelectorAll("[data-lang]")
+                .forEach((t) => t.setAttribute("aria-pressed", String(t === b)));
+              renderCode(samples[b.dataset.lang], b.dataset.lang);
+              $("#code-filename").textContent =
+                b.dataset.lang === "python" ? "workflow-outline.txt" : "invoice-parser.js";
+              $("#code-note").textContent =
+                b.dataset.lang === "python"
+                  ? window.__usefulshelfText(
+                      "Illustrative pseudocode only. This tab is not executed.",
+                    )
+                  : window.__usefulshelfText("Actual JavaScript parser used by this playground.");
+            }),
+        );
+        $("#copy").onclick = async () => {
+          try {
+            await navigator.clipboard.writeText($("#code").textContent);
+            $("#feedback").textContent = window.__usefulshelfText("Code copied to clipboard.");
+          } catch (e) {
+            $("#copy-dialog textarea").value = $("#code").textContent;
+            $("#copy-dialog").showModal();
+            $("#copy-dialog textarea").select();
+          }
+        };
+        $("#close-dialog").onclick = () => $("#copy-dialog").close();
+        $(".menu").onclick = () => {
+          const open = $(".menu").getAttribute("aria-expanded") !== "true";
+          $(".menu").setAttribute("aria-expanded", String(open));
+          $("#navigation").dataset.open = String(open);
+        };
+        document.querySelectorAll("nav a").forEach(
+          (a) =>
+            (a.onclick = () => {
+              $(".menu").setAttribute("aria-expanded", "false");
+              $("#navigation").dataset.open = "false";
+            }),
+        );
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && $("#navigation").dataset.open === "true") {
+            $(".menu").setAttribute("aria-expanded", "false");
+            $("#navigation").dataset.open = "false";
+            $(".menu").focus();
+          }
+        });
+        const validText = "INVOICE\nVendor: Northline Studio\nCurrency: USD\nAmount due: 2,450.00",
+          invalidText = "INVOICE\nVendor: \nCurrency: EUR\nAmount due: -10.999";
+        $("#valid-sample").onclick = () => {
+          $("#invoice-text").value = validText;
+          $("#feedback").textContent = window.__usefulshelfText(
+            "Valid sample loaded. Run to parse and validate.",
+          );
+        };
+        $("#invalid-sample").onclick = () => {
+          $("#invoice-text").value = invalidText;
+          $("#feedback").textContent = window.__usefulshelfText(
+            "Invalid sample loaded. Run to see validation errors.",
+          );
+        };
+        let runs = 0,
+          busy = false;
+        const stages = [...document.querySelectorAll(".step")],
+          labels = ["01 / INGEST", "02 / EXTRACT", "03 / VALIDATE"];
+        let messages = [
+          window.__usefulshelfText(
+            "Sample document → INVOICE\nRun the parser to inspect your input.",
+          ),
+          window.__usefulshelfText("Sample fields → vendor · currency · total"),
+          window.__usefulshelfText("USD workflow\nRun to validate your input."),
+        ];
+        function showInspector(record, validation) {
+          $("#doc-type").textContent =
+            record.type === "invoice"
+              ? window.__usefulshelfText("Invoice")
+              : window.__usefulshelfText("Unknown document");
+          $("#vendor strong").textContent = record.vendor || window.__usefulshelfText("Missing");
+          $("#currency strong").textContent =
+            record.currency || window.__usefulshelfText("Missing");
+          $("#total strong").textContent =
+            record.total === null
+              ? window.__usefulshelfText("Invalid amount")
+              : String(record.total);
+          messages = [
+            `Type identified → ${record.type.toUpperCase()}`,
+            `Parsed fields\nvendor: ${record.vendor || "(missing)"} · currency: ${record.currency || "(missing)"} · total: ${record.total === null ? "(invalid)" : record.total}`,
+            validation.valid
+              ? window.__usefulshelfText(
+                  "Validation passed ✓\nRequired fields present · currency is USD",
+                )
+              : window.__usefulshelfText("Validation failed\n") +
+                validation.errors.map(window.__usefulshelfText).join("\n"),
+          ];
+          const mode = Number(
+            document.querySelector('[data-mode][aria-expanded="true"]').dataset.mode,
+          );
+          $("#inspect-status").textContent = messages[mode];
+          $("#inspect-status").style.whiteSpace = "pre-line";
+        }
+        $("#run").onclick = async () => {
+          if (busy) return;
+          busy = true;
+          $("#run").disabled = true;
+          ["#invoice-text", "#valid-sample", "#invalid-sample"].forEach(
+            (selector) => ($(selector).disabled = true),
+          );
+          $("#run").textContent = window.__usefulshelfText("Processing sample…");
+          $("#result").textContent = window.__usefulshelfText("Reading local text…");
+          stages.forEach((s, i) => {
+            s.dataset.state = "idle";
+            s.textContent = labels[i];
+          });
+          let text = "",
+            record = null,
+            validation = null;
+          const steps = [
+            () => {
+              text = $("#invoice-text").value.slice(0, 4000);
+            },
+            () => {
+              record = parseInvoice(text);
+            },
+            () => {
+              validation = validateInvoice(record);
+            },
+          ];
+          try {
+            for (let i = 0; i < 3; i++) {
+              stages[i].dataset.state = "active";
+              stages[i].textContent = labels[i] + " …";
+              $("#feedback").textContent = [
+                window.__usefulshelfText("Reading invoice text…"),
+                window.__usefulshelfText("Parsing labeled document fields…"),
+                window.__usefulshelfText("Validating amount and currency…"),
+              ][i];
+              steps[i]();
+              await new Promise((r) => setTimeout(r, 250));
+              const failed = i === 2 && !validation.valid;
+              stages[i].dataset.state = failed ? "error" : "done";
+              stages[i].textContent = labels[i] + (failed ? " !" : " ✓");
+            }
+            runs++;
+            $("#runs").textContent = String(runs).padStart(2, "0");
+            $("#fields").textContent = String(
+              [record.vendor, record.currency, record.total].filter((v) => v !== "" && v !== null)
+                .length,
+            ).padStart(2, "0");
+            const result = {
+              vendor: record.vendor,
+              total: record.total,
+              currency: record.currency,
+              ...validation,
+            };
+            $("#result").textContent = JSON.stringify(result);
+            $("#feedback").textContent = validation.valid
+              ? window.__usefulshelfText("Complete. Text parsed and validated locally.")
+              : window.__usefulshelfText(
+                  "Parsed with validation errors. Edit the sample text and run again.",
+                );
+            showInspector(record, validation);
+          } catch (error) {
+            $("#result").textContent = "Unable to process this sample: " + error.message;
+            $("#feedback").textContent = window.__usefulshelfText(
+              "Processing stopped. Review the input and retry.",
+            );
+          } finally {
+            $("#run").disabled = false;
+            ["#invoice-text", "#valid-sample", "#invalid-sample"].forEach(
+              (selector) => ($(selector).disabled = false),
+            );
+            $("#run").textContent = window.__usefulshelfText("Run sample again ↗");
+            busy = false;
+          }
+        };
+        const highlights = [["doc-type"], ["vendor", "total"], ["currency"]];
+        document.querySelectorAll("[data-mode]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              const n = Number(b.dataset.mode);
+              document.querySelectorAll("[data-mode]").forEach((x, i) => {
+                const active = i === n;
+                x.setAttribute("aria-expanded", String(active));
+                x.querySelector("span").textContent = active ? "−" : "+";
+                document.getElementById(x.getAttribute("aria-controls")).hidden = !active;
+              });
+              document
+                .querySelectorAll(".highlight")
+                .forEach((e) => e.classList.remove("highlight"));
+              highlights[n].forEach((id) => document.getElementById(id).classList.add("highlight"));
+              $("#mode-label").textContent = ["01 / CLASSIFY", "02 / EXTRACT", "03 / VALIDATE"][n];
+              $("#inspect-status").textContent = messages[n];
+              $("#inspect-status").style.whiteSpace = "pre-line";
+            }),
+        );
+      })();
+    </script>
+  </body>
+</html>

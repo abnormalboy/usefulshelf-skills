@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="{{htmlLang}}" {{htmlLangAttr}}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title {{titleCustomAttr}}>{{title}}</title>
+    <style>
+      :root {
+        --bg: {{bg}};
+        --stage: {{stage}};
+        --text: {{text}};
+        --muted: {{muted}};
+        --accent: {{accent}};
+        --glass: {{glass}};
+        --glass-border: {{glassBorder}};
+        --shadow: {{shadow}};
+        --icon-radius: {{iconRadius}};
+        --nav-hide-ms: {{navHideMs}}ms;
+        --font:
+          -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Segoe UI", sans-serif;
+        --phone-w: 378px;
+        --phone-h: 616px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      body {
+        font-family: var(--font);
+        background-color: var(--bg);
+        background-image:
+          radial-gradient(ellipse 68% 58% at 50% 24%, rgba(255, 255, 255, 0.72), transparent 68%),
+          radial-gradient(
+            circle at 22% 82%,
+            color-mix(in srgb, var(--accent) 9%, transparent),
+            transparent 46%
+          );
+        color: var(--text);
+        display: grid;
+        place-items: center;
+        min-height: 100%;
+        padding: 18px 16px 24px;
+      }
+      body.theme-dark {
+        background-image:
+          radial-gradient(ellipse 64% 52% at 50% 22%, rgba(255, 255, 255, 0.065), transparent 64%),
+          radial-gradient(
+            circle at 50% 78%,
+            color-mix(in srgb, var(--accent) 12%, transparent),
+            transparent 52%
+          );
+      }
+      .wrap {
+        width: min(100%, 920px);
+        display: grid;
+        gap: 16px;
+        justify-items: center;
+      }
+      .meta {
+        text-align: center;
+        max-width: 560px;
+        overflow-wrap: anywhere;
+      }
+      .meta h1 {
+        margin: 0 0 6px;
+        font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+        font-weight: 680;
+        letter-spacing: -0.03em;
+        line-height: 1.18;
+      }
+      .meta p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+        line-height: 1.48;
+      }
+      .hint {
+        margin-top: 6px !important;
+        font-size: 0.8rem !important;
+        color: var(--muted);
+      }
+      .device-chassis {
+        position: relative;
+        width: min(100%, calc(var(--phone-w) + 22px));
+        padding: 11px;
+        border-radius: 54px;
+        background: linear-gradient(
+          145deg,
+          #e3e6ec 0%,
+          #9ca2ae 24%,
+          #d2d6de 48%,
+          #757b86 76%,
+          #c4c9d2 100%
+        );
+        box-shadow:
+          var(--shadow),
+          0 4px 12px rgba(15, 23, 42, 0.14),
+          inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
+          inset 0 -1.5px 2px rgba(15, 23, 42, 0.32);
+      }
+      body.theme-dark .device-chassis {
+        background: linear-gradient(
+          145deg,
+          #5c616d 0%,
+          #2a2d35 28%,
+          #4b505c 54%,
+          #1f2228 80%,
+          #464b56 100%
+        );
+      }
+      .device-chassis::before {
+        content: "";
+        position: absolute;
+        left: -3px;
+        top: 132px;
+        width: 3px;
+        height: 46px;
+        border-radius: 3px 0 0 3px;
+        background: linear-gradient(180deg, #b8bec8, #707682);
+        box-shadow: 0 58px 0 #8a909b;
+        pointer-events: none;
+      }
+      .device-chassis::after {
+        content: "";
+        position: absolute;
+        right: -3px;
+        top: 162px;
+        width: 3px;
+        height: 68px;
+        border-radius: 0 3px 3px 0;
+        background: linear-gradient(180deg, #b8bec8, #707682);
+        pointer-events: none;
+      }
+      .phone {
+        width: 100%;
+        height: min(74vh, var(--phone-h));
+        background-color: var(--stage);
+        border-radius: 43px;
+        border: 4px solid #0e1014;
+        box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.2),
+          0 0 0 1px rgba(0, 0, 0, 0.35);
+        position: relative;
+        overflow: hidden;
+      }
+      .phone::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.24) 0%,
+          rgba(255, 255, 255, 0.04) 22%,
+          transparent 44%
+        );
+        pointer-events: none;
+        z-index: 12;
+      }
+      .status {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 54px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 24px 0;
+        font-size: 13.5px;
+        font-weight: 650;
+        font-variant-numeric: tabular-nums;
+        z-index: 9;
+        pointer-events: none;
+        background: linear-gradient(
+          to bottom,
+          color-mix(in srgb, var(--stage) 92%, transparent) 55%,
+          transparent
+        );
+      }
+      .island {
+        position: absolute;
+        left: 50%;
+        top: 11px;
+        transform: translateX(-50%);
+        width: 106px;
+        height: 28px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, #111318 0%, #050608 100%);
+        box-shadow:
+          0 2px 8px rgba(0, 0, 0, 0.24),
+          inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding-right: 10px;
+      }
+      .island-lens {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 38% 36%, #3f6ec9 0%, #142244 45%, #05080f 85%);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+      }
+      .status .pills {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .status svg {
+        display: block;
+        height: 12px;
+        width: auto;
+      }
+      .home-bar {
+        position: absolute;
+        left: 50%;
+        bottom: 8px;
+        transform: translateX(-50%);
+        width: 120px;
+        height: 4.5px;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--text) 28%, transparent);
+        z-index: 10;
+        pointer-events: none;
+      }
+      .scroller {
+        position: absolute;
+        inset: 0;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        padding: 66px 26px 136px;
+        scrollbar-width: none;
+      }
+      .scroller::-webkit-scrollbar {
+        display: none;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px 22px;
+      }
+      .app {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        align-items: center;
+        gap: 9px;
+        text-decoration: none;
+        color: inherit;
+        cursor: default;
+        user-select: none;
+      }
+      .icon {
+        width: 100%;
+        aspect-ratio: 1;
+        border-radius: var(--icon-radius);
+        box-shadow:
+          0 12px 24px rgba(15, 23, 42, 0.14),
+          0 3px 6px rgba(15, 23, 42, 0.08),
+          inset 0 1.5px 1.5px rgba(255, 255, 255, 0.78),
+          inset 0 -2px 4px rgba(15, 23, 42, 0.12);
+        display: grid;
+        place-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .icon::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(
+          150deg,
+          rgba(255, 255, 255, 0.28) 0%,
+          rgba(255, 255, 255, 0.04) 38%,
+          transparent 54%
+        );
+        pointer-events: none;
+      }
+      .label {
+        font-size: 13px;
+        text-align: center;
+        overflow-wrap: anywhere;
+        max-width: 100%;
+        font-weight: 540;
+        letter-spacing: -0.01em;
+        color: var(--text);
+      }
+      /* Sculpted multi-layered iOS app icon skins */
+      .i-camera {
+        background: linear-gradient(160deg, #f0f2f5 0%, #c8cdd6 65%, #aeb5c2 100%);
+      }
+      .i-maps {
+        background: linear-gradient(145deg, #f1f5f9, #e2e8f0);
+      }
+      .i-weather {
+        background: linear-gradient(180deg, #3c98ff 0%, #1d64d8 64%, #1549ab 100%);
+      }
+      .i-share {
+        background: linear-gradient(180deg, #43a4ff 0%, #1762d4 100%);
+      }
+      .i-translate {
+        background: linear-gradient(165deg, #273242 0%, #111827 100%);
+      }
+      .i-wallet {
+        background: linear-gradient(180deg, #292c34 0%, #12141a 100%);
+      }
+      .i-mail {
+        background: linear-gradient(180deg, #4ab3ff 0%, #1e6de2 100%);
+      }
+      .i-passwords {
+        background: linear-gradient(165deg, #282c36 0%, #12141b 100%);
+      }
+      .i-music {
+        background: linear-gradient(155deg, #ff5f8d 0%, #f42c5c 52%, #cf1552 100%);
+      }
+      .i-settings {
+        background: linear-gradient(180deg, #d7dce4 0%, #99a1b0 100%);
+      }
+      .i-photos {
+        background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      }
+      .i-notes {
+        background: linear-gradient(180deg, #ffffff 0%, #f7f4e9 100%);
+      }
+      .glyph {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .nav {
+        position: absolute;
+        left: 20px;
+        right: 20px;
+        bottom: max(26px, env(safe-area-inset-bottom));
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 8;
+      }
+      .pill {
+        width: 160px;
+        height: 56px;
+        border-radius: 999px;
+        background:
+          linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.56) 0%,
+            rgba(255, 255, 255, 0.14) 52%,
+            rgba(180, 232, 255, 0.18) 100%
+          ),
+          var(--glass);
+        border: 1px solid var(--glass-border);
+        backdrop-filter: blur(26px) saturate(1.85);
+        -webkit-backdrop-filter: blur(26px) saturate(1.85);
+        box-shadow:
+          0 16px 36px rgba(15, 23, 42, 0.16),
+          0 2px 8px rgba(15, 23, 42, 0.08),
+          inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+          inset 0 -8px 16px rgba(96, 205, 235, 0.2);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 0 6px;
+        overflow: hidden;
+        transition:
+          width var(--nav-hide-ms) cubic-bezier(0.22, 1, 0.36, 1),
+          background var(--nav-hide-ms) ease;
+        will-change: width;
+      }
+      body.theme-dark .pill {
+        background:
+          linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.14) 0%,
+            rgba(255, 255, 255, 0.02) 55%,
+            rgba(96, 165, 250, 0.12) 100%
+          ),
+          var(--glass);
+        box-shadow:
+          0 18px 36px rgba(0, 0, 0, 0.52),
+          inset 0 1px 0 rgba(255, 255, 255, 0.24),
+          inset 0 -8px 14px rgba(56, 189, 248, 0.12);
+      }
+      .nav.is-hidden .pill {
+        width: 56px;
+        background: var(--glass);
+      }
+      .pill button {
+        flex: 0 0 42px;
+        width: 42px;
+        height: 42px;
+        border: 0;
+        background: transparent;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        color: var(--text);
+        -webkit-tap-highlight-color: transparent;
+        transition:
+          background 160ms ease,
+          transform 120ms ease,
+          opacity var(--nav-hide-ms) ease;
+      }
+      .pill button[data-tab="profile"] {
+        background: linear-gradient(155deg, #ffffff 0%, #c6f0fb 78%);
+        border: 1px solid rgba(255, 255, 255, 0.94);
+        box-shadow:
+          0 4px 12px rgba(37, 99, 235, 0.22),
+          inset 0 1px 1px #ffffff;
+        overflow: hidden;
+      }
+      .pill button[data-tab="profile"] svg {
+        width: 34px;
+        height: 34px;
+      }
+      .nav.is-hidden .pill button:not([data-tab="profile"]) {
+        opacity: 0;
+        pointer-events: none;
+      }
+      @media (hover: hover) {
+        .pill button:hover {
+          background: rgba(15, 23, 42, 0.07);
+        }
+        .pill button[data-tab="profile"]:hover {
+          background: linear-gradient(155deg, #ffffff, #ace6f8);
+        }
+      }
+      .pill button:active {
+        transform: scale(0.93);
+      }
+      .pill button.active:not([data-tab="profile"]) {
+        background: color-mix(in srgb, var(--accent) 16%, transparent);
+        color: var(--accent);
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 24%, transparent);
+      }
+      .fab {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        border: 1px solid var(--glass-border);
+        background:
+          linear-gradient(145deg, rgba(255, 255, 255, 0.56), transparent 62%), var(--glass);
+        backdrop-filter: blur(26px) saturate(1.85);
+        -webkit-backdrop-filter: blur(26px) saturate(1.85);
+        box-shadow:
+          0 16px 34px rgba(15, 23, 42, 0.16),
+          0 2px 8px rgba(15, 23, 42, 0.08),
+          inset 0 1.5px 1px rgba(255, 255, 255, 0.92);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        color: var(--text);
+        font-size: 27px;
+        font-weight: 400;
+        line-height: 1;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+          transform var(--nav-hide-ms) cubic-bezier(0.22, 1, 0.36, 1),
+          opacity var(--nav-hide-ms) ease,
+          background 160ms ease;
+      }
+      body.theme-dark .fab {
+        background:
+          linear-gradient(145deg, rgba(255, 255, 255, 0.14), transparent 60%), var(--glass);
+        box-shadow:
+          0 18px 34px rgba(0, 0, 0, 0.52),
+          inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      }
+      .nav.is-hidden .fab {
+        opacity: 0;
+        transform: translateY(20px) scale(0.72);
+        pointer-events: none;
+      }
+      .fab:active {
+        transform: scale(0.93);
+      }
+      @media (hover: hover) {
+        .fab:hover {
+          background: color-mix(in srgb, var(--accent) 14%, var(--glass));
+          color: var(--accent);
+        }
+      }
+      button:focus-visible,
+      .scroller:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: -3px;
+      }
+      @media (max-width: 480px) {
+        body {
+          padding: 0;
+        }
+        .wrap {
+          width: 100%;
+          gap: 0;
+        }
+        .device-chassis {
+          width: 100%;
+          padding: 0;
+          border-radius: 0;
+          background: none;
+          box-shadow: none;
+        }
+        .device-chassis::before,
+        .device-chassis::after {
+          display: none;
+        }
+        .phone {
+          width: 100%;
+          height: 100vh;
+          height: 100dvh;
+          border-radius: 0;
+          border: 0;
+          box-shadow: none;
+        }
+        .phone::after {
+          display: none;
+        }
+        .meta,
+        .hint {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="{{themeClass}}"
+    data-hide-threshold="{{hideThreshold}}"
+    data-title="{{title}}"
+    data-accent="{{accent}}"
+  >
+    <div class="wrap">
+      <div class="meta">
+        <h1 id="doc-title" {{titleCustomAttr}}>{{title}}</h1>
+        <p id="doc-label" {{labelCustomAttr}}>{{label}}</p>
+        <p class="hint">
+          Scroll the phone screen — the capsule contracts on down-scroll and expands on up-scroll.
+        </p>
+      </div>
+      <div class="device-chassis">
+        <div class="phone" id="phone" aria-label="Hide-on-scroll navbar demo">
+          <div class="status" aria-hidden="true">
+            <span>9:41</span>
+            <div class="island"><span class="island-lens"></span></div>
+            <span class="pills">
+              <svg viewBox="0 0 18 12" fill="currentColor">
+                <rect x="0" y="7" width="3" height="5" rx="1" />
+                <rect x="4.5" y="5" width="3" height="7" rx="1" />
+                <rect x="9" y="2.5" width="3" height="9.5" rx="1" />
+                <rect x="13.5" y="0" width="3" height="12" rx="1" />
+              </svg>
+              <svg viewBox="0 0 26 12" fill="none">
+                <rect
+                  x="1"
+                  y="1"
+                  width="21"
+                  height="10"
+                  rx="3"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  opacity="0.82"
+                />
+                <rect x="3" y="3" width="15" height="6" rx="1.4" fill="currentColor" />
+                <path
+                  d="M23.5 4.2v3.6"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  opacity="0.6"
+                />
+              </svg>
+            </span>
+          </div>
+          <div
+            class="scroller"
+            id="scroller"
+            tabindex="0"
+            role="region"
+            aria-label="Scrollable app grid"
+          >
+            <div class="grid" id="app-grid" {{appsCustomAttr}}></div>
+          </div>
+          <nav class="nav" id="floating-nav" aria-label="Floating toolbar">
+            <div class="pill" role="toolbar" aria-label="Demo views">
+              <button
+                type="button"
+                data-tab="profile"
+                aria-pressed="false"
+                tabindex="-1"
+                aria-label="Profile"
+                title="Profile"
+              >
+                <svg viewBox="0 0 40 40" aria-hidden="true">
+                  <path d="M8 37c1-8 6-11 12-11s11 3 12 11" fill="#689bb2" />
+                  <ellipse cx="20" cy="20" rx="10" ry="12" fill="#f5dbc8" />
+                  <path
+                    d="M10 18c-2-9 4-15 12-14 5-3 11 2 9 10-3-1-4-4-6-5-2 3-7 5-15 4z"
+                    fill="#1e293b"
+                  />
+                  <path d="M10 15l-4 3 6 1m17-7 5 5-5 1" fill="#1e293b" />
+                  <path
+                    d="M11 20c3-3 6-2 9 0 3-2 6-3 9 0m-9 0v2"
+                    fill="none"
+                    stroke="#1e293b"
+                    stroke-width="1.6"
+                  />
+                  <circle cx="15" cy="21" r="1.2" fill="#1e293b" />
+                  <circle cx="25" cy="21" r="1.2" fill="#1e293b" />
+                  <path
+                    d="M17 27q3 2 6 0"
+                    fill="none"
+                    stroke="#a4695d"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </button>
+              <button
+                type="button"
+                data-tab="charts"
+                aria-pressed="false"
+                tabindex="-1"
+                aria-label="Charts"
+                title="Charts"
+              >
+                <svg
+                  width="21"
+                  height="21"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 16l4-4 3 3 6-7" />
+                  <path d="M4 20h16" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                data-tab="list"
+                class="active"
+                aria-label="List"
+                title="List"
+                aria-pressed="true"
+              >
+                <svg
+                  width="21"
+                  height="21"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                >
+                  <path d="M8 7h11M8 12h11M8 17h11" />
+                  <circle cx="4.8" cy="7" r="1.15" fill="currentColor" stroke="none" />
+                  <circle cx="4.8" cy="12" r="1.15" fill="currentColor" stroke="none" />
+                  <circle cx="4.8" cy="17" r="1.15" fill="currentColor" stroke="none" />
+                </svg>
+              </button>
+            </div>
+            <button
+              type="button"
+              class="fab"
+              id="fab"
+              aria-label="Add a sample icon"
+              title="Add a sample icon"
+            >
+              +
+            </button>
+          </nav>
+          <div class="home-bar" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+    <!-- usefulshelf-runtime:start -->
+    <script>
+      // Inlined into each downloadable template: no sibling runtime is required.
+      (() => {
+        "use strict";
+        const dictionary = {
+          "A floating glass toolbar that follows your scroll direction.":
+            "跟随滚动方向展开与收起的玻璃悬浮导航。",
+          Add: "添加",
+          "Add a sample icon": "添加示例图标",
+          Camera: "相机",
+          Charts: "图表",
+          "Demo views": "示例视图",
+          "Floating toolbar": "悬浮导航",
+          "Hide-on-scroll navbar demo": "滚动隐藏导航演示",
+          Home: "首页",
+          List: "列表",
+          Mail: "邮件",
+          Maps: "地图",
+          Music: "音乐",
+          New: "新建",
+          Notes: "便笺",
+          Passwords: "密码",
+          Photos: "照片",
+          Profile: "个人入口",
+          "Scroll the phone screen — the capsule contracts on down-scroll and expands on up-scroll.":
+            "滚动手机画面：下滑收起胶囊，上滑重新展开。",
+          "Scroll-aware toolbar": "会随滚动收起的导航。",
+          "Scrollable app grid": "可滚动的应用网格",
+          Select: "选择",
+          Settings: "设置",
+          Share: "分享",
+          Translate: "翻译",
+          Wallet: "钱包",
+          Weather: "天气",
+          name: "名称",
+        };
+        const normalize = (value) => value.replace(/\s+/g, " ").trim();
+        const normalizeLang = (value) => {
+          if (!value) return "";
+          const lower = String(value).trim().toLowerCase();
+          if (lower === "zh" || lower.startsWith("zh-")) return "zh";
+          if (lower === "en" || lower.startsWith("en-")) return "en";
+          return "";
+        };
+        const readQueryLang = () => {
+          try {
+            return normalizeLang(new URLSearchParams(location.search).get("lang"));
+          } catch {
+            return "";
+          }
+        };
+        const resolveLang = () =>
+          readQueryLang() ||
+          normalizeLang(document.documentElement.dataset.skillLang) ||
+          (normalizeLang(document.documentElement.lang) === "zh" ? "zh" : "en");
+
+        let currentLang = resolveLang();
+        let chinese = currentLang === "zh";
+        document.documentElement.lang = chinese ? "zh-CN" : "en";
+
+        const actionZh = { receive: "收款", send: "发送", swap: "兑换" };
+        const flavorZh = {
+          vanilla: "香草",
+          berry: "莓果",
+          matcha: "抹茶",
+          cocoa: "可可",
+          citrus: "柑橘",
+          peach: "蜜桃",
+        };
+        const localizedAttrs = ["aria-label", "placeholder", "title", "data-hint"];
+        const skipSelector =
+          "script,style,pre,code,textarea,[contenteditable],[data-skill-custom-text]";
+        const originalTextNodes = new WeakMap();
+        const originalAttrs = new WeakMap();
+        let originalDocumentTitle = null;
+
+        window.__usefulshelfConfigure = (config) => {
+          const accent = document.documentElement.dataset.skillAccent;
+          return /^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(accent || "")
+            ? { ...config, accent }
+            : config;
+        };
+
+        window.__usefulshelfText = (value) => {
+          if (!chinese || typeof value !== "string") return value;
+          const normalized = normalize(value);
+          if (!normalized) return value;
+          const exact = dictionary[normalized];
+          if (exact !== undefined) return exact;
+          return value
+            .replace(/What is ([^?]+)\?/g, "什么是 $1？")
+            .replace(/(\d+) of 4 memories discovered/g, "已发现 $1 / 4 段回忆")
+            .replace(/PLAYING\s+(\d+)\s*\/\s*(\d+)/g, "正在播放 $1 / $2")
+            .replace(
+              /^(Vanilla|Berry|Matcha|Cocoa|Citrus|Peach)\s*·\s*(\d+)\s+bites?\s+to happiness$/i,
+              (_, flavor, count) =>
+                `${flavorZh[flavor.toLowerCase()] || flavor} · 还有 ${count} 口小快乐`,
+            )
+            .replace(/(\d+)\s+bites?\s+to happiness/g, "还有 $1 口小快乐")
+            .replace(/All gone!\s*(\d+)\s+cookies?\s+enjoyed\./g, "吃完啦！已享用 $1 枚饼干。")
+            .replace(
+              /\bPreview\s+(Receive|Send|Swap)\b/gi,
+              (_, action) => `预览${actionZh[action.toLowerCase()] || action}`,
+            )
+            .replace(
+              /^(Receive|Send|Swap)\s+preview:\s*(\$[\d.,]+)\s*·\s*no transaction sent$/i,
+              (_, action, amount) =>
+                `${actionZh[action.toLowerCase()] || action}预览：${amount} · 未发送真实交易`,
+            )
+            .replace(/(\d+)\s*\/\s*12\s+STICKERS/g, "$1 / 12 张贴纸")
+            .replace(/(\d+)\s+stickers? on your sheet\./g, "画布上有 $1 张贴纸。")
+            .replace(
+              /Landed in column (\d+)\.\s*Try a different launch position\./g,
+              "落在第 $1 列。换个发射位置试试。",
+            )
+            .replace(/Landed in column (\d+)\./g, "落在第 $1 列。")
+            .replace(/Try a different launch position\./g, "换个发射位置试试。")
+            .replace(/Selected sticker rotated to\s*(-?\d+)\s*degrees\./g, "所选贴纸旋转至 $1 度。")
+            .replace(/Selected sticker rotated to/g, "所选贴纸旋转至")
+            .replace(/collection opened\. Pick a shape to add\./g, "集合已展开，选一个图形加入。")
+            .replace(/added to your journal\./g, "已加入咖啡记录。")
+            .replace(/(\d+)\s+wish(?:es)?\s+added to your sky\./g, "$1 个愿望已加入夜空。")
+            .replace(/added to your sky\./g, "已加入夜空。")
+            .replace(/(\d+)\s+little clouds?\s+drifting by\./g, "$1 朵小云正轻轻飘过。")
+            .replace(/(\d+)\s+little clouds?/g, "$1 朵小云")
+            .replace(/drifting by\./g, "正轻轻飘过。")
+            .replace(
+              /Files stay on this device\. Maximum (\d+) MB\./g,
+              "文件留在此设备，最大 $1 MB。",
+            )
+            .replace(
+              /Packed ([\d,]+) bytes\. CRC32 ([0-9a-f]+)\. Download contains the complete file, ready to decode\./gi,
+              "已打包 $1 字节。CRC32 $2。下载文件包含完整内容，可直接解码。",
+            )
+            .replace(/· no transaction sent/g, "· 未发送真实交易");
+        };
+
+        function isCustomDocumentTitle(sourceTitle) {
+          const titleEl = document.querySelector("title");
+          if (titleEl?.hasAttribute("data-skill-custom-text")) return true;
+          const normalizedTitle = normalize(sourceTitle || "");
+          if (!normalizedTitle) return false;
+          for (const element of document.querySelectorAll("[data-skill-custom-text]")) {
+            if (normalize(element.textContent || "") === normalizedTitle) return true;
+          }
+          return false;
+        }
+
+        function applyLanguage(nextLang) {
+          const resolved = normalizeLang(nextLang) || "en";
+          currentLang = resolved;
+          chinese = resolved === "zh";
+          document.documentElement.lang = chinese ? "zh-CN" : "en";
+          if (!document.body) return;
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            if (node.parentElement?.closest(skipSelector)) continue;
+            if (chinese) {
+              const source = originalTextNodes.has(node)
+                ? originalTextNodes.get(node)
+                : node.textContent;
+              const next = window.__usefulshelfText(source);
+              if (next !== source) {
+                if (!originalTextNodes.has(node)) originalTextNodes.set(node, source);
+                if (node.textContent !== next) node.textContent = next;
+              }
+            } else if (originalTextNodes.has(node)) {
+              const source = originalTextNodes.get(node);
+              if (node.textContent !== source) node.textContent = source;
+            }
+          }
+
+          for (const element of document.querySelectorAll(
+            "[aria-label],[placeholder],[title],[data-hint]",
+          )) {
+            if (element.closest("[data-skill-custom-text]")) continue;
+            let saved = originalAttrs.get(element);
+            for (const name of localizedAttrs) {
+              if (!element.hasAttribute(name)) continue;
+              if (chinese) {
+                const source =
+                  saved && Object.prototype.hasOwnProperty.call(saved, name)
+                    ? saved[name]
+                    : element.getAttribute(name);
+                const next = window.__usefulshelfText(source);
+                if (next !== source) {
+                  if (!saved) {
+                    saved = {};
+                    originalAttrs.set(element, saved);
+                  }
+                  if (!Object.prototype.hasOwnProperty.call(saved, name)) {
+                    saved[name] = source;
+                  }
+                  if (element.getAttribute(name) !== next) element.setAttribute(name, next);
+                }
+              } else if (saved && Object.prototype.hasOwnProperty.call(saved, name)) {
+                if (element.getAttribute(name) !== saved[name]) {
+                  element.setAttribute(name, saved[name]);
+                }
+              }
+            }
+          }
+
+          if (!isCustomDocumentTitle(originalDocumentTitle)) {
+            const targetTitle = chinese
+              ? window.__usefulshelfText(originalDocumentTitle)
+              : originalDocumentTitle;
+            if (document.title !== targetTitle) document.title = targetTitle;
+          }
+        }
+
+        window.__usefulshelfSetLang = (lang) => {
+          const resolved = normalizeLang(lang) || "en";
+          if (document.documentElement.dataset.skillLang !== resolved) {
+            document.documentElement.dataset.skillLang = resolved;
+          }
+          applyLanguage(resolved);
+        };
+
+        function boot() {
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+          if (chinese) applyLanguage("zh");
+
+          let langObserver;
+          if (typeof MutationObserver === "function") {
+            langObserver = new MutationObserver(() => {
+              const next =
+                normalizeLang(document.documentElement.dataset.skillLang) || resolveLang();
+              if (next !== currentLang) applyLanguage(next);
+            });
+            langObserver.observe(document.documentElement, {
+              attributes: true,
+              attributeFilter: ["data-skill-lang"],
+            });
+            window.addEventListener("pagehide", () => langObserver.disconnect(), { once: true });
+          }
+
+          if (parent === window) return;
+          // Freeze viewport-based demo heights before measuring, avoiding vh feedback
+          // when the parent grows the iframe. Intentional inner demo scrollers remain.
+          const initialHeight = Math.max(360, Math.min(760, innerHeight));
+          function fixRules(rules) {
+            for (const rule of rules) {
+              if (rule.cssRules) fixRules(rule.cssRules);
+              if (!rule.style) continue;
+              if (/v[hbs]/.test(rule.style.minHeight))
+                rule.style.setProperty("min-height", "0", "important");
+              if (/v[hbs]/.test(rule.style.height))
+                rule.style.setProperty("height", `${initialHeight}px`, "important");
+            }
+          }
+          for (const sheet of document.styleSheets) {
+            try {
+              fixRules(sheet.cssRules);
+            } catch {
+              /* Same-file styles are sufficient. */
+            }
+          }
+          for (const element of [document.documentElement, document.body]) {
+            element.style.setProperty("height", "auto", "important");
+            element.style.setProperty("min-height", "0", "important");
+          }
+          document.documentElement.style.overflowX = "clip";
+          let frame = 0,
+            lastHeight = 0;
+          const measure = () => {
+            frame = 0;
+            const height = Math.ceil(
+              Math.max(document.body.scrollHeight, document.body.getBoundingClientRect().height),
+            );
+            if (height > 0 && height <= 20000 && height !== lastHeight) {
+              lastHeight = height;
+              parent.postMessage({ type: "usefulshelf:resize", height }, "*");
+            }
+          };
+          const schedule = () => {
+            if (!frame) frame = requestAnimationFrame(measure);
+          };
+          const observer = new ResizeObserver(schedule);
+          observer.observe(document.body);
+          window.addEventListener("resize", schedule);
+          const onMessage = (event) => {
+            if (event.source === parent && event.data?.type === "usefulshelf:measure") {
+              // The first resize may precede parent hydration. A measurement request
+              // must acknowledge even an unchanged height, so that message is recovered.
+              lastHeight = 0;
+              schedule();
+            }
+          };
+          window.addEventListener("message", onMessage);
+          document.fonts?.ready.then(schedule);
+          window.addEventListener(
+            "pagehide",
+            () => {
+              observer.disconnect();
+              cancelAnimationFrame(frame);
+              window.removeEventListener("resize", schedule);
+              window.removeEventListener("message", onMessage);
+            },
+            { once: true },
+          );
+          schedule();
+        }
+        if (document.readyState === "loading")
+          document.addEventListener("DOMContentLoaded", boot, { once: true });
+        else boot();
+      })();
+    </script>
+    <!-- usefulshelf-runtime:end -->
+    <script>
+      (function () {
+        const APPS = {{appsJson}};
+        const grid = document.getElementById("app-grid");
+        const scroller = document.getElementById("scroller");
+        const nav = document.getElementById("floating-nav");
+        const threshold = Number(document.body.dataset.hideThreshold || 8);
+
+        let glyphUid = 0;
+        function buildGlyph(name) {
+          const u = "g" + ++glyphUid;
+          if (name === "camera")
+            return `<svg class="glyph" viewBox="0 0 100 100"><defs><linearGradient id="${u}b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3a404c"/><stop offset=".5" stop-color="#8b929f"/><stop offset="1" stop-color="#191c22"/></linearGradient><radialGradient id="${u}l" cx="35%" cy="32%" r="68%"><stop stop-color="#d8eeff"/><stop offset=".16" stop-color="#4e7ec2"/><stop offset=".42" stop-color="#13254b"/><stop offset=".75" stop-color="#0d111a"/><stop offset="1" stop-color="#040507"/></radialGradient></defs><rect x="12" y="25" width="76" height="54" rx="14" fill="#232730"/><path d="M34 25l5-8h22l5 8z" fill="#2c313c"/><circle cx="75" cy="34" r="3.4" fill="#f59e0b"/><circle cx="50" cy="52" r="24" fill="url(#${u}b)" stroke="#c8ced9" stroke-width="1.5"/><circle cx="50" cy="52" r="19" fill="#0d0f14" stroke="#2f3542" stroke-width="2.2"/><circle cx="50" cy="52" r="14.5" fill="url(#${u}l)"/><path d="M41 44c6-5 13-5 17-2" fill="none" stroke="#e4f3ff" stroke-opacity=".75" stroke-width="2.6" stroke-linecap="round"/><path d="M47 62q9 3 13-5" fill="none" stroke="#60a5fa" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"/><circle cx="44" cy="46" r="2.8" fill="#ffffff" opacity=".88"/></svg>`;
+          if (name === "maps")
+            return `<svg class="glyph" viewBox="0 0 100 100"><rect width="100" height="100" fill="#eef2f6"/><path d="M0 0h52v46H0z" fill="#b7eb94"/><path d="M52 0h48v44H52z" fill="#fde597"/><path d="M0 46h46v54H0z" fill="#a8d8ff"/><path d="M46 44h54v56H46z" fill="#f9cbd9"/><path d="M52 0v100" stroke="#ffffff" stroke-width="9"/><path d="M0 46h100" stroke="#ffffff" stroke-width="9"/><path d="M0 95L96 8" stroke="#fef3c7" stroke-width="8"/><path d="M0 95L96 8" stroke="#ffffff" stroke-width="4"/><circle cx="52" cy="52" r="24" fill="#ffffff"/><circle cx="52" cy="52" r="19" fill="#1d7af3"/><path d="M52 37l10 27-10-6.5L42 64z" fill="#ffffff"/></svg>`;
+          if (name === "weather")
+            return `<svg class="glyph" viewBox="0 0 100 100"><defs><radialGradient id="${u}s" cx="42%" cy="38%"><stop stop-color="#fff4ad"/><stop offset=".6" stop-color="#ffca3a"/><stop offset="1" stop-color="#f59e0b"/></radialGradient><linearGradient id="${u}c" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#cfe4fc"/></linearGradient></defs><circle cx="64" cy="36" r="27" fill="#ffdf6e" opacity=".32"/><circle cx="64" cy="36" r="18" fill="url(#${u}s)"/><ellipse cx="48" cy="76" rx="30" ry="6" fill="#0f3478" opacity=".26"/><path d="M23 73c-9 0-14-7-12-15 2-8 10-12 17-10 4-12 19-16 29-7 5-3 13-1 16 4 9 0 15 8 13 17-2 7-8 11-16 11z" fill="url(#${u}c)"/><path d="M26 67q24 4 46-6" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+          if (name === "share")
+            return `<svg class="glyph" viewBox="0 0 100 100"><defs><radialGradient id="${u}o" cx="40%" cy="34%"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#93c5fd"/></radialGradient></defs><path d="M21 67a34 34 0 1 1 58 0" fill="none" stroke="#e0f2fe" stroke-opacity=".42" stroke-width="6" stroke-linecap="round"/><path d="M29 63a24 24 0 1 1 42 0" fill="none" stroke="#e0f2fe" stroke-opacity=".74" stroke-width="6" stroke-linecap="round"/><path d="M38 59a13.5 13.5 0 1 1 24 0" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="63" r="8.5" fill="url(#${u}o)"/><path d="M44 76h12" stroke="#bae6fd" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"/></svg>`;
+          if (name === "translate")
+            return `<svg class="glyph" viewBox="0 0 100 100"><rect x="17" y="20" width="44" height="39" rx="11" fill="#ffffff"/><text x="39" y="47" text-anchor="middle" font-size="25" font-weight="700" font-family="system-ui" fill="#1e293b">A</text><rect x="39" y="41" width="44" height="39" rx="11" fill="#38bdf8"/><text x="61" y="68" text-anchor="middle" font-size="22" font-weight="700" font-family="system-ui" fill="#082f49">文</text></svg>`;
+          if (name === "wallet")
+            return `<svg class="glyph" viewBox="0 0 100 100"><rect x="18" y="22" width="64" height="14" rx="5" fill="#38bdf8"/><rect x="18" y="29" width="64" height="14" rx="5" fill="#fbbf24"/><rect x="18" y="36" width="64" height="14" rx="5" fill="#34d399"/><rect x="18" y="43" width="64" height="14" rx="5" fill="#f87171"/><path d="M16 48h21a13 13 0 0 0 26 0h21v28a9 9 0 0 1-9 9H25a9 9 0 0 1-9-9z" fill="#e2e8f0"/></svg>`;
+          if (name === "mail")
+            return `<svg class="glyph" viewBox="0 0 100 100"><rect x="16" y="26" width="68" height="48" rx="10" fill="#ffffff"/><path d="M20 31l30 24 30-24" fill="none" stroke="#3b82f6" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 69l20-17M80 69L60 52" fill="none" stroke="#bfdbfe" stroke-width="3.2" stroke-linecap="round"/></svg>`;
+          if (name === "passwords")
+            return `<svg class="glyph" viewBox="0 0 100 100"><g transform="translate(15,20)"><circle cx="15" cy="18" r="10.5" fill="none" stroke="#fbbf24" stroke-width="5"/><path d="M15 28.5v26M15 44h6M15 51h5" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/><circle cx="35" cy="18" r="10.5" fill="none" stroke="#34d399" stroke-width="5"/><path d="M35 28.5v26M35 44h6M35 51h5" stroke="#34d399" stroke-width="5" stroke-linecap="round"/><circle cx="55" cy="18" r="10.5" fill="none" stroke="#60a5fa" stroke-width="5"/><path d="M55 28.5v26M55 44h6M55 51h5" stroke="#60a5fa" stroke-width="5" stroke-linecap="round"/></g></svg>`;
+          if (name === "music")
+            return `<svg class="glyph" viewBox="0 0 100 100"><path d="M39 67V29l34-8v38" fill="none" stroke="#ffffff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 39l34-8" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/><ellipse cx="32" cy="69" rx="11" ry="8.5" transform="rotate(-14 32 69)" fill="#ffffff"/><ellipse cx="66" cy="60" rx="11" ry="8.5" transform="rotate(-14 66 60)" fill="#ffffff"/></svg>`;
+          if (name === "settings")
+            return `<svg class="glyph" viewBox="0 0 100 100"><circle cx="50" cy="50" r="31" fill="none" stroke="#334155" stroke-width="9" stroke-dasharray="9 7.2"/><circle cx="50" cy="50" r="22" fill="#e2e8f0" stroke="#475569" stroke-width="4.5"/><circle cx="50" cy="50" r="9.5" fill="#475569"/></svg>`;
+          if (name === "photos")
+            return `<svg class="glyph" viewBox="0 0 100 100"><g opacity=".88"><ellipse cx="50" cy="27" rx="11" ry="18" fill="#fb923c"/><ellipse cx="66" cy="34" rx="11" ry="18" transform="rotate(45 66 34)" fill="#facc15"/><ellipse cx="73" cy="50" rx="11" ry="18" transform="rotate(90 73 50)" fill="#4ade80"/><ellipse cx="66" cy="66" rx="11" ry="18" transform="rotate(135 66 66)" fill="#2dd4bf"/><ellipse cx="50" cy="73" rx="11" ry="18" fill="#38bdf8"/><ellipse cx="34" cy="66" rx="11" ry="18" transform="rotate(45 34 66)" fill="#60a5fa"/><ellipse cx="27" cy="50" rx="11" ry="18" transform="rotate(90 27 50)" fill="#c084fc"/><ellipse cx="34" cy="34" rx="11" ry="18" transform="rotate(135 34 34)" fill="#fb7185"/></g><circle cx="50" cy="50" r="9" fill="#ffffff"/></svg>`;
+          return `<svg class="glyph" viewBox="0 0 100 100"><rect width="100" height="27" fill="#fbbf24"/><line x1="0" y1="27" x2="100" y2="27" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="18" y1="45" x2="82" y2="45" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"/><line x1="18" y1="60" x2="82" y2="60" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"/><line x1="18" y1="75" x2="62" y2="75" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+        }
+
+        function appendApp(app) {
+          const item = document.createElement("div");
+          item.className = "app";
+          const icon = document.createElement("div");
+          icon.className = "icon i-" + app.glyph;
+          icon.setAttribute("aria-hidden", "true");
+          // Only bundled, validated glyphs supply SVG markup.
+          icon.innerHTML = buildGlyph(app.glyph);
+          const label = document.createElement("div");
+          label.className = "label";
+          label.textContent = app.label;
+          item.append(icon, label);
+          grid.appendChild(item);
+          return item;
+        }
+        APPS.forEach(appendApp);
+
+        let lastY = scroller.scrollTop;
+        let travel = 0;
+        let direction = 0;
+        let ticking = false;
+        const buttons = [...document.querySelectorAll(".pill button")];
+        const profile = buttons[0];
+        const fab = document.getElementById("fab");
+
+        function setHidden(hidden) {
+          // Keep the expanded controls visible while a keyboard user is using them.
+          if (
+            hidden &&
+            nav.contains(document.activeElement) &&
+            document.activeElement !== profile &&
+            document.activeElement.matches(":focus-visible")
+          )
+            return;
+          nav.classList.toggle("is-hidden", hidden);
+          buttons.slice(1).forEach((button) => {
+            button.inert = hidden;
+          });
+          fab.inert = hidden;
+          const selected = buttons.find((button) => button.getAttribute("aria-pressed") === "true");
+          buttons.forEach((button) => {
+            button.tabIndex = hidden ? (button === profile ? 0 : -1) : button === selected ? 0 : -1;
+          });
+        }
+
+        function onScroll() {
+          const y = Math.max(
+            0,
+            Math.min(scroller.scrollTop, scroller.scrollHeight - scroller.clientHeight),
+          );
+          const delta = y - lastY;
+          lastY = y;
+          if (y <= 24) {
+            setHidden(false);
+            travel = 0;
+            direction = 0;
+          } else if (delta !== 0) {
+            const nextDirection = Math.sign(delta);
+            if (nextDirection !== direction) travel = 0;
+            direction = nextDirection;
+            travel += Math.abs(delta);
+            if (travel >= threshold) {
+              setHidden(direction > 0);
+              travel = 0;
+            }
+          }
+          ticking = false;
+        }
+        scroller.addEventListener(
+          "scroll",
+          function () {
+            if (!ticking) {
+              requestAnimationFrame(onScroll);
+              ticking = true;
+            }
+          },
+          { passive: true },
+        );
+
+        function select(button) {
+          buttons.forEach(function (item) {
+            item.classList.toggle("active", item === button);
+            item.setAttribute("aria-pressed", String(item === button));
+            item.tabIndex = nav.classList.contains("is-hidden")
+              ? item === profile
+                ? 0
+                : -1
+              : item === button
+                ? 0
+                : -1;
+          });
+        }
+        buttons.forEach(function (button, index) {
+          button.addEventListener("click", () => {
+            if (nav.classList.contains("is-hidden")) setHidden(false);
+            select(button);
+          });
+          button.addEventListener("keydown", function (event) {
+            if (nav.classList.contains("is-hidden")) {
+              if (["Enter", " ", "ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) {
+                event.preventDefault();
+                setHidden(false);
+                if (event.key === "ArrowRight") {
+                  buttons[1].focus();
+                  select(buttons[1]);
+                }
+              }
+              return;
+            }
+            let next;
+            if (event.key === "ArrowRight") next = (index + 1) % buttons.length;
+            if (event.key === "ArrowLeft") next = (index - 1 + buttons.length) % buttons.length;
+            if (event.key === "Home") next = 0;
+            if (event.key === "End") next = buttons.length - 1;
+            if (next === undefined) return;
+            event.preventDefault();
+            buttons[next].focus();
+            select(buttons[next]);
+          });
+        });
+        let added = 0;
+        fab.addEventListener("click", function () {
+          setHidden(false);
+          added += 1;
+          appendApp({ label: window.__usefulshelfText("New ") + added, glyph: "photos" });
+          const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          scroller.scrollTo({
+            top: scroller.scrollHeight,
+            behavior: reduced ? "instant" : "smooth",
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="{{htmlLang}}" {{htmlLangAttr}}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title {{titleCustomAttr}}>{{title}}</title>
+    <style>
+      :root {
+        --accent: {{accent}};
+        --bg: #0f110e;
+        --poster-bg: #060705;
+        --deck: #161914;
+        --ink: #f4f4ec;
+        --muted: #aab29e;
+        --line: rgba(233, 255, 104, 0.14);
+        --border: rgba(244, 244, 236, 0.14);
+        font-family:
+          "SF Pro Display",
+          "Helvetica Neue",
+          -apple-system,
+          BlinkMacSystemFont,
+          "PingFang SC",
+          "Hiragino Sans GB",
+          "Noto Sans SC",
+          sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        color-scheme: dark;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background-color: var(--bg);
+        background-image:
+          radial-gradient(ellipse 56% 58% at 72% 46%, rgba(233, 255, 104, 0.06), transparent 68%),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 200px);
+        color: var(--ink);
+      }
+      button,
+      input {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      canvas:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+      .shell {
+        max-width: 1240px;
+        margin: auto;
+        padding: 18px 4.5% 20px;
+        min-height: 700px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      header {
+        font:
+          500 0.72rem/1 ui-monospace,
+          "SF Mono",
+          Menlo,
+          monospace;
+        letter-spacing: 0.14em;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding-bottom: 13px;
+        border-bottom: 1px solid var(--border);
+        color: #c4cbb8;
+      }
+      .badge {
+        color: var(--accent);
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(290px, 0.92fr) minmax(0, 1.08fr);
+        gap: 5.5%;
+        align-items: center;
+        padding-top: 18px;
+      }
+      .copy-col {
+        min-width: 0;
+      }
+      .kicker {
+        color: var(--accent);
+        font:
+          500 0.74rem/1.3 ui-monospace,
+          "SF Mono",
+          Menlo,
+          monospace;
+        letter-spacing: 0.08em;
+      }
+      h1 {
+        white-space: pre-line;
+        font-size: clamp(2.25rem, 4.3vw, 3.85rem);
+        line-height: 1.05;
+        letter-spacing: -0.045em;
+        overflow-wrap: anywhere;
+        font-weight: 600;
+        margin: 12px 0 14px;
+        color: #f9f9f2;
+        text-wrap: balance;
+      }
+      :lang(zh) h1 {
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        font-size: clamp(2.1rem, 3.8vw, 3.45rem);
+      }
+      .intro {
+        color: var(--muted);
+        line-height: 1.68;
+        font-size: 0.9rem;
+        max-width: 40ch;
+        margin: 0;
+        text-wrap: pretty;
+      }
+      .editor {
+        margin-top: 20px;
+        padding: 18px;
+        background: var(--deck);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow:
+          0 16px 36px rgba(0, 0, 0, 0.36),
+          inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
+      label {
+        font:
+          500 0.76rem/1.2 ui-monospace,
+          "SF Mono",
+          Menlo,
+          monospace;
+        letter-spacing: 0.06em;
+        display: block;
+        margin-bottom: 8px;
+        color: #cad1bf;
+      }
+      input[type="text"] {
+        border: 0;
+        border-bottom: 2px solid rgba(244, 244, 236, 0.24);
+        border-radius: 0;
+        background: rgba(6, 7, 5, 0.45);
+        color: var(--accent);
+        width: 100%;
+        padding: 10px 12px 11px;
+        font-size: 1.25rem;
+        font-weight: 600;
+        min-width: 0;
+        letter-spacing: -0.015em;
+        transition:
+          border-color 0.18s ease,
+          background-color 0.18s ease;
+      }
+      input[type="text"]:focus {
+        border-bottom-color: var(--accent);
+        background: rgba(6, 7, 5, 0.72);
+      }
+      .hint {
+        font-size: 0.75rem;
+        color: #9da691;
+        margin: 10px 0 16px;
+        line-height: 1.5;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      button {
+        background: rgba(255, 255, 255, 0.04);
+        color: #e6ebe0;
+        border: 1px solid rgba(244, 244, 236, 0.22);
+        border-radius: 8px;
+        padding: 10px 15px;
+        min-height: 40px;
+        font-size: 0.82rem;
+        font-weight: 500;
+        transition:
+          background-color 0.18s ease,
+          border-color 0.18s ease,
+          box-shadow 0.18s ease;
+      }
+      button.primary {
+        background: var(--accent);
+        color: #111608;
+        border-color: var(--accent);
+        font-weight: 600;
+        box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 34%, transparent);
+      }
+      @media (hover: hover) {
+        button:hover:not(.primary) {
+          background: rgba(255, 255, 255, 0.11);
+          border-color: rgba(244, 244, 236, 0.4);
+          color: #ffffff;
+        }
+        button.primary:hover {
+          filter: brightness(1.06);
+        }
+      }
+      .range {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(244, 244, 236, 0.1);
+      }
+      .range label {
+        margin: 0;
+        white-space: nowrap;
+      }
+      .range input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        min-width: 40px;
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(244, 244, 236, 0.15);
+        accent-color: var(--accent);
+        cursor: pointer;
+      }
+      .range input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        border-radius: 3px;
+        background: #f9f9f2;
+        border: 2px solid var(--accent);
+      }
+      .range input[type="range"]::-moz-range-thumb {
+        width: 16px;
+        height: 16px;
+        border-radius: 3px;
+        background: #f9f9f2;
+        border: 2px solid var(--accent);
+      }
+      .range output {
+        font:
+          600 0.78rem/1 ui-monospace,
+          "SF Mono",
+          Menlo,
+          monospace;
+        font-variant-numeric: tabular-nums;
+        color: var(--accent);
+        min-width: 34px;
+        text-align: right;
+      }
+      .poster {
+        padding: 20px;
+        background: var(--poster-bg);
+        aspect-ratio: 0.85;
+        max-height: 570px;
+        width: 100%;
+        max-width: 490px;
+        justify-self: end;
+        position: relative;
+        box-shadow:
+          0 32px 68px rgba(0, 0, 0, 0.65),
+          0 0 0 1px rgba(244, 244, 236, 0.14),
+          inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        border: 1px solid #2b2e26;
+        border-radius: 4px;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      .poster::before {
+        content: "";
+        position: absolute;
+        inset: 10px;
+        border: 1px solid rgba(244, 244, 236, 0.06);
+        pointer-events: none;
+      }
+      .poster-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+        color: #b4bca8;
+        font:
+          500 0.68rem/1.45 ui-monospace,
+          "SF Mono",
+          Menlo,
+          monospace;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.12em;
+        border-top: 3px solid var(--accent);
+        padding-top: 10px;
+      }
+      #particleCount {
+        color: var(--accent);
+        padding: 3px 7px;
+        border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+        border-radius: 3px;
+        background: color-mix(in srgb, var(--accent) 10%, transparent);
+      }
+      .art {
+        flex: 1;
+        position: relative;
+        min-height: 260px;
+        margin: 14px 0;
+        background-image: radial-gradient(rgba(244, 244, 236, 0.085) 0.75px, transparent 0.75px);
+        background-size: 16px 16px;
+        border-top: 1px solid rgba(244, 244, 236, 0.08);
+        border-bottom: 1px solid rgba(244, 244, 236, 0.08);
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        inset: 0;
+        cursor: crosshair;
+        user-select: none;
+      }
+      .poster-bottom {
+        font-size: 0.78rem;
+        line-height: 1.55;
+        color: #b9c1ad;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 12px;
+      }
+      .edition {
+        color: var(--accent);
+        font-size: 2.4rem;
+        font-weight: 700;
+        letter-spacing: -0.07em;
+        line-height: 0.9;
+      }
+      footer {
+        font:
+          400 0.72rem/1.5 ui-monospace,
+          "SF Mono",
+          Menlo,
+          monospace;
+        color: #9ba48f;
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        margin-top: 16px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+      }
+      #status {
+        color: var(--accent);
+      }
+      @media (max-width: 820px) {
+        .shell {
+          padding: 18px 18px 20px;
+          min-height: 0;
+        }
+        .layout {
+          grid-template-columns: 1fr;
+          gap: 20px;
+          padding-top: 14px;
+        }
+        h1 {
+          font-size: 2.2rem;
+          margin: 10px 0 10px;
+        }
+        .intro {
+          max-width: none;
+        }
+        .editor {
+          margin-top: 14px;
+          padding: 14px;
+        }
+        .poster {
+          max-height: none;
+          aspect-ratio: 0.84;
+          max-width: 440px;
+          justify-self: center;
+        }
+        .art {
+          min-height: 240px;
+        }
+        footer {
+          flex-direction: column;
+          gap: 5px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <span>TYPE / MATTER</span>
+        <span class="badge" data-i="badge">可触碰的排版实验 · 02</span>
+      </header>
+      <section class="layout">
+        <div class="copy-col">
+          <div class="kicker" data-i="kicker">把一句话，变成一场小雨。</div>
+          <h1 {{titleCustomAttr}}>{{title}}</h1>
+          <p class="intro" data-i="intro">
+            每个字都有自己的重量。写下几个词，看笔画散成颗粒、沿重力落下，再一点点回到原位。
+          </p>
+          <div class="editor">
+            <label for="words" data-i="label">你的海报文字</label>
+            <input
+              id="words"
+              type="text"
+              value="MAKE SOME NOISE"
+              maxlength="36"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <p class="hint" data-i="hint">最多 36 字 · 输入后自动排版 · 点击海报或按回车也能散落</p>
+            <div class="actions">
+              <button id="dissolve" class="primary" data-i="dissolve">让文字散落 ↓</button>
+              <button id="gather" data-i="gather">重新排版 ↑</button>
+              <button id="remix" data-i="remix">换句话 ↻</button>
+            </div>
+            <div class="range">
+              <label for="wind" data-i="wind">侧风</label>
+              <input type="range" min="-100" max="100" value="20" id="wind" />
+              <output id="windValue">20</output>
+            </div>
+          </div>
+        </div>
+        <div class="poster">
+          <div class="poster-meta">
+            <span>
+              EXPERIMENT 002
+              <br />
+              TYPE IN MOTION
+            </span>
+            <span id="particleCount">0 DOTS</span>
+          </div>
+          <div class="art">
+            <canvas tabindex="0" role="button" aria-label="点击或回车让文字散落"></canvas>
+          </div>
+          <div class="poster-bottom">
+            <span data-i="posterNote">
+              有些话值得留下。
+              <br />
+              有些话，让它随风。
+            </span>
+            <span class="edition" aria-hidden="true">Aa</span>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <span data-i="footer">字形采样 / 重力与侧风 / 可逆排版</span>
+        <span id="status" role="status" aria-live="polite">文字已就位</span>
+      </footer>
+    </main>
+    <!-- usefulshelf-runtime:start -->
+    <script>
+      // Inlined into each downloadable template: no sibling runtime is required.
+      (() => {
+        "use strict";
+        const dictionary = { "MAKE SOME NOISE": "让声音被看见" };
+        const normalize = (value) => value.replace(/\s+/g, " ").trim();
+        const normalizeLang = (value) => {
+          if (!value) return "";
+          const lower = String(value).trim().toLowerCase();
+          if (lower === "zh" || lower.startsWith("zh-")) return "zh";
+          if (lower === "en" || lower.startsWith("en-")) return "en";
+          return "";
+        };
+        const readQueryLang = () => {
+          try {
+            return normalizeLang(new URLSearchParams(location.search).get("lang"));
+          } catch {
+            return "";
+          }
+        };
+        const resolveLang = () =>
+          readQueryLang() ||
+          normalizeLang(document.documentElement.dataset.skillLang) ||
+          (normalizeLang(document.documentElement.lang) === "zh" ? "zh" : "en");
+
+        let currentLang = resolveLang();
+        let chinese = currentLang === "zh";
+        document.documentElement.lang = chinese ? "zh-CN" : "en";
+
+        const actionZh = { receive: "收款", send: "发送", swap: "兑换" };
+        const flavorZh = {
+          vanilla: "香草",
+          berry: "莓果",
+          matcha: "抹茶",
+          cocoa: "可可",
+          citrus: "柑橘",
+          peach: "蜜桃",
+        };
+        const localizedAttrs = ["aria-label", "placeholder", "title", "data-hint"];
+        const skipSelector =
+          "script,style,pre,code,textarea,[contenteditable],[data-skill-custom-text]";
+        const originalTextNodes = new WeakMap();
+        const originalAttrs = new WeakMap();
+        let originalDocumentTitle = null;
+
+        window.__usefulshelfConfigure = (config) => {
+          const accent = document.documentElement.dataset.skillAccent;
+          return /^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(accent || "")
+            ? { ...config, accent }
+            : config;
+        };
+
+        window.__usefulshelfText = (value) => {
+          if (!chinese || typeof value !== "string") return value;
+          const normalized = normalize(value);
+          if (!normalized) return value;
+          const exact = dictionary[normalized];
+          if (exact !== undefined) return exact;
+          return value
+            .replace(/What is ([^?]+)\?/g, "什么是 $1？")
+            .replace(/(\d+) of 4 memories discovered/g, "已发现 $1 / 4 段回忆")
+            .replace(/PLAYING\s+(\d+)\s*\/\s*(\d+)/g, "正在播放 $1 / $2")
+            .replace(
+              /^(Vanilla|Berry|Matcha|Cocoa|Citrus|Peach)\s*·\s*(\d+)\s+bites?\s+to happiness$/i,
+              (_, flavor, count) =>
+                `${flavorZh[flavor.toLowerCase()] || flavor} · 还有 ${count} 口小快乐`,
+            )
+            .replace(/(\d+)\s+bites?\s+to happiness/g, "还有 $1 口小快乐")
+            .replace(/All gone!\s*(\d+)\s+cookies?\s+enjoyed\./g, "吃完啦！已享用 $1 枚饼干。")
+            .replace(
+              /\bPreview\s+(Receive|Send|Swap)\b/gi,
+              (_, action) => `预览${actionZh[action.toLowerCase()] || action}`,
+            )
+            .replace(
+              /^(Receive|Send|Swap)\s+preview:\s*(\$[\d.,]+)\s*·\s*no transaction sent$/i,
+              (_, action, amount) =>
+                `${actionZh[action.toLowerCase()] || action}预览：${amount} · 未发送真实交易`,
+            )
+            .replace(/(\d+)\s*\/\s*12\s+STICKERS/g, "$1 / 12 张贴纸")
+            .replace(/(\d+)\s+stickers? on your sheet\./g, "画布上有 $1 张贴纸。")
+            .replace(
+              /Landed in column (\d+)\.\s*Try a different launch position\./g,
+              "落在第 $1 列。换个发射位置试试。",
+            )
+            .replace(/Landed in column (\d+)\./g, "落在第 $1 列。")
+            .replace(/Try a different launch position\./g, "换个发射位置试试。")
+            .replace(/Selected sticker rotated to\s*(-?\d+)\s*degrees\./g, "所选贴纸旋转至 $1 度。")
+            .replace(/Selected sticker rotated to/g, "所选贴纸旋转至")
+            .replace(/collection opened\. Pick a shape to add\./g, "集合已展开，选一个图形加入。")
+            .replace(/added to your journal\./g, "已加入咖啡记录。")
+            .replace(/(\d+)\s+wish(?:es)?\s+added to your sky\./g, "$1 个愿望已加入夜空。")
+            .replace(/added to your sky\./g, "已加入夜空。")
+            .replace(/(\d+)\s+little clouds?\s+drifting by\./g, "$1 朵小云正轻轻飘过。")
+            .replace(/(\d+)\s+little clouds?/g, "$1 朵小云")
+            .replace(/drifting by\./g, "正轻轻飘过。")
+            .replace(
+              /Files stay on this device\. Maximum (\d+) MB\./g,
+              "文件留在此设备，最大 $1 MB。",
+            )
+            .replace(
+              /Packed ([\d,]+) bytes\. CRC32 ([0-9a-f]+)\. Download contains the complete file, ready to decode\./gi,
+              "已打包 $1 字节。CRC32 $2。下载文件包含完整内容，可直接解码。",
+            )
+            .replace(/· no transaction sent/g, "· 未发送真实交易");
+        };
+
+        function isCustomDocumentTitle(sourceTitle) {
+          const titleEl = document.querySelector("title");
+          if (titleEl?.hasAttribute("data-skill-custom-text")) return true;
+          const normalizedTitle = normalize(sourceTitle || "");
+          if (!normalizedTitle) return false;
+          for (const element of document.querySelectorAll("[data-skill-custom-text]")) {
+            if (normalize(element.textContent || "") === normalizedTitle) return true;
+          }
+          return false;
+        }
+
+        function applyLanguage(nextLang) {
+          const resolved = normalizeLang(nextLang) || "en";
+          currentLang = resolved;
+          chinese = resolved === "zh";
+          document.documentElement.lang = chinese ? "zh-CN" : "en";
+          if (!document.body) return;
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            if (node.parentElement?.closest(skipSelector)) continue;
+            if (chinese) {
+              const source = originalTextNodes.has(node)
+                ? originalTextNodes.get(node)
+                : node.textContent;
+              const next = window.__usefulshelfText(source);
+              if (next !== source) {
+                if (!originalTextNodes.has(node)) originalTextNodes.set(node, source);
+                if (node.textContent !== next) node.textContent = next;
+              }
+            } else if (originalTextNodes.has(node)) {
+              const source = originalTextNodes.get(node);
+              if (node.textContent !== source) node.textContent = source;
+            }
+          }
+
+          for (const element of document.querySelectorAll(
+            "[aria-label],[placeholder],[title],[data-hint]",
+          )) {
+            if (element.closest("[data-skill-custom-text]")) continue;
+            let saved = originalAttrs.get(element);
+            for (const name of localizedAttrs) {
+              if (!element.hasAttribute(name)) continue;
+              if (chinese) {
+                const source =
+                  saved && Object.prototype.hasOwnProperty.call(saved, name)
+                    ? saved[name]
+                    : element.getAttribute(name);
+                const next = window.__usefulshelfText(source);
+                if (next !== source) {
+                  if (!saved) {
+                    saved = {};
+                    originalAttrs.set(element, saved);
+                  }
+                  if (!Object.prototype.hasOwnProperty.call(saved, name)) {
+                    saved[name] = source;
+                  }
+                  if (element.getAttribute(name) !== next) element.setAttribute(name, next);
+                }
+              } else if (saved && Object.prototype.hasOwnProperty.call(saved, name)) {
+                if (element.getAttribute(name) !== saved[name]) {
+                  element.setAttribute(name, saved[name]);
+                }
+              }
+            }
+          }
+
+          if (!isCustomDocumentTitle(originalDocumentTitle)) {
+            const targetTitle = chinese
+              ? window.__usefulshelfText(originalDocumentTitle)
+              : originalDocumentTitle;
+            if (document.title !== targetTitle) document.title = targetTitle;
+          }
+        }
+
+        window.__usefulshelfSetLang = (lang) => {
+          const resolved = normalizeLang(lang) || "en";
+          if (document.documentElement.dataset.skillLang !== resolved) {
+            document.documentElement.dataset.skillLang = resolved;
+          }
+          applyLanguage(resolved);
+        };
+
+        function boot() {
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+          if (chinese) applyLanguage("zh");
+
+          let langObserver;
+          if (typeof MutationObserver === "function") {
+            langObserver = new MutationObserver(() => {
+              const next =
+                normalizeLang(document.documentElement.dataset.skillLang) || resolveLang();
+              if (next !== currentLang) applyLanguage(next);
+            });
+            langObserver.observe(document.documentElement, {
+              attributes: true,
+              attributeFilter: ["data-skill-lang"],
+            });
+            window.addEventListener("pagehide", () => langObserver.disconnect(), { once: true });
+          }
+
+          if (parent === window) return;
+          // Freeze viewport-based demo heights before measuring, avoiding vh feedback
+          // when the parent grows the iframe. Intentional inner demo scrollers remain.
+          const initialHeight = Math.max(360, Math.min(760, innerHeight));
+          function fixRules(rules) {
+            for (const rule of rules) {
+              if (rule.cssRules) fixRules(rule.cssRules);
+              if (!rule.style) continue;
+              if (/v[hbs]/.test(rule.style.minHeight))
+                rule.style.setProperty("min-height", "0", "important");
+              if (/v[hbs]/.test(rule.style.height))
+                rule.style.setProperty("height", `${initialHeight}px`, "important");
+            }
+          }
+          for (const sheet of document.styleSheets) {
+            try {
+              fixRules(sheet.cssRules);
+            } catch {
+              /* Same-file styles are sufficient. */
+            }
+          }
+          for (const element of [document.documentElement, document.body]) {
+            element.style.setProperty("height", "auto", "important");
+            element.style.setProperty("min-height", "0", "important");
+          }
+          document.documentElement.style.overflowX = "clip";
+          let frame = 0,
+            lastHeight = 0;
+          const measure = () => {
+            frame = 0;
+            const height = Math.ceil(
+              Math.max(document.body.scrollHeight, document.body.getBoundingClientRect().height),
+            );
+            if (height > 0 && height <= 20000 && height !== lastHeight) {
+              lastHeight = height;
+              parent.postMessage({ type: "usefulshelf:resize", height }, "*");
+            }
+          };
+          const schedule = () => {
+            if (!frame) frame = requestAnimationFrame(measure);
+          };
+          const observer = new ResizeObserver(schedule);
+          observer.observe(document.body);
+          window.addEventListener("resize", schedule);
+          const onMessage = (event) => {
+            if (event.source === parent && event.data?.type === "usefulshelf:measure") {
+              // The first resize may precede parent hydration. A measurement request
+              // must acknowledge even an unchanged height, so that message is recovered.
+              lastHeight = 0;
+              schedule();
+            }
+          };
+          window.addEventListener("message", onMessage);
+          document.fonts?.ready.then(schedule);
+          window.addEventListener(
+            "pagehide",
+            () => {
+              observer.disconnect();
+              cancelAnimationFrame(frame);
+              window.removeEventListener("resize", schedule);
+              window.removeEventListener("message", onMessage);
+            },
+            { once: true },
+          );
+          schedule();
+        }
+        if (document.readyState === "loading")
+          document.addEventListener("DOMContentLoaded", boot, { once: true });
+        else boot();
+      })();
+    </script>
+    <!-- usefulshelf-runtime:end -->
+    <script>
+      const config = window.__usefulshelfConfigure({{config}}),
+        resolvedLang =
+          new URLSearchParams(location.search).get("lang") ||
+          document.documentElement.dataset.skillLang ||
+          (document.documentElement.lang?.toLowerCase().startsWith("zh") ? "zh" : "en"),
+        en = resolvedLang !== "zh";
+      document.documentElement.lang = en ? "en" : "zh-CN";
+      const texts = {
+        badge: "A TACTILE TYPE EXPERIMENT · 02",
+        kicker: "Turn a few words into a little rain.",
+        intro:
+          "Every letter has a little weight. Write something, watch its strokes fall into particles, then invite them back into place.",
+        label: "Your poster text",
+        hint: "Up to 36 characters · Reflows as you type · Tap the poster or press Enter to scatter",
+        dissolve: "Let it fall ↓",
+        gather: "Bring it back ↑",
+        remix: "Another thought ↻",
+        wind: "Side wind",
+        posterNote: "Some words stay. Others drift away.",
+        footer: "Glyph sampling / Gravity & wind / Reversible typography",
+      };
+      if (en)
+        document.querySelectorAll("[data-i]").forEach((e) => (e.textContent = texts[e.dataset.i]));
+      if (!config.customTitle) {
+        document.querySelector("h1").textContent = en
+          ? "Words have\nweight."
+          : "文字有重量。\n也有自由。";
+        document.title = en ? "Words have weight." : "文字有重量。也有自由。";
+      }
+      const c = document.querySelector("canvas"),
+        ctx = c.getContext("2d"),
+        input = document.querySelector("#words"),
+        wind = document.querySelector("#wind"),
+        status = document.querySelector("#status"),
+        motion = matchMedia("(prefers-reduced-motion: reduce)");
+      if (config.phrase) {
+        input.value = config.phrase;
+        input.setAttribute("data-skill-custom-text", "1");
+      } else if (!en) {
+        const localizedPhrase = window.__usefulshelfText("MAKE SOME NOISE");
+        input.value =
+          localizedPhrase && localizedPhrase !== "MAKE SOME NOISE"
+            ? localizedPhrase
+            : "让声音被看见";
+      } else {
+        input.value = "MAKE SOME NOISE";
+      }
+      c.setAttribute(
+        "aria-label",
+        en ? "Click or press Enter to dissolve the words" : "点击或回车让文字散落",
+      );
+      const off = document.createElement("canvas"),
+        ink = off.getContext("2d", { willReadFrequently: true });
+      const rawAccent = getComputedStyle(document.documentElement)
+          .getPropertyValue("--accent")
+          .trim(),
+        accent =
+          rawAccent.length === 4
+            ? "#" + [...rawAccent.slice(1)].map((ch) => ch + ch).join("")
+            : rawAccent;
+      let w = 1,
+        h = 1,
+        points = [],
+        raf = 0,
+        start = 0,
+        phase = "set",
+        amount = 0,
+        from = 0,
+        target = 0,
+        remixIndex = 0;
+      function linesFor(text) {
+        const words = text.trim().split(/\s+/),
+          rows = [];
+        if (words.length > 1) {
+          let line = "";
+          for (const word of words) {
+            if (line.length + word.length > 10 && line) {
+              rows.push(line);
+              line = word;
+            } else line += (line ? " " : "") + word;
+          }
+          if (line) rows.push(line);
+        } else {
+          const chars = Array.from(text.trim());
+          const limit = /[^\x00-\xff]/.test(text) ? 3 : 8;
+          while (chars.length) rows.push(chars.splice(0, limit).join(""));
+        }
+        return rows.length ? rows : [" "];
+      }
+      function build() {
+        cancelAnimationFrame(raf);
+        amount = 0;
+        target = 0;
+        from = 0;
+        phase = "set";
+        off.width = Math.max(1, Math.round(w));
+        off.height = Math.max(1, Math.round(h));
+        ink.clearRect(0, 0, w, h);
+        const rows = linesFor(input.value);
+        const isCjk = /[^\x00-\xff]/.test(input.value);
+        const fontStack =
+          '"PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif';
+        let size = Math.min(w * (isCjk ? 0.3 : 0.34), h / (rows.length * (isCjk ? 1.12 : 1.04)));
+        ink.font = `900 ${size}px ${fontStack}`;
+        const widest = Math.max(...rows.map((s) => ink.measureText(s).width), 1);
+        if (widest > w * 0.94) size *= (w * 0.94) / widest;
+        ink.font = `900 ${size}px ${fontStack}`;
+        ink.fillStyle = "#ffffff";
+        ink.textBaseline = "middle";
+        const lineHeight = size * (isCjk ? 1.1 : 1.02),
+          total = rows.length * lineHeight,
+          top = (h - total) / 2 + lineHeight * 0.5;
+        rows.forEach((s, i) => ink.fillText(s, 4, top + i * lineHeight));
+        const data = ink.getImageData(0, 0, off.width, off.height).data;
+        points = [];
+        const step = Math.max(config.density, Math.ceil(Math.sqrt((w * h) / 9200)));
+        for (let y = 0; y < off.height; y += step)
+          for (let x = 0; x < off.width; x += step)
+            if (data[(y * off.width + x) * 4 + 3] > 76)
+              points.push({
+                x,
+                y,
+                drift: Math.sin(x * 12.3 + y * 0.77),
+                delay: Math.sin(x * 0.4 + y * 0.9) * 0.08 + 0.1,
+                spark: (x * 17 + y * 31) % 10 === 0,
+              });
+        document.querySelector("#particleCount").textContent = points.length + " DOTS";
+        status.textContent = en ? "Type is in place." : "文字已就位";
+        draw();
+      }
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        if (amount === 0) {
+          // Subtle Swiss typography glow + vertical luminous gradient fill
+          ctx.save();
+          const grad = ctx.createLinearGradient(0, h * 0.12, w * 0.35, h * 0.92);
+          grad.addColorStop(0, "#ffffff");
+          grad.addColorStop(0.22, accent);
+          grad.addColorStop(1, accent);
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, w, h);
+          ctx.globalCompositeOperation = "destination-in";
+          ctx.drawImage(off, 0, 0, w, h);
+          ctx.globalCompositeOperation = "source-over";
+          ctx.restore();
+          return;
+        }
+        const dotW = Math.max(1.2, config.density * 0.62);
+        for (const p of points) {
+          const t = Math.max(0, (amount - p.delay) / (1 - p.delay));
+          const x = p.x + t * t * (Number(wind.value) * 2 + p.drift * 52),
+            y = p.y + t * t * (h + 74) + Math.sin(t * 6 + p.drift) * t * 12;
+          ctx.globalAlpha = Math.max(0, 1 - t * 0.32);
+          ctx.fillStyle = p.spark && t > 0.12 ? "#fff8d6" : accent;
+          ctx.fillRect(x, y, dotW, Math.max(1.2, config.density * 0.6 + t * 14));
+        }
+        ctx.globalAlpha = 1;
+      }
+      function animate(now) {
+        const t = Math.min((now - start) / 1500, 1),
+          e = target === 1 ? t : 1 - Math.pow(1 - t, 3);
+        amount = from + (target - from) * e;
+        draw();
+        if (t < 1 && !document.hidden) raf = requestAnimationFrame(animate);
+        else {
+          amount = target;
+          phase = target ? "fallen" : "set";
+          draw();
+          status.textContent = target
+            ? en
+              ? "Words have fallen. Bring them back whenever you like."
+              : "文字已散落。随时可以重新排版。"
+            : en
+              ? "Every letter is back in place."
+              : "每一个字，都回到了原位。";
+          raf = 0;
+        }
+      }
+      function move(next) {
+        cancelAnimationFrame(raf);
+        from = amount;
+        target = next;
+        phase = next ? "falling" : "gathering";
+        status.textContent = next
+          ? en
+            ? "Letting the words fall…"
+            : "文字正在散落…"
+          : en
+            ? "Gathering every stroke…"
+            : "正在收回每一道笔画…";
+        if (motion.matches || document.hidden) {
+          amount = target;
+          phase = target ? "fallen" : "set";
+          draw();
+          status.textContent = target
+            ? en
+              ? "Words have fallen."
+              : "文字已散落。"
+            : en
+              ? "Type is in place."
+              : "文字已就位。";
+        } else {
+          start = performance.now();
+          raf = requestAnimationFrame(animate);
+        }
+      }
+      function resize() {
+        const r = c.getBoundingClientRect();
+        w = r.width;
+        h = r.height;
+        const d = Math.min(devicePixelRatio || 1, 2);
+        c.width = w * d;
+        c.height = h * d;
+        ctx.setTransform(d, 0, 0, d, 0, 0);
+        build();
+      }
+      new ResizeObserver(resize).observe(c);
+      input.addEventListener("input", build);
+      document.querySelector("#dissolve").onclick = () => move(1);
+      document.querySelector("#gather").onclick = () => move(0);
+      document.querySelector("#remix").onclick = () => {
+        const thoughts = en
+          ? ["STAY A LITTLE", "LESS BUT BETTER", "LET IT GO", "MAKE SOME NOISE"]
+          : ["慢一点 也没关系", "让灵感 自由落下", "今天 也有好事", "让声音被看见"];
+        input.value = thoughts[remixIndex++ % thoughts.length];
+        build();
+      };
+      c.onclick = () => move(amount > 0.5 ? 0 : 1);
+      c.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          move(amount > 0.5 ? 0 : 1);
+        }
+      });
+      wind.oninput = () => {
+        document.querySelector("#windValue").textContent = wind.value;
+        draw();
+      };
+      function settle() {
+        cancelAnimationFrame(raf);
+        amount = target;
+        draw();
+      }
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) settle();
+      });
+      motion.addEventListener("change", () => {
+        if (motion.matches) settle();
+      });
+      status.textContent = en ? "Type is in place." : "文字已就位";
+    </script>
+  </body>
+</html>

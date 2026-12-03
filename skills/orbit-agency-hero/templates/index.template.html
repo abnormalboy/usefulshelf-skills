@@ -1,0 +1,1428 @@
+<!doctype html>
+<html lang="@@htmlLang@@" @@htmlLangAttr@@>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title @@titleCustomAttr@@>@@title@@</title>
+    <style>
+      :root {
+        --accent: @@accent@@;
+        --ink: #171a16;
+        --paper: #f5f2ea;
+        --paper-elevated: #fcfaf5;
+        --line: #dad4c6;
+        --muted: #4c5347;
+        --subtle: #5a6254;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background-color: var(--paper);
+        background-image:
+          radial-gradient(
+            ellipse 74% 62% at 50% 44%,
+            rgba(255, 253, 248, 0.88) 0%,
+            rgba(245, 242, 234, 0) 68%
+          ),
+          radial-gradient(
+            circle at 14% 12%,
+            color-mix(in srgb, var(--accent) 6%, transparent),
+            transparent 46%
+          ),
+          radial-gradient(circle at 86% 84%, rgba(196, 152, 102, 0.08), transparent 44%);
+        color: var(--ink);
+        font-family:
+          -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Segoe UI",
+          "Helvetica Neue", Arial, sans-serif;
+        position: relative;
+        overflow-x: clip;
+      }
+      .paper-grain {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        opacity: 0.035;
+        z-index: 40;
+      }
+      button,
+      a,
+      input {
+        font: inherit;
+      }
+      button {
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 2.5px solid var(--accent);
+        outline-offset: 4px;
+      }
+      header,
+      footer {
+        position: relative;
+        z-index: 5;
+        max-width: 1360px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px 36px;
+      }
+      header {
+        border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Songti SC", serif;
+        font-weight: 700;
+        font-size: 20px;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+      .brand::before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle at 35% 35%,
+          color-mix(in srgb, var(--accent) 65%, #ffffff),
+          var(--accent)
+        );
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent);
+        flex-shrink: 0;
+      }
+      .top-controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .control {
+        border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+        border-radius: 999px;
+        padding: 9px 18px;
+        background: color-mix(in srgb, var(--paper-elevated) 82%, transparent);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow:
+          0 1px 2px rgba(23, 26, 22, 0.04),
+          inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        min-height: 40px;
+        font-size: 12.5px;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+        color: var(--ink);
+        white-space: nowrap;
+        transition:
+          background-color 180ms ease,
+          border-color 180ms ease,
+          transform 160ms ease,
+          box-shadow 180ms ease;
+      }
+      @media (hover: hover) {
+        .control:hover:not(:disabled) {
+          background: #ffffff;
+          border-color: color-mix(in srgb, var(--ink) 28%, transparent);
+          box-shadow:
+            0 4px 12px rgba(23, 26, 22, 0.08),
+            inset 0 1px 0 #ffffff;
+          transform: translateY(-1px);
+        }
+      }
+      .control[aria-pressed="true"] {
+        border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+        background: color-mix(in srgb, var(--accent) 9%, var(--paper-elevated));
+        color: var(--accent);
+      }
+      .control:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+      main {
+        position: relative;
+        max-width: 1360px;
+        margin: 0 auto;
+        height: 604px;
+        min-height: 550px;
+        overflow: hidden;
+      }
+      main::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: min(640px, 76vw);
+        height: 410px;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(255, 254, 250, 0.92) 0%,
+          rgba(255, 253, 246, 0.55) 42%,
+          rgba(245, 242, 234, 0) 74%
+        );
+        pointer-events: none;
+        z-index: 1;
+      }
+      .astrolabe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+      }
+      .orbital {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+      }
+      .track {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: min(82vw, 940px);
+        height: 424px;
+        border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+        border-radius: 50%;
+        transform: translate(-50%, -50%) rotate(-10deg);
+        pointer-events: none;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.48);
+        z-index: 1;
+      }
+      .track.inner {
+        width: min(64vw, 710px);
+        height: 516px;
+        border-style: dashed;
+        border-color: color-mix(in srgb, var(--ink) 14%, transparent);
+        transform: translate(-50%, -50%) rotate(22deg);
+        box-shadow: none;
+      }
+      .piece {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 86px;
+        height: 86px;
+        padding: 5px;
+        border: 1px solid rgba(23, 26, 22, 0.14);
+        border-radius: 50%;
+        background: linear-gradient(145deg, #ffffff 0%, #ede8dc 58%, #dcd5c5 100%);
+        box-shadow:
+          0 14px 28px rgba(23, 26, 22, 0.15),
+          0 3px 8px rgba(23, 26, 22, 0.08),
+          inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+          inset 0 -2px 4px rgba(23, 26, 22, 0.08);
+        will-change: transform;
+        transition:
+          box-shadow 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          border-color 220ms ease;
+      }
+      @media (hover: hover) {
+        .piece:hover {
+          border-color: var(--accent);
+          box-shadow:
+            0 18px 34px rgba(23, 26, 22, 0.22),
+            0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent),
+            inset 0 1.5px 1px #ffffff;
+          z-index: 8;
+        }
+      }
+      .piece:focus-visible {
+        border-color: var(--accent);
+        box-shadow:
+          0 16px 32px rgba(23, 26, 22, 0.2),
+          0 0 0 3px var(--accent);
+        z-index: 8;
+      }
+      .piece svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        box-shadow: inset 0 0 0 1px rgba(23, 26, 22, 0.12);
+      }
+      .copy {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: min(500px, 52%);
+        text-align: center;
+        pointer-events: none;
+        z-index: 4;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+        background: color-mix(in srgb, var(--paper-elevated) 86%, transparent);
+        font:
+          500 11px/1.3 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      }
+      .eyebrow::before {
+        content: "";
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+      .copy h1 {
+        margin: 18px 0 14px;
+        font-family:
+          "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Songti SC", "STSong", serif;
+        font-size: clamp(36px, 4.7vw, 60px);
+        font-weight: 500;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+        text-wrap: balance;
+      }
+      :lang(zh) .copy {
+        width: min(540px, 58%);
+      }
+      :lang(zh) .copy h1 {
+        font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "Iowan Old Style", Georgia, serif;
+        font-size: clamp(30px, 3.8vw, 48px);
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: -0.015em;
+        word-break: keep-all;
+      }
+      .copy p {
+        font-size: 15px;
+        line-height: 1.62;
+        color: var(--muted);
+        max-width: 340px;
+        margin: 0 auto;
+        text-wrap: pretty;
+      }
+      .primary {
+        display: inline-flex;
+        gap: 16px;
+        align-items: center;
+        margin-top: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 999px;
+        background: linear-gradient(180deg, #272c25 0%, #161915 100%);
+        color: #faf8f2;
+        padding: 13px 24px 13px 26px;
+        pointer-events: auto;
+        min-height: 48px;
+        font-size: 13.5px;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+        box-shadow:
+          0 12px 26px rgba(23, 26, 22, 0.22),
+          0 2px 6px rgba(23, 26, 22, 0.14),
+          inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        transition:
+          background 200ms ease,
+          transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          box-shadow 200ms ease;
+      }
+      .primary span {
+        display: inline-grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.14);
+        font-size: 13px;
+        transition: transform 180ms ease;
+      }
+      @media (hover: hover) {
+        .primary:hover {
+          background: linear-gradient(
+            180deg,
+            color-mix(in srgb, var(--accent) 88%, #ffffff),
+            var(--accent)
+          );
+          transform: translateY(-1.5px);
+          box-shadow:
+            0 16px 32px color-mix(in srgb, var(--accent) 30%, rgba(23, 26, 22, 0.2)),
+            inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+        .primary:hover span {
+          transform: translate(1.5px, -1.5px);
+        }
+      }
+      footer {
+        border-top: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+        font-size: 12px;
+        color: var(--subtle);
+        padding-top: 16px;
+        padding-bottom: 18px;
+      }
+      footer > span:first-child {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 500;
+        color: var(--ink);
+      }
+      footer .dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        background: var(--accent);
+        border-radius: 50%;
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+      }
+      .catalog {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 56px 36px 72px;
+      }
+      .catalog[hidden] {
+        display: none;
+      }
+      .catalog h2 {
+        margin: 18px 0 32px;
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Songti SC", serif;
+        font-size: clamp(28px, 3.2vw, 40px);
+        font-weight: 500;
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+      }
+      .catalog-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .work {
+        padding: 22px 22px 20px;
+        border: 1px solid color-mix(in srgb, var(--ink) 11%, transparent);
+        border-radius: 16px;
+        background: linear-gradient(180deg, #ffffff 0%, var(--paper-elevated) 100%);
+        text-align: left;
+        min-height: 102px;
+        font-family: "Iowan Old Style", "Palatino Linotype", Georgia, "Songti SC", serif;
+        font-size: 19px;
+        font-weight: 500;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-shadow:
+          0 4px 14px rgba(23, 26, 22, 0.04),
+          inset 0 1px 0 #ffffff;
+        transition:
+          transform 180ms ease,
+          border-color 180ms ease,
+          box-shadow 180ms ease;
+      }
+      @media (hover: hover) {
+        .work:hover {
+          transform: translateY(-3px);
+          border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+          box-shadow:
+            0 14px 28px rgba(23, 26, 22, 0.09),
+            inset 0 1px 0 #ffffff;
+        }
+      }
+      .work span {
+        display: block;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--subtle);
+        margin-top: 12px;
+      }
+      dialog {
+        border: 1px solid rgba(23, 26, 22, 0.14);
+        border-radius: 22px;
+        background: linear-gradient(180deg, #fdfcf8 0%, var(--paper) 100%);
+        padding: 28px;
+        width: min(92vw, 448px);
+        color: var(--ink);
+        box-shadow:
+          0 32px 72px rgba(17, 21, 16, 0.3),
+          inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      }
+      dialog::backdrop {
+        background: rgba(18, 22, 17, 0.56);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+      .dialog-art {
+        height: 210px;
+        margin: 18px 0 22px;
+        padding: 8px;
+        border-radius: 16px;
+        background: linear-gradient(145deg, #ffffff, #e6e0d2);
+        border: 1px solid rgba(23, 26, 22, 0.08);
+        box-shadow: inset 0 1px 0 #ffffff;
+      }
+      .dialog-art svg {
+        width: 100%;
+        height: 100%;
+        border-radius: 10px;
+        display: block;
+      }
+      dialog h2 {
+        font-family: "Iowan Old Style", "Palatino Linotype", Georgia, "Songti SC", serif;
+        font-weight: 500;
+        font-size: 30px;
+        letter-spacing: -0.02em;
+        margin: 0 0 10px;
+      }
+      dialog p {
+        font-size: 14px;
+        line-height: 1.68;
+        color: var(--muted);
+        margin: 0 0 10px;
+      }
+      dialog p:last-child {
+        margin-bottom: 0;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+        font-size: 12.5px;
+        color: var(--subtle);
+      }
+      .dialog-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .dialog-top span {
+        font:
+          500 11px/1.4 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .close {
+        width: 40px;
+        height: 40px;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: var(--paper-elevated);
+        font-size: 20px;
+        line-height: 1;
+        display: grid;
+        place-items: center;
+      }
+      @media (max-width: 640px) {
+        header,
+        footer {
+          padding: 16px 18px;
+        }
+        .brand {
+          font-size: 17px;
+        }
+        .top-controls {
+          gap: 7px;
+        }
+        .control {
+          padding: 8px 12px;
+          min-height: 38px;
+          font-size: 12px;
+        }
+        main {
+          height: 616px;
+          min-height: 560px;
+        }
+        .copy {
+          width: 84%;
+          top: 50%;
+        }
+        :lang(zh) .copy {
+          width: 88%;
+        }
+        .eyebrow {
+          font-size: 10px;
+          padding: 5px 11px;
+        }
+        .copy h1 {
+          margin: 14px 0 12px;
+          font-size: clamp(32px, 9.2vw, 40px);
+          letter-spacing: -0.025em;
+        }
+        :lang(zh) .copy h1 {
+          font-size: clamp(26px, 7.2vw, 33px);
+          line-height: 1.22;
+        }
+        .copy p {
+          max-width: 245px;
+          font-size: 13px;
+        }
+        .primary {
+          margin-top: 18px;
+          padding: 11px 18px 11px 20px;
+          min-height: 44px;
+          font-size: 13px;
+        }
+        .piece {
+          width: 46px;
+          height: 46px;
+          padding: 3px;
+        }
+        .track {
+          width: 88%;
+          height: 456px;
+          transform: translate(-50%, -50%);
+        }
+        .track.inner {
+          width: 64%;
+          height: 516px;
+          transform: translate(-50%, -50%);
+        }
+        .catalog-grid {
+          grid-template-columns: 1fr;
+        }
+        .catalog {
+          padding: 34px 18px 48px;
+        }
+        footer {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 6px;
+          font-size: 11px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body data-speed="@@speed@@">
+    <svg class="paper-grain" aria-hidden="true">
+      <filter id="orbit-grain">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.85"
+          numOctaves="3"
+          stitchTiles="stitch"
+        />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#orbit-grain)" />
+    </svg>
+    <header>
+      <div class="brand" @@brandCustomAttr@@>@@brand@@</div>
+      <div class="top-controls">
+        <button class="control" id="motion" type="button" aria-pressed="false">Pause motion</button>
+        <button
+          class="control"
+          id="browse"
+          aria-expanded="false"
+          aria-controls="catalog"
+          type="button"
+        >
+          Our work ↗
+        </button>
+      </div>
+    </header>
+    <main id="stage" aria-label="Orbiting project collection">
+      <svg
+        class="astrolabe"
+        viewBox="0 0 1200 600"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <g stroke="#171a16" stroke-opacity="0.09" fill="none">
+          <ellipse
+            cx="600"
+            cy="300"
+            rx="512"
+            ry="236"
+            stroke-dasharray="2 10"
+            stroke-width="1.2"
+            transform="rotate(-10 600 300)"
+          />
+          <ellipse
+            cx="600"
+            cy="300"
+            rx="342"
+            ry="242"
+            stroke-width="0.8"
+            transform="rotate(22 600 300)"
+          />
+          <line x1="600" y1="22" x2="600" y2="52" stroke-width="1" />
+          <line x1="600" y1="548" x2="600" y2="578" stroke-width="1" />
+          <line x1="56" y1="300" x2="88" y2="300" stroke-width="1" />
+          <line x1="1112" y1="300" x2="1144" y2="300" stroke-width="1" />
+        </g>
+        <g fill="#171a16" fill-opacity="0.22">
+          <circle cx="600" cy="58" r="2.2" />
+          <circle cx="600" cy="542" r="2.2" />
+          <circle cx="96" cy="300" r="2.2" />
+          <circle cx="1104" cy="300" r="2.2" />
+        </g>
+      </svg>
+      <div class="track"></div>
+      <div class="track inner"></div>
+      <div class="orbital" id="orbital"></div>
+      <div class="copy">
+        <span class="eyebrow">DESIGN WITHOUT THE ORDINARY</span>
+        <h1 @@titleCustomAttr@@>@@title@@</h1>
+        <p @@subtitleCustomAttr@@>@@subtitle@@</p>
+        <button type="button" class="primary" id="explore">
+          Explore the collection
+          <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </main>
+    <footer>
+      <span>
+        <i class="dot"></i>
+        Available for new perspectives
+      </span>
+      <span>Strategy · Identity · Digital experiences</span>
+    </footer>
+    <section id="catalog" class="catalog" hidden>
+      <span class="eyebrow">SELECTED STUDIES / 01—06</span>
+      <h2>
+        Small details.
+        <br />
+        Entirely different worlds.
+      </h2>
+      <div class="catalog-grid" id="catalog-grid"></div>
+    </section>
+    <dialog id="detail" aria-labelledby="detail-title">
+      <div class="dialog-top">
+        <span id="detail-category"></span>
+        <button class="close" id="close" aria-label="Close project" type="button">×</button>
+      </div>
+      <div class="dialog-art" id="detail-art" aria-hidden="true"></div>
+      <h2 id="detail-title"></h2>
+      <p id="detail-description"></p>
+      <p>This is a sample project study. Replace it with your own work.</p>
+    </dialog>
+    <!-- usefulshelf-runtime:start -->
+    <script>
+      // Inlined into each downloadable template: no sibling runtime is required.
+      (() => {
+        "use strict";
+        const dictionary = {
+          "A different perspective.": "换个角度，看见不同。",
+          "A nocturnal color study built from oversized letters and negative space.":
+            "由大字与留白组成的夜色练习。",
+          "A study of modular forms and the spaces they create together.":
+            "研究模块形状，以及它们共同留下的空间。",
+          "After hours": "夜色之后",
+          "An abstract landscape finds its balance between precision and warmth.":
+            "抽象景观在精确与温暖之间取得平衡。",
+          "An optimistic geometry with a softer, more tactile point of view.":
+            "用更柔和、更有触感的方式理解几何。",
+          "Architectural folds turn a simple grid into an unexpected identity.":
+            "建筑般的折面，让简单网格有了不同的识别。",
+          "Art direction": "视觉指导",
+          "Available for new perspectives": "期待新的视角",
+          "Brand identity": "品牌识别",
+          "Close project": "关闭项目",
+          "Concentric lines make rhythm visible, one imperfect circle at a time.":
+            "同心线让节奏变得可见，一圈圈留下细微差异。",
+          "DESIGN WITHOUT THE ORDINARY": "跳出常规的设计",
+          "Digital experience": "数字体验",
+          "Editorial design": "编辑设计",
+          "Entirely different worlds.": "不一样的世界。",
+          "Explore the collection": "浏览作品集",
+          FORM: "形态",
+          "Folded space": "折叠空间",
+          "Independent minds. Extraordinary outcomes.": "独立的想法，认真完成的作品。",
+          List: "列表",
+          "Moving matter": "移动的形状",
+          New: "新建",
+          "New terrain": "新的地形",
+          "Orbiting project collection": "轨道作品集",
+          "Our work ↗": "查看作品 ↗",
+          Pause: "暂停",
+          "Pause motion": "暂停动效",
+          "Quiet frequency": "安静频率",
+          Resume: "继续",
+          "Resume motion": "继续动效",
+          "SELECTED STUDIES / 01—06": "精选作品 / 01—06",
+          Select: "选择",
+          "Small details.": "小小细节。",
+          "Soft structure": "柔和结构",
+          "Sound & culture": "声音与文化",
+          "Strategy · Identity · Digital experiences": "策略 · 视觉识别 · 数字体验",
+          "This is a sample project study. Replace it with your own work.":
+            "这是示例项目，请替换为自己的作品。",
+          View: "查看",
+          "Visual identity": "视觉识别",
+          name: "名称",
+          star: "星星",
+        };
+        const normalize = (value) => value.replace(/\s+/g, " ").trim();
+        const normalizeLang = (value) => {
+          if (!value) return "";
+          const lower = String(value).trim().toLowerCase();
+          if (lower === "zh" || lower.startsWith("zh-")) return "zh";
+          if (lower === "en" || lower.startsWith("en-")) return "en";
+          return "";
+        };
+        const readQueryLang = () => {
+          try {
+            return normalizeLang(new URLSearchParams(location.search).get("lang"));
+          } catch {
+            return "";
+          }
+        };
+        const resolveLang = () =>
+          readQueryLang() ||
+          normalizeLang(document.documentElement.dataset.skillLang) ||
+          (normalizeLang(document.documentElement.lang) === "zh" ? "zh" : "en");
+
+        let currentLang = resolveLang();
+        let chinese = currentLang === "zh";
+        document.documentElement.lang = chinese ? "zh-CN" : "en";
+
+        const actionZh = { receive: "收款", send: "发送", swap: "兑换" };
+        const flavorZh = {
+          vanilla: "香草",
+          berry: "莓果",
+          matcha: "抹茶",
+          cocoa: "可可",
+          citrus: "柑橘",
+          peach: "蜜桃",
+        };
+        const localizedAttrs = ["aria-label", "placeholder", "title", "data-hint"];
+        const skipSelector =
+          "script,style,pre,code,textarea,[contenteditable],[data-skill-custom-text]";
+        const originalTextNodes = new WeakMap();
+        const originalAttrs = new WeakMap();
+        let originalDocumentTitle = null;
+
+        window.__usefulshelfConfigure = (config) => {
+          const accent = document.documentElement.dataset.skillAccent;
+          return /^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(accent || "")
+            ? { ...config, accent }
+            : config;
+        };
+
+        window.__usefulshelfText = (value) => {
+          if (!chinese || typeof value !== "string") return value;
+          const normalized = normalize(value);
+          if (!normalized) return value;
+          const exact = dictionary[normalized];
+          if (exact !== undefined) return exact;
+          return value
+            .replace(/What is ([^?]+)\?/g, "什么是 $1？")
+            .replace(/(\d+) of 4 memories discovered/g, "已发现 $1 / 4 段回忆")
+            .replace(/PLAYING\s+(\d+)\s*\/\s*(\d+)/g, "正在播放 $1 / $2")
+            .replace(
+              /^(Vanilla|Berry|Matcha|Cocoa|Citrus|Peach)\s*·\s*(\d+)\s+bites?\s+to happiness$/i,
+              (_, flavor, count) =>
+                `${flavorZh[flavor.toLowerCase()] || flavor} · 还有 ${count} 口小快乐`,
+            )
+            .replace(/(\d+)\s+bites?\s+to happiness/g, "还有 $1 口小快乐")
+            .replace(/All gone!\s*(\d+)\s+cookies?\s+enjoyed\./g, "吃完啦！已享用 $1 枚饼干。")
+            .replace(
+              /\bPreview\s+(Receive|Send|Swap)\b/gi,
+              (_, action) => `预览${actionZh[action.toLowerCase()] || action}`,
+            )
+            .replace(
+              /^(Receive|Send|Swap)\s+preview:\s*(\$[\d.,]+)\s*·\s*no transaction sent$/i,
+              (_, action, amount) =>
+                `${actionZh[action.toLowerCase()] || action}预览：${amount} · 未发送真实交易`,
+            )
+            .replace(/(\d+)\s*\/\s*12\s+STICKERS/g, "$1 / 12 张贴纸")
+            .replace(/(\d+)\s+stickers? on your sheet\./g, "画布上有 $1 张贴纸。")
+            .replace(
+              /Landed in column (\d+)\.\s*Try a different launch position\./g,
+              "落在第 $1 列。换个发射位置试试。",
+            )
+            .replace(/Landed in column (\d+)\./g, "落在第 $1 列。")
+            .replace(/Try a different launch position\./g, "换个发射位置试试。")
+            .replace(/Selected sticker rotated to\s*(-?\d+)\s*degrees\./g, "所选贴纸旋转至 $1 度。")
+            .replace(/Selected sticker rotated to/g, "所选贴纸旋转至")
+            .replace(/collection opened\. Pick a shape to add\./g, "集合已展开，选一个图形加入。")
+            .replace(/added to your journal\./g, "已加入咖啡记录。")
+            .replace(/(\d+)\s+wish(?:es)?\s+added to your sky\./g, "$1 个愿望已加入夜空。")
+            .replace(/added to your sky\./g, "已加入夜空。")
+            .replace(/(\d+)\s+little clouds?\s+drifting by\./g, "$1 朵小云正轻轻飘过。")
+            .replace(/(\d+)\s+little clouds?/g, "$1 朵小云")
+            .replace(/drifting by\./g, "正轻轻飘过。")
+            .replace(
+              /Files stay on this device\. Maximum (\d+) MB\./g,
+              "文件留在此设备，最大 $1 MB。",
+            )
+            .replace(
+              /Packed ([\d,]+) bytes\. CRC32 ([0-9a-f]+)\. Download contains the complete file, ready to decode\./gi,
+              "已打包 $1 字节。CRC32 $2。下载文件包含完整内容，可直接解码。",
+            )
+            .replace(/· no transaction sent/g, "· 未发送真实交易");
+        };
+
+        function isCustomDocumentTitle(sourceTitle) {
+          const titleEl = document.querySelector("title");
+          if (titleEl?.hasAttribute("data-skill-custom-text")) return true;
+          const normalizedTitle = normalize(sourceTitle || "");
+          if (!normalizedTitle) return false;
+          for (const element of document.querySelectorAll("[data-skill-custom-text]")) {
+            if (normalize(element.textContent || "") === normalizedTitle) return true;
+          }
+          return false;
+        }
+
+        function applyLanguage(nextLang) {
+          const resolved = normalizeLang(nextLang) || "en";
+          currentLang = resolved;
+          chinese = resolved === "zh";
+          document.documentElement.lang = chinese ? "zh-CN" : "en";
+          if (!document.body) return;
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            if (node.parentElement?.closest(skipSelector)) continue;
+            if (chinese) {
+              const source = originalTextNodes.has(node)
+                ? originalTextNodes.get(node)
+                : node.textContent;
+              const next = window.__usefulshelfText(source);
+              if (next !== source) {
+                if (!originalTextNodes.has(node)) originalTextNodes.set(node, source);
+                if (node.textContent !== next) node.textContent = next;
+              }
+            } else if (originalTextNodes.has(node)) {
+              const source = originalTextNodes.get(node);
+              if (node.textContent !== source) node.textContent = source;
+            }
+          }
+
+          for (const element of document.querySelectorAll(
+            "[aria-label],[placeholder],[title],[data-hint]",
+          )) {
+            if (element.closest("[data-skill-custom-text]")) continue;
+            let saved = originalAttrs.get(element);
+            for (const name of localizedAttrs) {
+              if (!element.hasAttribute(name)) continue;
+              if (chinese) {
+                const source =
+                  saved && Object.prototype.hasOwnProperty.call(saved, name)
+                    ? saved[name]
+                    : element.getAttribute(name);
+                const next = window.__usefulshelfText(source);
+                if (next !== source) {
+                  if (!saved) {
+                    saved = {};
+                    originalAttrs.set(element, saved);
+                  }
+                  if (!Object.prototype.hasOwnProperty.call(saved, name)) {
+                    saved[name] = source;
+                  }
+                  if (element.getAttribute(name) !== next) element.setAttribute(name, next);
+                }
+              } else if (saved && Object.prototype.hasOwnProperty.call(saved, name)) {
+                if (element.getAttribute(name) !== saved[name]) {
+                  element.setAttribute(name, saved[name]);
+                }
+              }
+            }
+          }
+
+          if (!isCustomDocumentTitle(originalDocumentTitle)) {
+            const targetTitle = chinese
+              ? window.__usefulshelfText(originalDocumentTitle)
+              : originalDocumentTitle;
+            if (document.title !== targetTitle) document.title = targetTitle;
+          }
+        }
+
+        window.__usefulshelfSetLang = (lang) => {
+          const resolved = normalizeLang(lang) || "en";
+          if (document.documentElement.dataset.skillLang !== resolved) {
+            document.documentElement.dataset.skillLang = resolved;
+          }
+          applyLanguage(resolved);
+        };
+
+        function boot() {
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+          if (chinese) applyLanguage("zh");
+
+          let langObserver;
+          if (typeof MutationObserver === "function") {
+            langObserver = new MutationObserver(() => {
+              const next =
+                normalizeLang(document.documentElement.dataset.skillLang) || resolveLang();
+              if (next !== currentLang) applyLanguage(next);
+            });
+            langObserver.observe(document.documentElement, {
+              attributes: true,
+              attributeFilter: ["data-skill-lang"],
+            });
+            window.addEventListener("pagehide", () => langObserver.disconnect(), { once: true });
+          }
+
+          if (parent === window) return;
+          // Freeze viewport-based demo heights before measuring, avoiding vh feedback
+          // when the parent grows the iframe. Intentional inner demo scrollers remain.
+          const initialHeight = Math.max(360, Math.min(760, innerHeight));
+          function fixRules(rules) {
+            for (const rule of rules) {
+              if (rule.cssRules) fixRules(rule.cssRules);
+              if (!rule.style) continue;
+              if (/v[hbs]/.test(rule.style.minHeight))
+                rule.style.setProperty("min-height", "0", "important");
+              if (/v[hbs]/.test(rule.style.height))
+                rule.style.setProperty("height", `${initialHeight}px`, "important");
+            }
+          }
+          for (const sheet of document.styleSheets) {
+            try {
+              fixRules(sheet.cssRules);
+            } catch {
+              /* Same-file styles are sufficient. */
+            }
+          }
+          for (const element of [document.documentElement, document.body]) {
+            element.style.setProperty("height", "auto", "important");
+            element.style.setProperty("min-height", "0", "important");
+          }
+          document.documentElement.style.overflowX = "clip";
+          let frame = 0,
+            lastHeight = 0;
+          const measure = () => {
+            frame = 0;
+            const height = Math.ceil(
+              Math.max(document.body.scrollHeight, document.body.getBoundingClientRect().height),
+            );
+            if (height > 0 && height <= 20000 && height !== lastHeight) {
+              lastHeight = height;
+              parent.postMessage({ type: "usefulshelf:resize", height }, "*");
+            }
+          };
+          const schedule = () => {
+            if (!frame) frame = requestAnimationFrame(measure);
+          };
+          const observer = new ResizeObserver(schedule);
+          observer.observe(document.body);
+          window.addEventListener("resize", schedule);
+          const onMessage = (event) => {
+            if (event.source === parent && event.data?.type === "usefulshelf:measure") {
+              // The first resize may precede parent hydration. A measurement request
+              // must acknowledge even an unchanged height, so that message is recovered.
+              lastHeight = 0;
+              schedule();
+            }
+          };
+          window.addEventListener("message", onMessage);
+          document.fonts?.ready.then(schedule);
+          window.addEventListener(
+            "pagehide",
+            () => {
+              observer.disconnect();
+              cancelAnimationFrame(frame);
+              window.removeEventListener("resize", schedule);
+              window.removeEventListener("message", onMessage);
+            },
+            { once: true },
+          );
+          schedule();
+        }
+        if (document.readyState === "loading")
+          document.addEventListener("DOMContentLoaded", boot, { once: true });
+        else boot();
+      })();
+    </script>
+    <!-- usefulshelf-runtime:end -->
+    <script>
+      (() => {
+        "use strict";
+        const config = window.__usefulshelfConfigure(@@config@@);
+        const palette = [
+          ["#c95534", "#f8e4c8"],
+          ["#1c4438", "#dfe7c8"],
+          ["#2b2842", "#e2d4f4"],
+          ["#273121", "#d9e87a"],
+          ["#8e4b34", "#f4e5cf"],
+          ["#213863", "#d4e4f7"],
+        ];
+        const defaultProjects = [
+          {
+            name: window.__usefulshelfText("Folded space"),
+            category: window.__usefulshelfText("Brand identity"),
+            description: window.__usefulshelfText(
+              "Architectural folds turn a simple grid into an unexpected identity.",
+            ),
+            colors: palette[0],
+          },
+          {
+            name: window.__usefulshelfText("Quiet frequency"),
+            category: window.__usefulshelfText("Sound & culture"),
+            description: window.__usefulshelfText(
+              "Concentric lines make rhythm visible, one imperfect circle at a time.",
+            ),
+            colors: palette[1],
+          },
+          {
+            name: window.__usefulshelfText("New terrain"),
+            category: window.__usefulshelfText("Editorial design"),
+            description: window.__usefulshelfText(
+              "An abstract landscape finds its balance between precision and warmth.",
+            ),
+            colors: palette[2],
+          },
+          {
+            name: window.__usefulshelfText("Moving matter"),
+            category: window.__usefulshelfText("Digital experience"),
+            description: window.__usefulshelfText(
+              "A study of modular forms and the spaces they create together.",
+            ),
+            colors: palette[3],
+          },
+          {
+            name: window.__usefulshelfText("Soft structure"),
+            category: window.__usefulshelfText("Art direction"),
+            description: window.__usefulshelfText(
+              "An optimistic geometry with a softer, more tactile point of view.",
+            ),
+            colors: palette[4],
+          },
+          {
+            name: window.__usefulshelfText("After hours"),
+            category: window.__usefulshelfText("Visual identity"),
+            description: window.__usefulshelfText(
+              "A nocturnal color study built from oversized letters and negative space.",
+            ),
+            colors: palette[5],
+          },
+        ];
+        const customProjects = Array.isArray(config.projects) && config.projects.length >= 2;
+        const projects = customProjects
+          ? config.projects.map((p, idx) => ({
+              name: p.name,
+              category: p.category,
+              description: p.description,
+              colors: p.colors || palette[idx % palette.length],
+              mark: p.mark || "",
+            }))
+          : defaultProjects;
+        const names = projects.map((p) => p.name);
+        const categories = projects.map((p) => p.category);
+        const descriptions = projects.map((p) => p.description);
+        const escXml = (s) =>
+          String(s).replace(
+            /[&<>"']/g,
+            (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c],
+          );
+        let artSeq = 0;
+        function art(i) {
+          const item = projects[i % projects.length];
+          const [a, b] = item.colors || palette[i % palette.length];
+          const uid = "orb" + ++artSeq;
+          let shapes = "";
+          if (item.mark) {
+            const fs = item.mark.length <= 2 ? 64 : item.mark.length === 3 ? 46 : 36;
+            shapes =
+              '<circle cx="65" cy="65" r="46" fill="none" stroke="' +
+              b +
+              '" stroke-opacity="0.26" stroke-width="1.2"/>' +
+              '<text x="65" y="69" text-anchor="middle" dominant-baseline="central" fill="' +
+              b +
+              '" font-family="Georgia, serif" font-weight="600" font-size="' +
+              fs +
+              '">' +
+              escXml(item.mark) +
+              "</text>";
+          } else {
+            const shapeIdx = i % 6;
+            if (shapeIdx === 0)
+              shapes =
+                '<path d="M-8 106L46 22L74 72L98 30L138 106V138H-8Z" fill="#000" fill-opacity="0.18"/>' +
+                '<path d="M18 98L56 24L65 98L102 28L114 98" fill="none" stroke="' +
+                b +
+                '" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>' +
+                '<path d="M56 24L65 98L102 28" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="2.5"/>' +
+                '<circle cx="96" cy="24" r="7" fill="#fde9b4"/>';
+            if (shapeIdx === 1) {
+              shapes =
+                '<circle cx="68" cy="66" r="48" fill="#000" fill-opacity="0.16"/>' +
+                '<circle cx="65" cy="65" r="8" fill="' +
+                b +
+                '"/>';
+              for (let r = 16; r <= 56; r += 8)
+                shapes +=
+                  '<circle cx="65" cy="65" r="' +
+                  r +
+                  '" fill="none" stroke="' +
+                  b +
+                  '" stroke-opacity="' +
+                  (1 - r / 78).toFixed(2) +
+                  '" stroke-width="' +
+                  (r % 16 === 0 ? "2.4" : "1.2") +
+                  '" stroke-dasharray="' +
+                  (r === 40 ? "6 4" : "none") +
+                  '"/>';
+            }
+            if (shapeIdx === 2)
+              shapes =
+                '<circle cx="92" cy="34" r="18" fill="#f7da84"/>' +
+                '<circle cx="92" cy="34" r="26" fill="#f7da84" fill-opacity="0.22"/>' +
+                '<path d="M-6 134V74L40 34L72 68L98 46L136 92V134Z" fill="' +
+                b +
+                '" fill-opacity="0.88"/>' +
+                '<path d="M-6 134V96L48 64L84 92L136 74V134Z" fill="#171426" fill-opacity="0.52"/>';
+            if (shapeIdx === 3) {
+              shapes =
+                '<rect x="16" y="16" width="98" height="98" rx="18" fill="#000" fill-opacity="0.16"/>';
+              for (let y = 0; y < 3; y++)
+                for (let x = 0; x < 3; x++) {
+                  const isRound = (x + y) % 2 === 1;
+                  shapes +=
+                    '<rect x="' +
+                    (22 + x * 30) +
+                    '" y="' +
+                    (22 + y * 30) +
+                    '" width="24" height="24" rx="' +
+                    (isRound ? 12 : 5) +
+                    '" fill="' +
+                    b +
+                    '" fill-opacity="' +
+                    (isRound ? "0.94" : "0.62") +
+                    '"/>';
+                }
+            }
+            if (shapeIdx === 4)
+              shapes =
+                '<path d="M65 14C20 18 30 62 65 65C20 70 30 116 65 116C110 116 100 70 65 65C110 62 100 18 65 14Z" fill="' +
+                b +
+                '" fill-opacity="0.92"/>' +
+                '<circle cx="65" cy="65" r="11" fill="' +
+                a +
+                '"/>' +
+                '<circle cx="65" cy="65" r="5" fill="#fff" fill-opacity="0.7"/>';
+            if (shapeIdx === 5)
+              shapes =
+                '<line x1="16" y1="30" x2="114" y2="30" stroke="' +
+                b +
+                '" stroke-opacity="0.32" stroke-width="1"/>' +
+                '<line x1="16" y1="100" x2="114" y2="100" stroke="' +
+                b +
+                '" stroke-opacity="0.32" stroke-width="1"/>' +
+                '<text x="65" y="92" text-anchor="middle" fill="' +
+                b +
+                '" font-family="Georgia, serif" font-style="italic" font-size="88">a.</text>';
+          }
+          return (
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 130">' +
+            "<defs>" +
+            '<linearGradient id="' +
+            uid +
+            'bg" x1="0" y1="0" x2="1" y2="1">' +
+            '<stop offset="0%" stop-color="' +
+            a +
+            '"/>' +
+            '<stop offset="100%" stop-color="' +
+            a +
+            '" stop-opacity="0.82"/>' +
+            "</linearGradient>" +
+            '<radialGradient id="' +
+            uid +
+            'gl" cx="28%" cy="22%" r="76%">' +
+            '<stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>' +
+            '<stop offset="48%" stop-color="#ffffff" stop-opacity="0"/>' +
+            '<stop offset="100%" stop-color="#000000" stop-opacity="0.28"/>' +
+            "</radialGradient>" +
+            "</defs>" +
+            '<rect width="130" height="130" fill="#141714"/>' +
+            '<rect width="130" height="130" fill="url(#' +
+            uid +
+            'bg)"/>' +
+            shapes +
+            '<rect width="130" height="130" fill="url(#' +
+            uid +
+            'gl)"/>' +
+            "</svg>"
+          );
+        }
+        const stage = document.querySelector("#stage"),
+          orbital = document.querySelector("#orbital"),
+          detail = document.querySelector("#detail"),
+          catalog = document.querySelector("#catalog"),
+          browse = document.querySelector("#browse"),
+          motion = document.querySelector("#motion"),
+          media = matchMedia("(prefers-reduced-motion: reduce)");
+        let paused = media.matches,
+          speed = Number(document.body.dataset.speed),
+          angle = 0,
+          last = 0,
+          raf = 0;
+        const pieces = [];
+        let width = 0,
+          height = 0;
+        function open(i) {
+          document.querySelector("#detail-title").textContent = names[i];
+          document.querySelector("#detail-category").textContent = categories[i];
+          document.querySelector("#detail-description").textContent = descriptions[i];
+          document.querySelector("#detail-art").innerHTML = art(i);
+          detail.showModal();
+          stop();
+        }
+        function close() {
+          detail.close();
+          start();
+        }
+        document.querySelector("#close").onclick = close;
+        detail.addEventListener("close", start);
+        detail.addEventListener("click", (e) => {
+          if (e.target === detail) {
+            const r = detail.getBoundingClientRect();
+            if (
+              e.clientX < r.left ||
+              e.clientX > r.right ||
+              e.clientY < r.top ||
+              e.clientY > r.bottom
+            )
+              close();
+          }
+        });
+        if (customProjects) {
+          document.querySelector("#catalog-grid").setAttribute("data-skill-custom-text", "1");
+          document.querySelector("#detail-title").setAttribute("data-skill-custom-text", "1");
+          document.querySelector("#detail-category").setAttribute("data-skill-custom-text", "1");
+          document.querySelector("#detail-description").setAttribute("data-skill-custom-text", "1");
+          const catEyebrow = catalog.querySelector(".eyebrow");
+          if (catEyebrow)
+            catEyebrow.textContent =
+              "SELECTED STUDIES / 01—" + String(projects.length).padStart(2, "0");
+        }
+        const orbitCount = Math.max(12, projects.length);
+        for (let i = 0; i < orbitCount; i++) {
+          const idx = i % projects.length;
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "piece";
+          b.setAttribute("aria-label", window.__usefulshelfText("View ") + names[idx]);
+          b.innerHTML = art(idx);
+          b.onclick = () => open(idx);
+          orbital.append(b);
+          pieces.push(b);
+        }
+        names.forEach((name, i) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "control work";
+          b.textContent = name;
+          const s = document.createElement("span");
+          s.textContent = categories[i] + " ↗";
+          b.append(s);
+          b.onclick = () => open(i);
+          document.querySelector("#catalog-grid").append(b);
+        });
+        function showCatalog() {
+          catalog.hidden = !catalog.hidden;
+          browse.setAttribute("aria-expanded", String(!catalog.hidden));
+          if (!catalog.hidden)
+            catalog.scrollIntoView({
+              behavior: media.matches ? "instant" : "smooth",
+              block: "start",
+            });
+        }
+        browse.onclick = showCatalog;
+        document.querySelector("#explore").onclick = () => {
+          if (catalog.hidden) showCatalog();
+          else catalog.scrollIntoView({ behavior: media.matches ? "instant" : "smooth" });
+        };
+        function draw() {
+          const mobile = width < 640;
+          const half = Math.ceil(pieces.length / 2);
+          pieces.forEach((b, i) => {
+            const band = i % 2,
+              a = (i / pieces.length) * Math.PI * 2 + (band ? -angle : angle);
+            let x, y;
+            if (mobile) {
+              const top = i < half;
+              const n = top ? i : i - half;
+              const rowCount = top ? half : pieces.length - half;
+              const theta =
+                rowCount > 1 ? 0.12 * Math.PI + (n / (rowCount - 1)) * 0.76 * Math.PI : Math.PI / 2;
+              const rx = Math.min(width * 0.42, 162);
+              const ry = 56;
+              x = Math.cos(theta) * rx + Math.sin(angle + i) * 2;
+              y = (top ? -1 : 1) * (196 + Math.sin(theta) * ry);
+            } else {
+              x = Math.cos(a) * (Math.min(width * 0.41, 456) - (band ? 82 : 0));
+              y = Math.sin(a) * (band ? 242 : 196);
+            }
+            b.style.transform = "translate(-50%,-50%) translate(" + x + "px," + y + "px)";
+          });
+        }
+        function tick(t) {
+          const dt = last ? Math.min(t - last, 40) : 0;
+          last = t;
+          angle += dt * 0.00012 * speed;
+          draw();
+          raf = requestAnimationFrame(tick);
+        }
+        function stop() {
+          cancelAnimationFrame(raf);
+          raf = 0;
+          last = 0;
+        }
+        function start() {
+          stop();
+          if (
+            !paused &&
+            !media.matches &&
+            speed > 0 &&
+            !detail.open &&
+            !document.hidden &&
+            !orbital.contains(document.activeElement)
+          )
+            raf = requestAnimationFrame(tick);
+        }
+        function sync() {
+          motion.setAttribute("aria-pressed", String(paused));
+          motion.textContent = paused
+            ? window.__usefulshelfText("Resume motion")
+            : window.__usefulshelfText("Pause motion");
+          motion.disabled = media.matches;
+          start();
+        }
+        motion.onclick = () => {
+          paused = !paused;
+          sync();
+        };
+        media.addEventListener("change", () => {
+          paused = media.matches;
+          sync();
+          draw();
+        });
+        document.addEventListener("visibilitychange", start);
+        orbital.addEventListener("focusin", stop);
+        orbital.addEventListener("focusout", () => setTimeout(start, 0));
+        new ResizeObserver(() => {
+          width = stage.clientWidth;
+          height = stage.clientHeight;
+          draw();
+        }).observe(stage);
+        sync();
+      })();
+    </script>
+  </body>
+</html>

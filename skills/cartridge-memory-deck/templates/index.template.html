@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title data-skill-field="title">{{title}}</title>
+    <style>
+      :root {
+        --accent: {{accent}};
+        --bg: {{bg}};
+        --ink: #24211c;
+        --muted: #524c42;
+        --rule: rgba(36, 33, 28, 0.16);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        width: 100%;
+        min-width: 0;
+      }
+      body {
+        width: 100%;
+        min-width: 0;
+        min-height: 100vh;
+        margin: 0;
+        background-color: var(--bg);
+        background-image:
+          radial-gradient(ellipse 75% 55% at 50% 0%, rgba(255, 252, 244, 0.78), transparent 72%),
+          radial-gradient(ellipse 70% 50% at 86% 96%, rgba(168, 134, 96, 0.16), transparent 70%),
+          url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48ZmlsdGVyIGlkPSJuIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC44MiIgbnVtT2N0YXZlcz0iMiIgc3RpdGNoVGlsZXM9InN0aXRjaCIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiBmaWx0ZXI9InVybCgjbikiIG9wYWNpdHk9IjAuMDM2Ii8+PC9zdmc+");
+        color: var(--ink);
+        font:
+          15px/1.55 -apple-system,
+          BlinkMacSystemFont,
+          "PingFang SC",
+          "Hiragino Sans GB",
+          "Noto Sans CJK SC",
+          system-ui,
+          sans-serif;
+      }
+      main {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 32px 24px;
+      }
+      .mast {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        border-bottom: 1.5px solid rgba(36, 33, 28, 0.2);
+        padding-bottom: 11px;
+        font:
+          600 11px/1.2 ui-monospace,
+          "SFMono-Regular",
+          Menlo,
+          monospace;
+        letter-spacing: 0.14em;
+        color: var(--muted);
+      }
+      .intro {
+        display: grid;
+        min-width: 0;
+        width: 100%;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+        gap: 36px;
+        align-items: end;
+        margin: 18px 0 18px;
+      }
+      h1 {
+        font:
+          600 clamp(34px, 4.3vw, 52px)/1.06 "Iowan Old Style",
+          "Palatino Linotype",
+          Georgia,
+          "Songti SC",
+          "Noto Serif CJK SC",
+          serif;
+        letter-spacing: -0.035em;
+        margin: 0;
+        overflow-wrap: anywhere;
+        text-wrap: balance;
+        color: #1c1915;
+      }
+      .intro p {
+        max-width: 400px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.62;
+        margin: 0;
+        text-wrap: pretty;
+      }
+      :lang(zh) h1 {
+        font-size: clamp(30px, 3.6vw, 46px);
+        line-height: 1.16;
+        letter-spacing: -0.015em;
+        word-break: keep-all;
+      }
+      :lang(zh) .intro p {
+        max-width: 420px;
+      }
+      .shelf-wrap {
+        position: relative;
+        border-radius: 20px;
+        background:
+          radial-gradient(ellipse 80% 45% at 50% 8%, rgba(255, 253, 246, 0.72), transparent 72%),
+          linear-gradient(180deg, #e7dfd1 0%, #ddd3c2 68%, #cfc2ac 100%);
+        border: 1px solid rgba(54, 45, 32, 0.16);
+        box-shadow:
+          inset 0 2px 12px rgba(48, 38, 24, 0.08),
+          inset 0 1px 0 rgba(255, 255, 255, 0.65),
+          0 18px 36px rgba(48, 38, 24, 0.08);
+        overflow: hidden;
+      }
+      .shelf-wrap::after {
+        content: "";
+        position: absolute;
+        left: 24px;
+        right: 24px;
+        bottom: 18px;
+        height: 4px;
+        border-radius: 999px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(62, 48, 30, 0.22) 15%,
+          rgba(62, 48, 30, 0.22) 85%,
+          transparent
+        );
+        pointer-events: none;
+      }
+      .deck {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        gap: 28px;
+        padding: 32px 32px 34px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        perspective: 1100px;
+        scrollbar-width: thin;
+        scrollbar-color: #a89b87 transparent;
+      }
+      .cartridge {
+        position: relative;
+        flex: 0 0 202px;
+        height: 244px;
+        background: linear-gradient(155deg, #dfd8ca 0%, #c8c0af 58%, #b3aa97 100%);
+        border: 1px solid rgba(64, 56, 44, 0.34);
+        border-radius: 12px 12px 5px 5px;
+        box-shadow:
+          inset 2px 2px 0 rgba(255, 253, 247, 0.72),
+          inset -6px -3px 0 rgba(78, 70, 56, 0.22),
+          inset 0 14px 18px rgba(255, 255, 255, 0.14),
+          10px 14px 18px rgba(34, 28, 18, 0.16),
+          3px 4px 6px rgba(34, 28, 18, 0.12);
+        transform: rotateY(-12deg) rotateZ(1.6deg);
+        cursor: pointer;
+        padding: 0;
+        color: var(--ink);
+        scroll-snap-align: center;
+        transition:
+          transform 0.32s cubic-bezier(0.22, 0.8, 0.24, 1),
+          box-shadow 0.32s cubic-bezier(0.22, 0.8, 0.24, 1);
+        text-align: left;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .cartridge:nth-child(2) {
+        background: linear-gradient(155deg, #c6d4c4 0%, #aabaa8 58%, #91a48f 100%);
+      }
+      .cartridge:nth-child(3) {
+        background: linear-gradient(155deg, #d7c3b4 0%, #bda493 58%, #a68b79 100%);
+      }
+      .cartridge:nth-child(4) {
+        background: linear-gradient(155deg, #c1c9d8 0%, #a4aec2 58%, #8b96ac 100%);
+      }
+      /* Molded upper grip ridges */
+      .cartridge::before {
+        content: "";
+        position: absolute;
+        left: 14px;
+        right: 16px;
+        top: 13px;
+        height: 26px;
+        border-radius: 3px;
+        background: repeating-linear-gradient(
+          to bottom,
+          rgba(34, 30, 24, 0.24) 0 1.5px,
+          rgba(255, 255, 255, 0.42) 1.5px 3px,
+          transparent 3px 5.5px
+        );
+      }
+      /* Exposed gold-plated PCB edge connector teeth */
+      .cartridge::after {
+        content: "";
+        position: absolute;
+        left: 38px;
+        right: 40px;
+        bottom: 0;
+        height: 15px;
+        border-radius: 3px 3px 0 0;
+        background:
+          linear-gradient(180deg, rgba(255, 244, 198, 0.45), transparent 55%),
+          repeating-linear-gradient(to right, #c7a658 0 6px, #352b1f 6px 8.5px);
+        border: 4px solid rgba(56, 50, 42, 0.46);
+        border-bottom: 0;
+        box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.35);
+      }
+      /* Hardware status LED notch */
+      .led {
+        position: absolute;
+        top: 14px;
+        right: 18px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: rgba(44, 38, 32, 0.25);
+        box-shadow: inset 0 1px 1.5px rgba(0, 0, 0, 0.4);
+        transition:
+          background-color 0.25s ease,
+          box-shadow 0.25s ease;
+        z-index: 2;
+      }
+      .cartridge[aria-pressed="true"] .led {
+        background: var(--accent);
+        box-shadow:
+          0 0 8px var(--accent),
+          inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      }
+      @media (hover: hover) {
+        .cartridge:hover:not([aria-pressed="true"]) {
+          transform: translateY(-6px) rotateY(-8deg) rotateZ(0.5deg);
+          box-shadow:
+            inset 2px 2px 0 rgba(255, 253, 247, 0.78),
+            inset -6px -3px 0 rgba(78, 70, 56, 0.22),
+            12px 22px 24px rgba(34, 28, 18, 0.22);
+        }
+      }
+      .cartridge[aria-pressed="true"] {
+        transform: translateY(-13px) rotateY(-2deg) rotateZ(-1.4deg);
+        box-shadow:
+          inset 2px 2px 0 rgba(255, 253, 247, 0.82),
+          inset -6px -3px 0 rgba(78, 70, 56, 0.22),
+          0 0 0 2px var(--accent),
+          12px 28px 30px rgba(34, 28, 18, 0.26),
+          0 6px 12px rgba(34, 28, 18, 0.14);
+      }
+      .cartridge:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 6px;
+      }
+      .label {
+        position: absolute;
+        left: 14px;
+        right: 18px;
+        top: 48px;
+        bottom: 24px;
+        background: #fbf7ec;
+        border: 1px solid rgba(64, 58, 48, 0.34);
+        border-radius: 5px;
+        overflow: hidden;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.9),
+          0 1px 2px rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+      }
+      .art {
+        height: 102px;
+        width: 100%;
+        position: relative;
+        overflow: hidden;
+        display: block;
+        border-bottom: 1px solid rgba(40, 36, 30, 0.14);
+      }
+      .art svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .label strong {
+        display: block;
+        font:
+          700 15.5px/1.2 "Iowan Old Style",
+          Georgia,
+          "Songti SC",
+          serif;
+        padding: 9px 10px 2px;
+        color: #1f1c18;
+      }
+      .label small {
+        display: block;
+        padding: 0 10px 6px;
+        font:
+          600 9.5px/1.2 ui-monospace,
+          "SFMono-Regular",
+          Menlo,
+          monospace;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+      }
+      .chapter {
+        display: grid;
+        min-width: 0;
+        grid-template-columns: 146px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 28px;
+        margin-top: 18px;
+        padding: 20px 26px;
+        background: linear-gradient(180deg, rgba(255, 253, 248, 0.92), rgba(248, 244, 234, 0.86));
+        border: 1px solid rgba(36, 33, 28, 0.14);
+        border-radius: 16px;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.88),
+          0 12px 26px rgba(42, 34, 24, 0.06);
+      }
+      .chapter .year {
+        font:
+          600 48px/1 "Iowan Old Style",
+          Georgia,
+          serif;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.03em;
+        color: var(--accent);
+        padding-right: 20px;
+        border-right: 1px solid var(--rule);
+      }
+      h2 {
+        font:
+          600 22px/1.25 "Iowan Old Style",
+          Georgia,
+          "Songti SC",
+          serif;
+        margin: 0 0 6px;
+        color: #1d1a16;
+      }
+      .chapter p {
+        margin: 0;
+        max-width: 540px;
+        color: var(--muted);
+        font-size: 13.5px;
+        line-height: 1.6;
+        text-wrap: pretty;
+      }
+      .chapter-meta {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+      }
+      .number {
+        font:
+          600 11px/1.2 ui-monospace,
+          "SFMono-Regular",
+          Menlo,
+          monospace;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.08em;
+        color: var(--ink);
+        padding: 6px 11px;
+        border-radius: 999px;
+        background: rgba(36, 33, 28, 0.06);
+        border: 1px solid rgba(36, 33, 28, 0.12);
+        white-space: nowrap;
+      }
+      .pips {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .pip {
+        width: 20px;
+        height: 4px;
+        border-radius: 999px;
+        background: rgba(36, 33, 28, 0.15);
+        transition:
+          background-color 0.2s ease,
+          width 0.2s ease;
+      }
+      .pip.seen {
+        background: rgba(36, 33, 28, 0.42);
+      }
+      .pip.active {
+        width: 30px;
+        background: var(--accent);
+      }
+      .bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-top: 16px;
+      }
+      .bottom button {
+        background-color: #1e1b17;
+        background-image: linear-gradient(180deg, #2d2924, #1e1b17);
+        color: #ffffff;
+        border: 1px solid #161411;
+        border-radius: 999px;
+        padding: 12px 22px;
+        cursor: pointer;
+        font:
+          600 13px/1.2 -apple-system,
+          BlinkMacSystemFont,
+          system-ui,
+          sans-serif;
+        box-shadow:
+          0 1px 0 rgba(255, 255, 255, 0.18) inset,
+          0 8px 18px rgba(32, 26, 18, 0.18);
+        transition:
+          transform 0.16s ease,
+          box-shadow 0.16s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      @media (hover: hover) {
+        .bottom button:hover {
+          transform: translateY(-1px);
+          box-shadow:
+            0 1px 0 rgba(255, 255, 255, 0.24) inset,
+            0 12px 22px rgba(32, 26, 18, 0.24);
+        }
+      }
+      .bottom button:focus-visible {
+        outline: 2.5px solid var(--accent);
+        outline-offset: 4px;
+      }
+      #discovered {
+        font:
+          600 11.5px/1.4 ui-monospace,
+          "SFMono-Regular",
+          Menlo,
+          monospace;
+        font-variant-numeric: tabular-nums;
+        color: var(--muted);
+      }
+      @media (max-width: 960px) {
+        .deck {
+          justify-content: flex-start;
+        }
+      }
+      @media (max-width: 680px) {
+        main {
+          padding: 18px 16px 22px;
+        }
+        .intro {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 12px;
+          margin: 14px 0 16px;
+        }
+        .intro p {
+          font-size: 13.5px;
+        }
+        .shelf-wrap {
+          border-radius: 16px;
+        }
+        .deck {
+          padding: 26px 24px 28px;
+          gap: 20px;
+        }
+        .cartridge {
+          flex-basis: 176px;
+          height: 222px;
+        }
+        .art {
+          height: 88px;
+        }
+        .chapter {
+          grid-template-columns: 1fr;
+          gap: 12px;
+          padding: 18px 18px;
+        }
+        .chapter .year {
+          font-size: 36px;
+          padding-right: 0;
+          padding-bottom: 10px;
+          border-right: 0;
+          border-bottom: 1px solid var(--rule);
+        }
+        .chapter-meta {
+          flex-direction: row;
+          justify-content: space-between;
+          align-items: center;
+          width: 100%;
+        }
+        .bottom {
+          flex-wrap: wrap;
+          align-items: center;
+        }
+        .mast {
+          font-size: 9.5px;
+          letter-spacing: 0.08em;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="mast">
+        <span>PERSONAL ARCHIVE / VOL. 01</span>
+        <span>FOUR CHAPTERS · KEEP FOREVER</span>
+      </div>
+      <div class="intro">
+        <h1 data-skill-field="title">{{title}}</h1>
+        <p data-skill-field="subtitle">{{subtitle}}</p>
+      </div>
+      <div class="shelf-wrap">
+        <div class="deck" role="group" aria-label="Memory cartridges">
+          <button class="cartridge" aria-pressed="true" aria-label="Play First spark, 2018">
+            <span class="led" aria-hidden="true"></span>
+            <span class="label">
+              <span class="art one" aria-hidden="true">
+                <svg viewBox="0 0 168 102" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="c1sky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#f2ba7e" />
+                      <stop offset="1" stop-color="#dd7a4c" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="168" height="102" fill="url(#c1sky)" />
+                  <circle cx="84" cy="48" r="34" fill="#fbe09d" opacity=".45" />
+                  <circle cx="84" cy="48" r="24" fill="#b43d25" />
+                  <path d="M0 78Q48 54 96 72T168 62V102H0Z" fill="#f7d283" />
+                  <path d="M0 88Q58 70 116 86T168 78V102H0Z" fill="#703524" opacity=".68" />
+                  <path
+                    d="M84 12V19M54 22L59 27M114 22L109 27"
+                    stroke="#fff5da"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <strong>First spark</strong>
+              <small>2018 / EXPERIMENT</small>
+            </span>
+          </button>
+          <button class="cartridge" aria-pressed="false" aria-label="Play Into the wild, 2020">
+            <span class="led" aria-hidden="true"></span>
+            <span class="label">
+              <span class="art two" aria-hidden="true">
+                <svg viewBox="0 0 168 102" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="c2sky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#48634d" />
+                      <stop offset="1" stop-color="#2e4434" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="168" height="102" fill="url(#c2sky)" />
+                  <circle cx="118" cy="30" r="15" fill="#e8ba5d" />
+                  <circle
+                    cx="118"
+                    cy="30"
+                    r="24"
+                    fill="none"
+                    stroke="#e8ba5d"
+                    stroke-opacity=".35"
+                    stroke-dasharray="2 4"
+                  />
+                  <path d="M-8 102L46 34L98 102Z" fill="#7fa078" />
+                  <path d="M46 34L64 58L51 64L38 56Z" fill="#dfecd6" opacity=".7" />
+                  <path d="M56 102L108 42L174 102Z" fill="#5e825c" />
+                  <path
+                    d="M12 86Q84 68 156 88"
+                    fill="none"
+                    stroke="#c8dfba"
+                    stroke-width="1.2"
+                    opacity=".65"
+                  />
+                </svg>
+              </span>
+              <strong>Into the wild</strong>
+              <small>2020 / EXPLORE</small>
+            </span>
+          </button>
+          <button class="cartridge" aria-pressed="false" aria-label="Play Make together, 2023">
+            <span class="led" aria-hidden="true"></span>
+            <span class="label">
+              <span class="art three" aria-hidden="true">
+                <svg viewBox="0 0 168 102" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="168" height="102" fill="#d9c6d8" />
+                  <path d="M0 0H84V102H0Z" fill="#cbb3cb" />
+                  <circle cx="54" cy="51" r="30" fill="#6d4c78" />
+                  <circle cx="114" cy="51" r="30" fill="#cb7758" opacity=".88" />
+                  <circle cx="84" cy="51" r="18" fill="#f7e8ca" opacity=".92" />
+                  <path
+                    d="M24 20H144M24 82H144"
+                    stroke="#473350"
+                    stroke-width="1"
+                    stroke-dasharray="3 4"
+                    opacity=".45"
+                  />
+                  <circle cx="84" cy="51" r="5" fill="#4b3556" />
+                </svg>
+              </span>
+              <strong>Make together</strong>
+              <small>2023 / COLLABORATE</small>
+            </span>
+          </button>
+          <button class="cartridge" aria-pressed="false" aria-label="Play New horizons, 2026">
+            <span class="led" aria-hidden="true"></span>
+            <span class="label">
+              <span class="art four" aria-hidden="true">
+                <svg viewBox="0 0 168 102" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="c4sky" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#1c303e" />
+                      <stop offset="1" stop-color="#2c4959" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="168" height="102" fill="url(#c4sky)" />
+                  <circle
+                    cx="84"
+                    cy="56"
+                    r="40"
+                    fill="none"
+                    stroke="#8dc4ca"
+                    stroke-width="1"
+                    opacity=".32"
+                  />
+                  <circle
+                    cx="84"
+                    cy="56"
+                    r="27"
+                    fill="none"
+                    stroke="#8dc4ca"
+                    stroke-width="1.2"
+                    opacity=".62"
+                  />
+                  <circle cx="84" cy="56" r="14" fill="#3a6375" stroke="#bfe4e8" stroke-width="1" />
+                  <ellipse
+                    cx="84"
+                    cy="56"
+                    rx="52"
+                    ry="15"
+                    transform="rotate(-18 84 56)"
+                    fill="none"
+                    stroke="#f0b265"
+                    stroke-width="1.4"
+                    opacity=".85"
+                  />
+                  <circle cx="122" cy="30" r="5.5" fill="#f2b264" />
+                  <circle cx="34" cy="24" r="1.5" fill="#ffffff" opacity=".85" />
+                  <circle cx="144" cy="68" r="1.8" fill="#ffffff" opacity=".7" />
+                  <circle cx="48" cy="76" r="1.3" fill="#a8e2e6" opacity=".8" />
+                </svg>
+              </span>
+              <strong>New horizons</strong>
+              <small>2026 / IMAGINE</small>
+            </span>
+          </button>
+        </div>
+      </div>
+      <section class="chapter" aria-live="polite" aria-atomic="true">
+        <div class="year" id="year">2018</div>
+        <div>
+          <h2 id="name">First spark</h2>
+          <p id="story">
+            A tiny weekend experiment became the first thing I was brave enough to share. Small
+            beginnings have a way of growing.
+          </p>
+        </div>
+        <div class="chapter-meta">
+          <span class="number" id="number">PLAYING 01 / 04</span>
+          <div class="pips" id="pips" aria-hidden="true">
+            <span class="pip active seen"></span>
+            <span class="pip"></span>
+            <span class="pip"></span>
+            <span class="pip"></span>
+          </div>
+        </div>
+      </section>
+      <div class="bottom">
+        <button id="shuffle">Draw another memory ↗</button>
+        <span id="discovered" role="status">1 of 4 memories discovered</span>
+      </div>
+    </main>
+    <!-- usefulshelf-runtime:start -->
+    <script>
+      // Inlined into each downloadable template: no sibling runtime is required.
+      (() => {
+        "use strict";
+        const dictionary = {
+          "1 of 4 memories discovered": "已发现 1 / 4 段回忆",
+          "2018 / EXPERIMENT": "2018 / 初次尝试",
+          "2020 / EXPLORE": "2020 / 探索远方",
+          "2023 / COLLABORATE": "2023 / 携手共创",
+          "2026 / IMAGINE": "2026 / 想象未来",
+          "A backpack, a notebook and a city I had never seen. The best discoveries arrived when the plan ran out.":
+            "一个背包，一本笔记，一座陌生城市。最好的发现，常常在计划之外。",
+          "A fresh page is not an empty page. Every experiment, detour and friendship comes along for the next chapter.":
+            "新的一页并非空白。每次尝试、绕路和相遇，都跟着我们进入下一章。",
+          "A tiny weekend experiment became the first thing I was brave enough to share. Small beginnings have a way of growing.":
+            "周末的小实验，成了第一次勇敢分享的作品。小小的开始，也会慢慢生长。",
+          "Collection complete · play it again": "已集齐回忆 · 再播放一遍",
+          "Draw another memory ↗": "再抽一段回忆 ↗",
+          "FOUR CHAPTERS · KEEP FOREVER": "四段故事 · 收藏此刻",
+          "First spark": "最初的火花",
+          "Four chapters. One small collection. Pick a cartridge and see what it holds.":
+            "四段故事，一套小收藏。选张卡带，看看里面的回忆。",
+          "Four people, one long table, a hundred ideas. We built something none of us could have made alone.":
+            "四个人，一张长桌，许多想法。我们做出了一个人无法完成的东西。",
+          Home: "首页",
+          "Into the wild": "走向远方",
+          List: "列表",
+          "Make together": "一起创造",
+          "Memories, ready to play.": "让回忆，重新播放。",
+          "Memory cartridges": "回忆卡带",
+          New: "新建",
+          "New horizons": "新的地平线",
+          "PERSONAL ARCHIVE / VOL. 01": "个人回忆档案 / VOL. 01",
+          "PLAYING 0": "正在播放 0",
+          "PLAYING 01 / 04": "正在播放 01 / 04",
+          Play: "播放",
+          "Play First spark, 2018": "播放 最初的火花（2018）",
+          "Play Into the wild, 2020": "播放 走向远方（2020）",
+          "Play Make together, 2023": "播放 一起创造（2023）",
+          "Play New horizons, 2026": "播放 新的地平线（2026）",
+          Select: "选择",
+          name: "名称",
+          "of 4 memories discovered": "/ 4 段回忆已发现",
+          spark: "星芒",
+          star: "星星",
+        };
+        const normalize = (value) => value.replace(/\s+/g, " ").trim();
+        const normalizeLang = (value) => {
+          if (!value) return "";
+          const lower = String(value).trim().toLowerCase();
+          if (lower === "zh" || lower.startsWith("zh-")) return "zh";
+          if (lower === "en" || lower.startsWith("en-")) return "en";
+          return "";
+        };
+        const readQueryLang = () => {
+          try {
+            return normalizeLang(new URLSearchParams(location.search).get("lang"));
+          } catch {
+            return "";
+          }
+        };
+        const resolveLang = () =>
+          readQueryLang() ||
+          normalizeLang(document.documentElement.dataset.skillLang) ||
+          (normalizeLang(document.documentElement.lang) === "zh" ? "zh" : "en");
+
+        let currentLang = resolveLang();
+        let chinese = currentLang === "zh";
+        document.documentElement.lang = chinese ? "zh-CN" : "en";
+
+        const actionZh = { receive: "收款", send: "发送", swap: "兑换" };
+        const flavorZh = {
+          vanilla: "香草",
+          berry: "莓果",
+          matcha: "抹茶",
+          cocoa: "可可",
+          citrus: "柑橘",
+          peach: "蜜桃",
+        };
+        const localizedAttrs = ["aria-label", "placeholder", "title", "data-hint"];
+        const skipSelector =
+          "script,style,pre,code,textarea,[contenteditable],[data-skill-custom-text]";
+        const originalTextNodes = new WeakMap();
+        const originalAttrs = new WeakMap();
+        let originalDocumentTitle = null;
+
+        window.__usefulshelfConfigure = (config) => {
+          const accent = document.documentElement.dataset.skillAccent;
+          return /^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(accent || "")
+            ? { ...config, accent }
+            : config;
+        };
+
+        window.__usefulshelfText = (value) => {
+          if (!chinese || typeof value !== "string") return value;
+          const normalized = normalize(value);
+          if (!normalized) return value;
+          const exact = dictionary[normalized];
+          if (exact !== undefined) return exact;
+          return value
+            .replace(/What is ([^?]+)\?/g, "什么是 $1？")
+            .replace(/(\d+) of 4 memories discovered/g, "已发现 $1 / 4 段回忆")
+            .replace(/PLAYING\s+(\d+)\s*\/\s*(\d+)/g, "正在播放 $1 / $2")
+            .replace(
+              /^(Vanilla|Berry|Matcha|Cocoa|Citrus|Peach)\s*·\s*(\d+)\s+bites?\s+to happiness$/i,
+              (_, flavor, count) =>
+                `${flavorZh[flavor.toLowerCase()] || flavor} · 还有 ${count} 口小快乐`,
+            )
+            .replace(/(\d+)\s+bites?\s+to happiness/g, "还有 $1 口小快乐")
+            .replace(/All gone!\s*(\d+)\s+cookies?\s+enjoyed\./g, "吃完啦！已享用 $1 枚饼干。")
+            .replace(
+              /\bPreview\s+(Receive|Send|Swap)\b/gi,
+              (_, action) => `预览${actionZh[action.toLowerCase()] || action}`,
+            )
+            .replace(
+              /^(Receive|Send|Swap)\s+preview:\s*(\$[\d.,]+)\s*·\s*no transaction sent$/i,
+              (_, action, amount) =>
+                `${actionZh[action.toLowerCase()] || action}预览：${amount} · 未发送真实交易`,
+            )
+            .replace(/(\d+)\s*\/\s*12\s+STICKERS/g, "$1 / 12 张贴纸")
+            .replace(/(\d+)\s+stickers? on your sheet\./g, "画布上有 $1 张贴纸。")
+            .replace(
+              /Landed in column (\d+)\.\s*Try a different launch position\./g,
+              "落在第 $1 列。换个发射位置试试。",
+            )
+            .replace(/Landed in column (\d+)\./g, "落在第 $1 列。")
+            .replace(/Try a different launch position\./g, "换个发射位置试试。")
+            .replace(/Selected sticker rotated to\s*(-?\d+)\s*degrees\./g, "所选贴纸旋转至 $1 度。")
+            .replace(/Selected sticker rotated to/g, "所选贴纸旋转至")
+            .replace(/collection opened\. Pick a shape to add\./g, "集合已展开，选一个图形加入。")
+            .replace(/added to your journal\./g, "已加入咖啡记录。")
+            .replace(/(\d+)\s+wish(?:es)?\s+added to your sky\./g, "$1 个愿望已加入夜空。")
+            .replace(/added to your sky\./g, "已加入夜空。")
+            .replace(/(\d+)\s+little clouds?\s+drifting by\./g, "$1 朵小云正轻轻飘过。")
+            .replace(/(\d+)\s+little clouds?/g, "$1 朵小云")
+            .replace(/drifting by\./g, "正轻轻飘过。")
+            .replace(
+              /Files stay on this device\. Maximum (\d+) MB\./g,
+              "文件留在此设备，最大 $1 MB。",
+            )
+            .replace(
+              /Packed ([\d,]+) bytes\. CRC32 ([0-9a-f]+)\. Download contains the complete file, ready to decode\./gi,
+              "已打包 $1 字节。CRC32 $2。下载文件包含完整内容，可直接解码。",
+            )
+            .replace(/· no transaction sent/g, "· 未发送真实交易");
+        };
+
+        function isCustomDocumentTitle(sourceTitle) {
+          const titleEl = document.querySelector("title");
+          if (titleEl?.hasAttribute("data-skill-custom-text")) return true;
+          const normalizedTitle = normalize(sourceTitle || "");
+          if (!normalizedTitle) return false;
+          for (const element of document.querySelectorAll("[data-skill-custom-text]")) {
+            if (normalize(element.textContent || "") === normalizedTitle) return true;
+          }
+          return false;
+        }
+
+        function applyLanguage(nextLang) {
+          const resolved = normalizeLang(nextLang) || "en";
+          currentLang = resolved;
+          chinese = resolved === "zh";
+          document.documentElement.lang = chinese ? "zh-CN" : "en";
+          if (!document.body) return;
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            if (node.parentElement?.closest(skipSelector)) continue;
+            if (chinese) {
+              const source = originalTextNodes.has(node)
+                ? originalTextNodes.get(node)
+                : node.textContent;
+              const next = window.__usefulshelfText(source);
+              if (next !== source) {
+                if (!originalTextNodes.has(node)) originalTextNodes.set(node, source);
+                if (node.textContent !== next) node.textContent = next;
+              }
+            } else if (originalTextNodes.has(node)) {
+              const source = originalTextNodes.get(node);
+              if (node.textContent !== source) node.textContent = source;
+            }
+          }
+
+          for (const element of document.querySelectorAll(
+            "[aria-label],[placeholder],[title],[data-hint]",
+          )) {
+            if (element.closest("[data-skill-custom-text]")) continue;
+            let saved = originalAttrs.get(element);
+            for (const name of localizedAttrs) {
+              if (!element.hasAttribute(name)) continue;
+              if (chinese) {
+                const source =
+                  saved && Object.prototype.hasOwnProperty.call(saved, name)
+                    ? saved[name]
+                    : element.getAttribute(name);
+                const next = window.__usefulshelfText(source);
+                if (next !== source) {
+                  if (!saved) {
+                    saved = {};
+                    originalAttrs.set(element, saved);
+                  }
+                  if (!Object.prototype.hasOwnProperty.call(saved, name)) {
+                    saved[name] = source;
+                  }
+                  if (element.getAttribute(name) !== next) element.setAttribute(name, next);
+                }
+              } else if (saved && Object.prototype.hasOwnProperty.call(saved, name)) {
+                if (element.getAttribute(name) !== saved[name]) {
+                  element.setAttribute(name, saved[name]);
+                }
+              }
+            }
+          }
+
+          if (!isCustomDocumentTitle(originalDocumentTitle)) {
+            const targetTitle = chinese
+              ? window.__usefulshelfText(originalDocumentTitle)
+              : originalDocumentTitle;
+            if (document.title !== targetTitle) document.title = targetTitle;
+          }
+        }
+
+        window.__usefulshelfSetLang = (lang) => {
+          const resolved = normalizeLang(lang) || "en";
+          if (document.documentElement.dataset.skillLang !== resolved) {
+            document.documentElement.dataset.skillLang = resolved;
+          }
+          applyLanguage(resolved);
+        };
+
+        function boot() {
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+          if (chinese) applyLanguage("zh");
+
+          let langObserver;
+          if (typeof MutationObserver === "function") {
+            langObserver = new MutationObserver(() => {
+              const next =
+                normalizeLang(document.documentElement.dataset.skillLang) || resolveLang();
+              if (next !== currentLang) applyLanguage(next);
+            });
+            langObserver.observe(document.documentElement, {
+              attributes: true,
+              attributeFilter: ["data-skill-lang"],
+            });
+            window.addEventListener("pagehide", () => langObserver.disconnect(), { once: true });
+          }
+
+          if (parent === window) return;
+          // Freeze viewport-based demo heights before measuring, avoiding vh feedback
+          // when the parent grows the iframe. Intentional inner demo scrollers remain.
+          const initialHeight = Math.max(360, Math.min(760, innerHeight));
+          function fixRules(rules) {
+            for (const rule of rules) {
+              if (rule.cssRules) fixRules(rule.cssRules);
+              if (!rule.style) continue;
+              if (/v[hbs]/.test(rule.style.minHeight))
+                rule.style.setProperty("min-height", "0", "important");
+              if (/v[hbs]/.test(rule.style.height))
+                rule.style.setProperty("height", `${initialHeight}px`, "important");
+            }
+          }
+          for (const sheet of document.styleSheets) {
+            try {
+              fixRules(sheet.cssRules);
+            } catch {
+              /* Same-file styles are sufficient. */
+            }
+          }
+          for (const element of [document.documentElement, document.body]) {
+            element.style.setProperty("height", "auto", "important");
+            element.style.setProperty("min-height", "0", "important");
+          }
+          document.documentElement.style.overflowX = "clip";
+          let frame = 0,
+            lastHeight = 0;
+          const measure = () => {
+            frame = 0;
+            const height = Math.ceil(
+              Math.max(document.body.scrollHeight, document.body.getBoundingClientRect().height),
+            );
+            if (height > 0 && height <= 20000 && height !== lastHeight) {
+              lastHeight = height;
+              parent.postMessage({ type: "usefulshelf:resize", height }, "*");
+            }
+          };
+          const schedule = () => {
+            if (!frame) frame = requestAnimationFrame(measure);
+          };
+          const observer = new ResizeObserver(schedule);
+          observer.observe(document.body);
+          window.addEventListener("resize", schedule);
+          const onMessage = (event) => {
+            if (event.source === parent && event.data?.type === "usefulshelf:measure") {
+              // The first resize may precede parent hydration. A measurement request
+              // must acknowledge even an unchanged height, so that message is recovered.
+              lastHeight = 0;
+              schedule();
+            }
+          };
+          window.addEventListener("message", onMessage);
+          document.fonts?.ready.then(schedule);
+          window.addEventListener(
+            "pagehide",
+            () => {
+              observer.disconnect();
+              cancelAnimationFrame(frame);
+              window.removeEventListener("resize", schedule);
+              window.removeEventListener("message", onMessage);
+            },
+            { once: true },
+          );
+          schedule();
+        }
+        if (document.readyState === "loading")
+          document.addEventListener("DOMContentLoaded", boot, { once: true });
+        else boot();
+      })();
+    </script>
+    <!-- usefulshelf-runtime:end -->
+    <script>
+      (() => {
+        "use strict";
+        const cards = [...document.querySelectorAll(".cartridge")],
+          pips = [...document.querySelectorAll("#pips .pip")],
+          data = [
+            [
+              "2018",
+              window.__usefulshelfText("First spark"),
+              window.__usefulshelfText(
+                "A tiny weekend experiment became the first thing I was brave enough to share. Small beginnings have a way of growing.",
+              ),
+            ],
+            [
+              "2020",
+              window.__usefulshelfText("Into the wild"),
+              window.__usefulshelfText(
+                "A backpack, a notebook and a city I had never seen. The best discoveries arrived when the plan ran out.",
+              ),
+            ],
+            [
+              "2023",
+              window.__usefulshelfText("Make together"),
+              window.__usefulshelfText(
+                "Four people, one long table, a hundred ideas. We built something none of us could have made alone.",
+              ),
+            ],
+            [
+              "2026",
+              window.__usefulshelfText("New horizons"),
+              window.__usefulshelfText(
+                "A fresh page is not an empty page. Every experiment, detour and friendship comes along for the next chapter.",
+              ),
+            ],
+          ];
+        let active = 0;
+        const seen = new Set([0]);
+        function select(i, focus = false) {
+          active = i;
+          seen.add(i);
+          cards.forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
+          pips.forEach((p, n) => {
+            p.classList.toggle("active", n === i);
+            p.classList.toggle("seen", seen.has(n));
+          });
+          const d = data[i];
+          document.querySelector("#year").textContent = d[0];
+          document.querySelector("#name").textContent = d[1];
+          document.querySelector("#story").textContent = d[2];
+          document.querySelector("#number").textContent =
+            window.__usefulshelfText("PLAYING 0") + (i + 1) + " / 04";
+          document.querySelector("#discovered").textContent =
+            seen.size === 4
+              ? window.__usefulshelfText("Collection complete · play it again")
+              : seen.size + window.__usefulshelfText(" of 4 memories discovered");
+          const deck = document.querySelector(".deck");
+          deck.scrollTo({
+            left:
+              cards[i].offsetLeft - deck.offsetLeft - (deck.clientWidth - cards[i].offsetWidth) / 2,
+            behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+          });
+          if (focus) cards[i].focus({ preventScroll: true });
+        }
+        cards.forEach((b, i) => {
+          b.addEventListener("click", () => select(i));
+          b.addEventListener("keydown", (e) => {
+            let target;
+            if (e.key === "ArrowRight") target = (i + 1) % 4;
+            else if (e.key === "ArrowLeft") target = (i + 3) % 4;
+            else if (e.key === "Home") target = 0;
+            else if (e.key === "End") target = 3;
+            else return;
+            e.preventDefault();
+            select(target, true);
+          });
+        });
+        document.querySelector("#shuffle").addEventListener("click", () => {
+          const unseen = [0, 1, 2, 3].filter((i) => !seen.has(i));
+          const pool = unseen.length ? unseen : [0, 1, 2, 3].filter((i) => i !== active);
+          select(pool[Math.floor(Math.random() * pool.length)]);
+        });
+      })();
+    </script>
+  </body>
+</html>

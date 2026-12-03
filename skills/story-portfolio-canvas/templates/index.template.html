@@ -1,0 +1,1263 @@
+<!doctype html>
+<html lang="{{htmlLang}}" {{htmlLangAttr}}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title {{titleCustomAttr}}>{{title}}</title>
+    <style>
+      :root {
+        --accent: {{accent}};
+        --bg: {{bg}};
+        --ink: #f2efe7;
+        --muted: #aab1a5;
+        --line: rgba(255, 255, 255, 0.1);
+        --surface: rgba(255, 255, 255, 0.045);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      body {
+        margin: 0;
+        background-color: var(--bg);
+        background-image:
+          radial-gradient(ellipse 76% 52% at 50% 8%, rgba(235, 224, 204, 0.08), transparent 66%),
+          radial-gradient(
+            circle at 84% 78%,
+            color-mix(in srgb, var(--accent) 9%, transparent),
+            transparent 46%
+          );
+        color: var(--ink);
+        font:
+          13.5px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          "PingFang SC",
+          "Segoe UI",
+          "Helvetica Neue",
+          sans-serif;
+        overflow-x: clip;
+      }
+      main {
+        width: 100%;
+        max-width: 1440px;
+        margin: auto;
+        padding: 20px 36px 24px;
+        min-height: 700px;
+      }
+      .mast {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--line);
+        font:
+          500 11px/1.4 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        letter-spacing: 0.1em;
+        color: #c2c8bc;
+      }
+      .mark {
+        display: inline-flex;
+        gap: 10px;
+        align-items: center;
+        color: var(--ink);
+      }
+      .mark i {
+        width: 8px;
+        height: 8px;
+        background: var(--accent);
+        border-radius: 50%;
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+      }
+      .intro {
+        display: flex;
+        justify-content: space-between;
+        gap: 32px;
+        align-items: flex-end;
+        margin: 18px 0 16px;
+      }
+      h1 {
+        font-family: "Iowan Old Style", "Palatino Linotype", "Songti SC", "STSong", Georgia, serif;
+        font-size: clamp(24px, 2.5vw, 34px);
+        font-weight: 500;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        overflow-wrap: anywhere;
+        margin: 0;
+        max-width: 56%;
+        text-wrap: balance;
+      }
+      :lang(zh) h1 {
+        font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+        font-weight: 600;
+        word-break: keep-all;
+      }
+      .sub {
+        font-size: 13px;
+        line-height: 1.65;
+        max-width: 440px;
+        color: var(--muted);
+        margin: 0;
+        text-wrap: pretty;
+      }
+      .tools {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        position: relative;
+        z-index: 6;
+      }
+      .tools > div {
+        display: inline-flex;
+        gap: 3px;
+        padding: 4px;
+        border-radius: 999px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        flex-wrap: wrap;
+      }
+      .tools button {
+        border: 1px solid transparent;
+        border-radius: 999px;
+        background: transparent;
+        color: #b4bbb0;
+        padding: 6px 14px;
+        font:
+          500 12.5px/1.3 -apple-system,
+          BlinkMacSystemFont,
+          "PingFang SC",
+          sans-serif;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+          color 160ms ease,
+          background-color 160ms ease,
+          border-color 160ms ease;
+      }
+      @media (hover: hover) {
+        .tools button:hover {
+          color: var(--ink);
+          background: rgba(255, 255, 255, 0.06);
+        }
+      }
+      .tools button[aria-pressed="true"] {
+        color: #fffdf8;
+        background: color-mix(in srgb, var(--accent) 26%, rgba(255, 255, 255, 0.1));
+        border-color: color-mix(in srgb, var(--accent) 52%, rgba(255, 255, 255, 0.18));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      }
+      .gallery {
+        position: relative;
+        perspective: 1450px;
+        height: 520px;
+        min-height: 520px;
+        width: 100%;
+        max-width: 1240px;
+        margin: 10px auto 14px;
+        overflow: hidden;
+        isolation: isolate;
+        --look-x: 0deg;
+        --look-y: 0deg;
+      }
+      .gallery::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 52%;
+        width: min(760px, 84%);
+        height: 360px;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(232, 222, 202, 0.06) 0%,
+          rgba(232, 222, 202, 0) 70%
+        );
+        pointer-events: none;
+        z-index: 0;
+      }
+      .project {
+        position: relative;
+        min-width: 0;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 10px;
+        overflow: hidden;
+        background: #1c1e1b;
+        color: #f4f2ec;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+          transform 540ms cubic-bezier(0.2, 0.78, 0.2, 1),
+          opacity 360ms ease,
+          border-color 220ms ease,
+          box-shadow 260ms ease;
+        transform-style: preserve-3d;
+        outline-offset: 6px;
+        box-shadow:
+          0 22px 44px rgba(0, 0, 0, 0.56),
+          0 4px 12px rgba(0, 0, 0, 0.32),
+          inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      }
+      .project::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.14) 0%,
+          rgba(255, 255, 255, 0) 36%
+        );
+        pointer-events: none;
+      }
+      .project svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .project .caption {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin: 0;
+        padding: 12px 12px 10px;
+        background: linear-gradient(
+          to top,
+          rgba(14, 16, 14, 0.92) 0%,
+          rgba(14, 16, 14, 0.76) 72%,
+          rgba(14, 16, 14, 0) 100%
+        );
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        font:
+          500 12.5px/1.3 -apple-system,
+          BlinkMacSystemFont,
+          "PingFang SC",
+          sans-serif;
+        color: #f6f4ee;
+        letter-spacing: 0.01em;
+        text-align: left;
+        gap: 6px;
+        opacity: 1;
+      }
+      .project .caption small {
+        font:
+          500 11px ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        font-variant-numeric: tabular-nums;
+        color: #cfd4c7;
+      }
+      .gallery[data-layout="scatter"] .project {
+        position: absolute;
+        width: clamp(168px, 19%, 234px);
+        left: var(--sx);
+        top: var(--sy);
+        transform: translate(-50%, -50%) translateZ(var(--depth))
+          rotateY(calc(var(--tilt) + var(--look-y))) rotateX(var(--look-x)) rotateZ(var(--twist));
+        opacity: 0.97;
+        z-index: var(--order);
+      }
+      @media (hover: hover) {
+        .gallery[data-layout="scatter"] .project:hover {
+          opacity: 1;
+          z-index: 30;
+          border-color: rgba(255, 255, 255, 0.34);
+          box-shadow:
+            0 30px 60px rgba(0, 0, 0, 0.68),
+            0 0 0 1px color-mix(in srgb, var(--accent) 40%, rgba(255, 255, 255, 0.2));
+          transform: translate(-50%, -50%) translateZ(125px) rotateY(0deg) rotateZ(0deg);
+        }
+      }
+      .gallery[data-layout="scatter"] .project:focus-visible {
+        opacity: 1;
+        z-index: 30;
+        transform: translate(-50%, -50%) translateZ(125px) rotateY(0deg) rotateZ(0deg);
+      }
+      .gallery[data-layout="grid"] {
+        display: grid;
+        height: auto;
+        min-height: 490px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        max-width: 920px;
+        padding: 18px 24px;
+        overflow: visible;
+      }
+      .gallery[data-layout="grid"] .project {
+        max-width: 248px;
+        width: 100%;
+        justify-self: center;
+      }
+      @media (hover: hover) {
+        .gallery[data-layout="grid"] .project:hover {
+          transform: translateY(-6px);
+          border-color: rgba(255, 255, 255, 0.32);
+        }
+      }
+      .gallery[data-layout="orbit"] {
+        height: 500px;
+        min-height: 500px;
+      }
+      .gallery[data-layout="orbit"] .project {
+        position: absolute;
+        width: 252px;
+        left: calc(50% - 126px);
+        top: 68px;
+        transform: translateX(var(--x)) translateZ(var(--z)) rotateY(var(--r));
+        opacity: var(--opacity);
+        z-index: var(--order);
+      }
+      .gallery[data-layout="orbit"] .project[data-center="true"] {
+        border-color: rgba(255, 255, 255, 0.32);
+        box-shadow:
+          0 28px 60px rgba(0, 0, 0, 0.68),
+          0 0 42px color-mix(in srgb, var(--accent) 18%, transparent);
+      }
+      .gallery[data-layout="orbit"] .project:not([data-center="true"]) .caption {
+        visibility: hidden;
+      }
+      .project[hidden] {
+        display: none !important;
+      }
+      .controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+      }
+      .arrows {
+        display: flex;
+        gap: 8px;
+      }
+      .arrows button {
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        color: var(--ink);
+        background: var(--surface);
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        transition:
+          background-color 160ms ease,
+          border-color 160ms ease;
+      }
+      @media (hover: hover) {
+        .arrows button:hover {
+          background: rgba(255, 255, 255, 0.1);
+          border-color: var(--accent);
+        }
+      }
+      .arrows[hidden] {
+        display: none;
+      }
+      #status {
+        font:
+          12.5px/1.6 -apple-system,
+          BlinkMacSystemFont,
+          "PingFang SC",
+          sans-serif;
+        color: #c5cbc0;
+      }
+      .edition {
+        font:
+          500 10.5px ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        letter-spacing: 0.12em;
+        color: #9ba396;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+      }
+      dialog {
+        width: min(760px, calc(100vw - 32px));
+        max-height: calc(100vh - 40px);
+        overflow: auto;
+        padding: 0;
+        background: linear-gradient(180deg, #f3f0e7 0%, #e7e3d6 100%);
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        border-radius: 16px;
+        color: #242921;
+        box-shadow: 0 36px 80px rgba(0, 0, 0, 0.65);
+      }
+      dialog::backdrop {
+        background: rgba(8, 10, 8, 0.78);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      .dialog-inner {
+        padding: 28px;
+      }
+      .dialog-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font:
+          600 11px ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        letter-spacing: 0.1em;
+        color: #4f5848;
+      }
+      .close {
+        background: rgba(255, 255, 255, 0.6);
+        border: 1px solid #aeb4a4;
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        color: #242921;
+        font-size: 18px;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+      }
+      .case-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+        gap: 30px;
+        align-items: center;
+        margin-top: 20px;
+      }
+      #case-art {
+        padding: 10px;
+        border-radius: 12px;
+        background: #1b1d19;
+        box-shadow: 0 18px 36px rgba(20, 24, 19, 0.24);
+      }
+      #case-art svg {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 6px;
+      }
+      h2 {
+        font-family: "Iowan Old Style", "Palatino Linotype", "Songti SC", "STSong", Georgia, serif;
+        font-size: 32px;
+        font-weight: 500;
+        line-height: 1.15;
+        margin: 0 0 14px;
+      }
+      #case-story {
+        font-size: 14px;
+        line-height: 1.8;
+        color: #3d4537;
+      }
+      .case-note {
+        font-size: 11.5px;
+        color: #525c4b;
+        border-top: 1px solid #c6cbb9;
+        padding-top: 14px;
+        margin-top: 20px;
+      }
+      @media (max-width: 650px) {
+        main {
+          padding: 18px 16px 22px;
+        }
+        .mast {
+          font-size: 10px;
+          gap: 10px;
+          padding-bottom: 12px;
+        }
+        .intro {
+          display: block;
+          margin: 14px 0 12px;
+        }
+        h1 {
+          font-size: 24px;
+          max-width: 100%;
+          margin-bottom: 6px;
+        }
+        .sub {
+          font-size: 12.5px;
+          max-width: 100%;
+        }
+        .tools {
+          gap: 8px;
+          margin-bottom: 6px;
+        }
+        .tools > div {
+          padding: 3px;
+        }
+        .tools button {
+          font-size: 12px;
+          padding: 6px 10px;
+          min-height: 32px;
+        }
+        .gallery {
+          height: 696px;
+          min-height: 696px;
+          margin: 12px 0 12px;
+          width: 100%;
+        }
+        .gallery[data-layout="scatter"] .project {
+          width: 43%;
+          min-width: 136px;
+          max-width: 156px;
+          left: var(--mx);
+          top: var(--my);
+          transform: translate(-50%, -50%) translateZ(0) rotateZ(var(--twist));
+          opacity: 1;
+        }
+        .gallery[data-layout="scatter"] .project:hover,
+        .gallery[data-layout="scatter"] .project:focus-visible {
+          transform: translate(-50%, -50%) translateZ(15px) rotate(0);
+        }
+        .gallery[data-layout="grid"] {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 16px 12px;
+          padding: 12px 0;
+          height: auto;
+          min-height: 0;
+        }
+        .gallery[data-layout="orbit"] {
+          height: 440px;
+          min-height: 440px;
+        }
+        .gallery[data-layout="orbit"] .project {
+          width: 214px;
+          left: calc(50% - 107px);
+          top: 66px;
+        }
+        .edition {
+          display: none;
+        }
+        .case-grid {
+          grid-template-columns: 1fr;
+        }
+        #case-art {
+          max-width: 230px;
+          margin: auto;
+        }
+        h2 {
+          font-size: 26px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+          animation: none !important;
+        }
+        .gallery[data-layout="scatter"] .project {
+          transform: translate(-50%, -50%) translateZ(var(--depth)) rotateY(var(--tilt))
+            rotateZ(var(--twist));
+        }
+        .gallery[data-layout="grid"] .project:hover {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="mast">
+        <span class="mark">
+          <i></i>
+          PEBBLE / INDEPENDENT STUDIO
+        </span>
+        <span data-zh="作品与日常 · 2024—2026" data-en="WORK & EVERYDAY / 2024—2026">
+          作品与日常 · 2024—2026
+        </span>
+      </div>
+      <div class="intro">
+        <h1 {{titleCustomAttr}}>{{title}}</h1>
+        <p class="sub" id="subtitle" {{subtitleCustomAttr}}>
+          {{subtitle}}
+        </p>
+      </div>
+      <div class="tools">
+        <div role="group" aria-label="项目筛选" id="filters">
+          <button data-filter="all" aria-pressed="true" data-zh="全部作品" data-en="All work">
+            全部作品
+          </button>
+          <button data-filter="object" aria-pressed="false" data-zh="物件" data-en="Objects">
+            物件
+          </button>
+          <button data-filter="space" aria-pressed="false" data-zh="空间" data-en="Spaces">
+            空间
+          </button>
+          <button data-filter="print" aria-pressed="false" data-zh="印刷" data-en="Print">
+            印刷
+          </button>
+        </div>
+        <div role="group" aria-label="画布布局" id="layouts">
+          <button data-layout="scatter" aria-pressed="true" data-zh="散落" data-en="Scatter">
+            散落
+          </button>
+          <button data-layout="grid" aria-pressed="false" data-zh="整齐" data-en="Grid">
+            整齐
+          </button>
+          <button data-layout="orbit" aria-pressed="false" data-zh="环绕" data-en="Orbit">
+            环绕
+          </button>
+        </div>
+      </div>
+      <div class="gallery" data-layout="scatter" id="gallery"></div>
+      <div class="controls">
+        <div
+          id="status"
+          role="status"
+          data-zh="六个小作品。点击一张，读读它的故事。"
+          data-en="Six little works. Pick one to read its story."
+        >
+          六个小作品。点击一张，读读它的故事。
+        </div>
+        <span class="edition">SMALL WORKS / OPEN POSSIBILITIES</span>
+        <div class="arrows" id="arrows" hidden>
+          <button id="previous" aria-label="上一个作品">←</button>
+          <button id="next" aria-label="下一个作品">→</button>
+        </div>
+      </div>
+    </main>
+    <dialog id="case">
+      <div class="dialog-inner">
+        <div class="dialog-top">
+          <span id="case-type"></span>
+          <button class="close" id="close" aria-label="关闭故事">×</button>
+        </div>
+        <div class="case-grid">
+          <div id="case-art"></div>
+          <div>
+            <h2 id="case-title"></h2>
+            <p id="case-story"></p>
+            <div
+              class="case-note"
+              data-zh="一段虚构的工作室创作札记，供作品集演示使用。"
+              data-en="A fictional studio study for this portfolio demonstration."
+            >
+              一段虚构的工作室创作札记，供作品集演示使用。
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <!-- usefulshelf-runtime:start -->
+    <script>
+      // Inlined into each downloadable template: no sibling runtime is required.
+      (() => {
+        "use strict";
+        const dictionary = {};
+        const normalize = (value) => value.replace(/\s+/g, " ").trim();
+        const normalizeLang = (value) => {
+          if (!value) return "";
+          const lower = String(value).trim().toLowerCase();
+          if (lower === "zh" || lower.startsWith("zh-")) return "zh";
+          if (lower === "en" || lower.startsWith("en-")) return "en";
+          return "";
+        };
+        const readQueryLang = () => {
+          try {
+            return normalizeLang(new URLSearchParams(location.search).get("lang"));
+          } catch {
+            return "";
+          }
+        };
+        const resolveLang = () =>
+          readQueryLang() ||
+          normalizeLang(document.documentElement.dataset.skillLang) ||
+          (normalizeLang(document.documentElement.lang) === "zh" ? "zh" : "en");
+
+        let currentLang = resolveLang();
+        let chinese = currentLang === "zh";
+        document.documentElement.lang = chinese ? "zh-CN" : "en";
+
+        const actionZh = { receive: "收款", send: "发送", swap: "兑换" };
+        const flavorZh = {
+          vanilla: "香草",
+          berry: "莓果",
+          matcha: "抹茶",
+          cocoa: "可可",
+          citrus: "柑橘",
+          peach: "蜜桃",
+        };
+        const localizedAttrs = ["aria-label", "placeholder", "title", "data-hint"];
+        const skipSelector =
+          "script,style,pre,code,textarea,[contenteditable],[data-skill-custom-text]";
+        const originalTextNodes = new WeakMap();
+        const originalAttrs = new WeakMap();
+        let originalDocumentTitle = null;
+
+        window.__usefulshelfConfigure = (config) => {
+          const accent = document.documentElement.dataset.skillAccent;
+          return /^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(accent || "")
+            ? { ...config, accent }
+            : config;
+        };
+
+        window.__usefulshelfText = (value) => {
+          if (!chinese || typeof value !== "string") return value;
+          const normalized = normalize(value);
+          if (!normalized) return value;
+          const exact = dictionary[normalized];
+          if (exact !== undefined) return exact;
+          return value
+            .replace(/What is ([^?]+)\?/g, "什么是 $1？")
+            .replace(/(\d+) of 4 memories discovered/g, "已发现 $1 / 4 段回忆")
+            .replace(/PLAYING\s+(\d+)\s*\/\s*(\d+)/g, "正在播放 $1 / $2")
+            .replace(
+              /^(Vanilla|Berry|Matcha|Cocoa|Citrus|Peach)\s*·\s*(\d+)\s+bites?\s+to happiness$/i,
+              (_, flavor, count) =>
+                `${flavorZh[flavor.toLowerCase()] || flavor} · 还有 ${count} 口小快乐`,
+            )
+            .replace(/(\d+)\s+bites?\s+to happiness/g, "还有 $1 口小快乐")
+            .replace(/All gone!\s*(\d+)\s+cookies?\s+enjoyed\./g, "吃完啦！已享用 $1 枚饼干。")
+            .replace(
+              /\bPreview\s+(Receive|Send|Swap)\b/gi,
+              (_, action) => `预览${actionZh[action.toLowerCase()] || action}`,
+            )
+            .replace(
+              /^(Receive|Send|Swap)\s+preview:\s*(\$[\d.,]+)\s*·\s*no transaction sent$/i,
+              (_, action, amount) =>
+                `${actionZh[action.toLowerCase()] || action}预览：${amount} · 未发送真实交易`,
+            )
+            .replace(/(\d+)\s*\/\s*12\s+STICKERS/g, "$1 / 12 张贴纸")
+            .replace(/(\d+)\s+stickers? on your sheet\./g, "画布上有 $1 张贴纸。")
+            .replace(
+              /Landed in column (\d+)\.\s*Try a different launch position\./g,
+              "落在第 $1 列。换个发射位置试试。",
+            )
+            .replace(/Landed in column (\d+)\./g, "落在第 $1 列。")
+            .replace(/Try a different launch position\./g, "换个发射位置试试。")
+            .replace(/Selected sticker rotated to\s*(-?\d+)\s*degrees\./g, "所选贴纸旋转至 $1 度。")
+            .replace(/Selected sticker rotated to/g, "所选贴纸旋转至")
+            .replace(/collection opened\. Pick a shape to add\./g, "集合已展开，选一个图形加入。")
+            .replace(/added to your journal\./g, "已加入咖啡记录。")
+            .replace(/(\d+)\s+wish(?:es)?\s+added to your sky\./g, "$1 个愿望已加入夜空。")
+            .replace(/added to your sky\./g, "已加入夜空。")
+            .replace(/(\d+)\s+little clouds?\s+drifting by\./g, "$1 朵小云正轻轻飘过。")
+            .replace(/(\d+)\s+little clouds?/g, "$1 朵小云")
+            .replace(/drifting by\./g, "正轻轻飘过。")
+            .replace(
+              /Files stay on this device\. Maximum (\d+) MB\./g,
+              "文件留在此设备，最大 $1 MB。",
+            )
+            .replace(
+              /Packed ([\d,]+) bytes\. CRC32 ([0-9a-f]+)\. Download contains the complete file, ready to decode\./gi,
+              "已打包 $1 字节。CRC32 $2。下载文件包含完整内容，可直接解码。",
+            )
+            .replace(/· no transaction sent/g, "· 未发送真实交易");
+        };
+
+        function isCustomDocumentTitle(sourceTitle) {
+          const titleEl = document.querySelector("title");
+          if (titleEl?.hasAttribute("data-skill-custom-text")) return true;
+          const normalizedTitle = normalize(sourceTitle || "");
+          if (!normalizedTitle) return false;
+          for (const element of document.querySelectorAll("[data-skill-custom-text]")) {
+            if (normalize(element.textContent || "") === normalizedTitle) return true;
+          }
+          return false;
+        }
+
+        function applyLanguage(nextLang) {
+          const resolved = normalizeLang(nextLang) || "en";
+          currentLang = resolved;
+          chinese = resolved === "zh";
+          document.documentElement.lang = chinese ? "zh-CN" : "en";
+          if (!document.body) return;
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            if (node.parentElement?.closest(skipSelector)) continue;
+            if (chinese) {
+              const source = originalTextNodes.has(node)
+                ? originalTextNodes.get(node)
+                : node.textContent;
+              const next = window.__usefulshelfText(source);
+              if (next !== source) {
+                if (!originalTextNodes.has(node)) originalTextNodes.set(node, source);
+                if (node.textContent !== next) node.textContent = next;
+              }
+            } else if (originalTextNodes.has(node)) {
+              const source = originalTextNodes.get(node);
+              if (node.textContent !== source) node.textContent = source;
+            }
+          }
+
+          for (const element of document.querySelectorAll(
+            "[aria-label],[placeholder],[title],[data-hint]",
+          )) {
+            if (element.closest("[data-skill-custom-text]")) continue;
+            let saved = originalAttrs.get(element);
+            for (const name of localizedAttrs) {
+              if (!element.hasAttribute(name)) continue;
+              if (chinese) {
+                const source =
+                  saved && Object.prototype.hasOwnProperty.call(saved, name)
+                    ? saved[name]
+                    : element.getAttribute(name);
+                const next = window.__usefulshelfText(source);
+                if (next !== source) {
+                  if (!saved) {
+                    saved = {};
+                    originalAttrs.set(element, saved);
+                  }
+                  if (!Object.prototype.hasOwnProperty.call(saved, name)) {
+                    saved[name] = source;
+                  }
+                  if (element.getAttribute(name) !== next) element.setAttribute(name, next);
+                }
+              } else if (saved && Object.prototype.hasOwnProperty.call(saved, name)) {
+                if (element.getAttribute(name) !== saved[name]) {
+                  element.setAttribute(name, saved[name]);
+                }
+              }
+            }
+          }
+
+          if (!isCustomDocumentTitle(originalDocumentTitle)) {
+            const targetTitle = chinese
+              ? window.__usefulshelfText(originalDocumentTitle)
+              : originalDocumentTitle;
+            if (document.title !== targetTitle) document.title = targetTitle;
+          }
+        }
+
+        window.__usefulshelfSetLang = (lang) => {
+          const resolved = normalizeLang(lang) || "en";
+          if (document.documentElement.dataset.skillLang !== resolved) {
+            document.documentElement.dataset.skillLang = resolved;
+          }
+          applyLanguage(resolved);
+        };
+
+        function boot() {
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+          if (chinese) applyLanguage("zh");
+
+          let langObserver;
+          if (typeof MutationObserver === "function") {
+            langObserver = new MutationObserver(() => {
+              const next =
+                normalizeLang(document.documentElement.dataset.skillLang) || resolveLang();
+              if (next !== currentLang) applyLanguage(next);
+            });
+            langObserver.observe(document.documentElement, {
+              attributes: true,
+              attributeFilter: ["data-skill-lang"],
+            });
+            window.addEventListener("pagehide", () => langObserver.disconnect(), { once: true });
+          }
+
+          if (parent === window) return;
+          // Freeze viewport-based demo heights before measuring, avoiding vh feedback
+          // when the parent grows the iframe. Intentional inner demo scrollers remain.
+          const initialHeight = Math.max(360, Math.min(760, innerHeight));
+          function fixRules(rules) {
+            for (const rule of rules) {
+              if (rule.cssRules) fixRules(rule.cssRules);
+              if (!rule.style) continue;
+              if (/v[hbs]/.test(rule.style.minHeight))
+                rule.style.setProperty("min-height", "0", "important");
+              if (/v[hbs]/.test(rule.style.height))
+                rule.style.setProperty("height", `${initialHeight}px`, "important");
+            }
+          }
+          for (const sheet of document.styleSheets) {
+            try {
+              fixRules(sheet.cssRules);
+            } catch {
+              /* Same-file styles are sufficient. */
+            }
+          }
+          for (const element of [document.documentElement, document.body]) {
+            element.style.setProperty("height", "auto", "important");
+            element.style.setProperty("min-height", "0", "important");
+          }
+          document.documentElement.style.overflowX = "clip";
+          let frame = 0,
+            lastHeight = 0;
+          const measure = () => {
+            frame = 0;
+            const height = Math.ceil(
+              Math.max(document.body.scrollHeight, document.body.getBoundingClientRect().height),
+            );
+            if (height > 0 && height <= 20000 && height !== lastHeight) {
+              lastHeight = height;
+              parent.postMessage({ type: "usefulshelf:resize", height }, "*");
+            }
+          };
+          const schedule = () => {
+            if (!frame) frame = requestAnimationFrame(measure);
+          };
+          const observer = new ResizeObserver(schedule);
+          observer.observe(document.body);
+          window.addEventListener("resize", schedule);
+          const onMessage = (event) => {
+            if (event.source === parent && event.data?.type === "usefulshelf:measure") {
+              // The first resize may precede parent hydration. A measurement request
+              // must acknowledge even an unchanged height, so that message is recovered.
+              lastHeight = 0;
+              schedule();
+            }
+          };
+          window.addEventListener("message", onMessage);
+          document.fonts?.ready.then(schedule);
+          window.addEventListener(
+            "pagehide",
+            () => {
+              observer.disconnect();
+              cancelAnimationFrame(frame);
+              window.removeEventListener("resize", schedule);
+              window.removeEventListener("message", onMessage);
+            },
+            { once: true },
+          );
+          schedule();
+        }
+        if (document.readyState === "loading")
+          document.addEventListener("DOMContentLoaded", boot, { once: true });
+        else boot();
+      })();
+    </script>
+    <!-- usefulshelf-runtime:end -->
+    <script>
+      (() => {
+        "use strict";
+        const config = window.__usefulshelfConfigure({{config}}),
+          resolvedLang =
+            new URLSearchParams(location.search).get("lang") ||
+            document.documentElement.dataset.skillLang ||
+            (document.documentElement.lang?.toLowerCase().startsWith("zh") ? "zh" : "en"),
+          en = resolvedLang !== "zh",
+          L = (a, b) => (en ? b : a);
+        document.documentElement.lang = en ? "en" : "zh-CN";
+        document
+          .querySelectorAll("[data-en]")
+          .forEach((e) => (e.textContent = e.dataset[en ? "en" : "zh"]));
+        if (en && !config.customTitle) {
+          document.querySelector("h1").textContent = "A little work. A lot of stories.";
+          document.title = "A little work. A lot of stories.";
+        }
+        if (en && !config.customSubtitle)
+          document.querySelector("#subtitle").textContent =
+            "Notes from an independent studio. Small objects, quiet spaces, and the thinking that brings them to life.";
+        const works = [
+          {
+            name: ["夜灯", "Afterglow"],
+            type: "object",
+            year: "2026",
+            story: [
+              "一盏给深夜阅读的人准备的小灯。我们从折纸的弧线出发，把光藏在向下弯曲的伞沿里，让桌面亮起来，又不打扰房间里的安静。",
+              "A small light for late-night readers. Folded paper suggested a curved shade that sends light onto the desk while keeping the rest of the room quiet.",
+            ],
+          },
+          {
+            name: ["拱门之间", "Between arches"],
+            type: "space",
+            year: "2025",
+            story: [
+              "这是一间想象中的庭院。高低不一的拱门把视线带向远处，暖白的墙面让一天里不同的光线成为空间唯一的装饰。",
+              "An imagined courtyard of staggered arches. Warm-white walls let changing daylight become the only decoration the space needs.",
+            ],
+          },
+          {
+            name: ["周末刊物", "Sunday pages"],
+            type: "print",
+            year: "2026",
+            story: [
+              "一本记录周末散步的小刊物。粗糙的纸、宽阔的留白和简单的植物线条，留给读者自己补上沿途遇见的风景。",
+              "A tiny journal of weekend walks. Rough paper, open margins and botanical lines leave room for readers to add the places they discover.",
+            ],
+          },
+          {
+            name: ["安静的花瓶", "Quiet vessel"],
+            type: "object",
+            year: "2024",
+            story: [
+              "把一块石头握在手里的触感，变成花瓶的轮廓。不对称的瓶口让每一枝花都能找到不同的方向，空着的时候也是一件小雕塑。",
+              "The feeling of a smooth stone becomes the outline of a vase. An uneven opening lets each stem find its own direction; empty, it is still a small sculpture.",
+            ],
+          },
+          {
+            name: ["窗边座位", "Window seat"],
+            type: "space",
+            year: "2025",
+            story: [
+              "一扇窗、一条长椅、一株正在长大的植物。这个空间练习只留下最少的元素，试着回答：我们需要多少东西，才能安心地坐一会儿？",
+              "A window, a bench and a growing plant. A space reduced to a few essentials asks how little we need to feel comfortable sitting still for a while.",
+            ],
+          },
+          {
+            name: ["声音的形状", "Shapes of sound"],
+            type: "print",
+            year: "2026",
+            story: [
+              "给一张虚构唱片设计的封套。重复的曲线像声波，也像水面上的涟漪。换一种距离看，就会发现同一段旋律的不同层次。",
+              "A sleeve for an imaginary record. Repeated curves suggest both sound waves and ripples; viewed from different distances, the same melody reveals new layers.",
+            ],
+          },
+        ];
+        function art(i, instance = "card") {
+          const wallTop = ["#40473c", "#303630", "#c6c0ae", "#443d36", "#394139", "#242a25"][i];
+          const wallBot = ["#1f231e", "#1d221d", "#948f7e", "#26211d", "#202520", "#131714"][i];
+          const id = "study" + i + instance;
+          let extraDefs = "";
+          let scene = "";
+          if (i === 0) {
+            extraDefs =
+              `<radialGradient id="${id}glow" cx="50%" cy="48%" r="48%"><stop offset="0%" stop-color="#ffe5a3" stop-opacity="0.72"/><stop offset="52%" stop-color="#f2ba68" stop-opacity="0.22"/><stop offset="100%" stop-color="#f2ba68" stop-opacity="0"/></radialGradient>` +
+              `<linearGradient id="${id}shadeG" x1="0.1" y1="0" x2="0.95" y2="1"><stop offset="0%" stop-color="#90a188"/><stop offset="48%" stop-color="#5a6a55"/><stop offset="100%" stop-color="#313c2f"/></linearGradient>` +
+              `<linearGradient id="${id}brass" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#6b5c42"/><stop offset="45%" stop-color="#d5c095"/><stop offset="100%" stop-color="#5c4d36"/></linearGradient>`;
+            scene =
+              `<path d="M0 282L300 264V375H0Z" fill="#181b17"/>` +
+              `<ellipse cx="150" cy="286" rx="108" ry="22" fill="url(#${id}glow)"/>` +
+              `<ellipse cx="150" cy="264" rx="56" ry="11" fill="#0d0f0d" opacity="0.52"/>` +
+              `<rect x="142" y="156" width="16" height="106" rx="4" fill="url(#${id}brass)"/>` +
+              `<ellipse cx="150" cy="259" rx="52" ry="10" fill="url(#${id}brass)"/>` +
+              `<ellipse cx="150" cy="256" rx="46" ry="7" fill="#dfd0ae" opacity="0.45"/>` +
+              `<path d="M56 170C70 72 230 72 244 170Z" fill="url(#${id}shadeG)"/>` +
+              `<path d="M84 150C98 92 162 84 196 102" fill="none" stroke="#dbe5d1" stroke-opacity="0.34" stroke-width="5" stroke-linecap="round"/>` +
+              `<ellipse cx="150" cy="170" rx="94" ry="17" fill="#fae0a1"/>` +
+              `<ellipse cx="150" cy="170" rx="74" ry="11" fill="#fff4d2"/>`;
+          }
+          if (i === 1) {
+            extraDefs =
+              `<linearGradient id="${id}stone1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e3dcc8"/><stop offset="100%" stop-color="#9e9680"/></linearGradient>` +
+              `<linearGradient id="${id}stone2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#b4b099"/><stop offset="100%" stop-color="#6b6d5d"/></linearGradient>` +
+              `<linearGradient id="${id}sun" x1="0" y1="0" x2="1" y2="0.8"><stop offset="0%" stop-color="#fff4d6" stop-opacity="0.34"/><stop offset="100%" stop-color="#fff4d6" stop-opacity="0"/></linearGradient>`;
+            scene =
+              `<rect width="300" height="375" fill="#2c322b"/>` +
+              `<path d="M0 300L300 284V375H0Z" fill="#595a4b"/>` +
+              `<path d="M24 375V130A96 96 0 0 1 216 130V375H182V138A62 62 0 0 0 58 138V375Z" fill="url(#${id}stone1)"/>` +
+              `<path d="M86 375V166A68 68 0 0 1 222 166V375H194V170A40 40 0 0 0 114 170V375Z" fill="url(#${id}stone2)"/>` +
+              `<path d="M138 375V200A38 38 0 0 1 214 200V375Z" fill="#3a4238"/>` +
+              `<path d="M204 0H300V375H228V122C228 60 214 22 204 0Z" fill="#8f8c78"/>` +
+              `<polygon points="48,38 222,124 148,375 0,308" fill="url(#${id}sun)"/>`;
+          }
+          if (i === 2) {
+            extraDefs = `<linearGradient id="${id}page" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8f4e8"/><stop offset="100%" stop-color="#dfd9c5"/></linearGradient>`;
+            scene =
+              `<g transform="rotate(-9 150 184)">` +
+              `<rect x="66" y="64" width="180" height="236" rx="4" fill="#6f7363"/>` +
+              `<rect x="55" y="52" width="180" height="236" rx="4" fill="url(#${id}page)"/>` +
+              `<line x1="77" y1="53" x2="77" y2="287" stroke="#c7c2ad" stroke-width="1.5"/>` +
+              `<line x1="92" y1="106" x2="216" y2="106" stroke="#b9b49f" stroke-width="1"/>` +
+              `<text x="92" y="94" fill="#343c32" font-family="Georgia, serif" font-size="18" letter-spacing="3">SUNDAY</text>` +
+              `<path d="M154 252V132M154 186C112 184 114 146 154 150M154 218C198 212 198 174 154 182M154 156C184 148 182 124 154 132" stroke="#4c6449" fill="none" stroke-width="2.4" stroke-linecap="round"/>` +
+              `<circle cx="154" cy="132" r="3" fill="${config.accent}"/>` +
+              `<text x="92" y="271" fill="#6c7364" font-family="ui-monospace, monospace" font-size="7.6" letter-spacing="1.1">EDITION 04 · NOTES</text>` +
+              `</g>`;
+          }
+          if (i === 3) {
+            extraDefs =
+              `<linearGradient id="${id}clay" x1="0.15" y1="0.1" x2="0.9" y2="0.95"><stop offset="0%" stop-color="#d7ab90"/><stop offset="38%" stop-color="#a87058"/><stop offset="78%" stop-color="#674336"/><stop offset="100%" stop-color="#452c24"/></linearGradient>` +
+              `<linearGradient id="${id}beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff4dd" stop-opacity="0.22"/><stop offset="100%" stop-color="#fff4dd" stop-opacity="0"/></linearGradient>`;
+            scene =
+              `<polygon points="0,42 195,0 245,0 0,210" fill="url(#${id}beam)"/>` +
+              `<path d="M0 286L300 264V375H0Z" fill="#211d1a"/>` +
+              `<ellipse cx="152" cy="296" rx="76" ry="12" fill="#0a0908" opacity="0.52"/>` +
+              `<path d="M116 112C146 98 178 100 192 114L182 152C226 182 214 260 156 290C96 294 74 218 118 156Z" fill="url(#${id}clay)"/>` +
+              `<ellipse cx="154" cy="112" rx="38" ry="10" fill="#4f352c"/>` +
+              `<ellipse cx="154" cy="111" rx="31" ry="6.5" fill="#2c1d18"/>` +
+              `<path d="M134 134C116 178 114 236 136 274" fill="none" stroke="#f0d2bc" stroke-opacity="0.46" stroke-width="11" stroke-linecap="round"/>`;
+          }
+          if (i === 4) {
+            extraDefs =
+              `<linearGradient id="${id}sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#edf0df"/><stop offset="100%" stop-color="#cdd4bd"/></linearGradient>` +
+              `<linearGradient id="${id}oak" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b49a74"/><stop offset="100%" stop-color="#756145"/></linearGradient>`;
+            scene =
+              `<rect x="38" y="42" width="194" height="176" rx="3" fill="#5e6958"/>` +
+              `<rect x="48" y="52" width="174" height="156" fill="url(#${id}sky)"/>` +
+              `<path d="M135 52V208M48 130H222" stroke="#5e6958" stroke-width="7"/>` +
+              `<polygon points="48,208 222,208 290,340 94,340" fill="#f7efd8" opacity="0.1"/>` +
+              `<rect x="24" y="250" width="252" height="15" rx="3" fill="url(#${id}oak)"/>` +
+              `<path d="M48 265V316M252 265V316" stroke="#6c5a41" stroke-width="9" stroke-linecap="round"/>` +
+              `<path d="M188 202H232L224 250H196Z" fill="#b97b5d"/>` +
+              `<path d="M210 206V146M210 184C172 178 176 144 210 156M210 194C244 186 244 156 210 172" stroke="#4f6d4a" fill="#4f6d4a" stroke-width="2"/>`;
+          }
+          if (i === 5) {
+            extraDefs = `<linearGradient id="${id}wave" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f2e4c2"/><stop offset="55%" stop-color="#b6ae93"/><stop offset="100%" stop-color="#6c7566"/></linearGradient>`;
+            let rings = "";
+            for (let n = 0; n < 13; n++) {
+              rings += `<ellipse cx="150" cy="182" rx="${26 + n * 8.5}" ry="${14 + n * 9.2}" transform="rotate(${n * 5} 150 182)" stroke-opacity="${(0.9 - n * 0.05).toFixed(2)}"/>`;
+            }
+            scene =
+              `<rect x="20" y="24" width="260" height="327" rx="4" fill="#181c19" stroke="#ffffff" stroke-opacity="0.08"/>` +
+              `<line x1="20" y1="56" x2="280" y2="56" stroke="#ffffff" stroke-opacity="0.08"/>` +
+              `<g fill="none" stroke="url(#${id}wave)" stroke-width="2.2">${rings}</g>` +
+              `<circle cx="150" cy="182" r="14" fill="${config.accent}"/>` +
+              `<circle cx="150" cy="182" r="4" fill="#181c19"/>`;
+          }
+          return `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="375" viewBox="0 0 300 375" aria-hidden="true"><defs><linearGradient id="${id}paper" x1="0" y1="0" x2="0.85" y2="1"><stop stop-color="${wallTop}"/><stop offset="1" stop-color="${wallBot}"/></linearGradient><radialGradient id="${id}light" cx=".24" cy=".16" r=".95"><stop stop-color="#fff8e8" stop-opacity=".18"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient><filter id="${id}shade" x="-.3" y="-.3" width="1.6" height="1.6"><feDropShadow dx="10" dy="14" stdDeviation="10" flood-color="#000" flood-opacity=".32"/></filter>${extraDefs}</defs><rect width="300" height="375" fill="url(#${id}paper)"/><g filter="url(#${id}shade)">${scene}</g><rect width="300" height="375" fill="url(#${id}light)"/><rect x="8.5" y="8.5" width="283" height="358" rx="3" fill="none" stroke="#fff" stroke-opacity=".08"/></svg>`;
+        }
+        let filter = "all",
+          layout = "scatter",
+          index = 0,
+          opener = null;
+        const gallery = document.querySelector("#gallery"),
+          status = document.querySelector("#status"),
+          dialog = document.querySelector("#case"),
+          buttons = [];
+        function visible() {
+          return works.map((w, i) => i).filter((i) => filter === "all" || works[i].type === filter);
+        }
+        function arrange() {
+          const ids = visible();
+          index = ((index % ids.length) + ids.length) % ids.length;
+          gallery.dataset.layout = layout;
+          const composition = [
+            [17, 34, -50, -11, -3, 27, 17],
+            [39, 29, 50, 7, 2, 73, 20],
+            [62, 33, 18, -9, -2, 27, 50],
+            [80, 53, 72, -13, 2, 73, 53],
+            [54, 67, -24, 7, -2, 27, 83],
+            [29, 67, 40, -5, 3, 73, 85],
+          ];
+          buttons.forEach((b, i) => {
+            b.hidden = !ids.includes(i);
+            const pos = ids.indexOf(i),
+              angle = ((pos - index) * 2 * Math.PI) / ids.length;
+            const center = pos === index,
+              pose =
+                ids.length === 2
+                  ? [
+                      [34, 50, 15, -9, -4, 32, 42],
+                      [66, 55, 40, 9, 4, 68, 65],
+                    ][Math.max(0, pos)]
+                  : composition[Math.max(0, pos)];
+            b.style.setProperty("--sx", pose[0] + "%");
+            b.style.setProperty("--sy", pose[1] + "%");
+            b.style.setProperty("--depth", pose[2] + "px");
+            b.style.setProperty("--tilt", pose[3] + "deg");
+            b.style.setProperty("--twist", pose[4] + "deg");
+            b.style.setProperty("--mx", pose[5] + "%");
+            b.style.setProperty("--my", pose[6] + "%");
+            b.style.setProperty("--x", Math.sin(angle) * 365 + "px");
+            b.style.setProperty("--z", (Math.cos(angle) - 1) * 275 + "px");
+            b.style.setProperty("--r", -Math.sin(angle) * 63 + "deg");
+            b.style.setProperty("--opacity", String(center ? 1 : 0.53));
+            b.style.setProperty(
+              "--order",
+              String(
+                layout === "scatter"
+                  ? Math.round(pose[2] / 20 + 6)
+                  : Math.round(Math.cos(angle) * 10 + 10),
+              ),
+            );
+            b.dataset.center = String(center);
+          });
+          document.querySelector("#arrows").hidden = layout !== "orbit";
+          status.textContent =
+            layout === "orbit"
+              ? L("正在环绕：", "In orbit: ") + works[ids[index]].name[en ? 1 : 0]
+              : ids.length + L(" 个作品 · 点击阅读故事", " projects · pick one to read its story");
+        }
+        works.forEach((w, i) => {
+          const b = document.createElement("button");
+          b.className = "project";
+          b.innerHTML =
+            art(i) +
+            '<span class="caption"><span>' +
+            w.name[en ? 1 : 0] +
+            "</span><small>" +
+            w.year +
+            "</small></span>";
+          b.setAttribute("aria-label", L("阅读：", "Read: ") + w.name[en ? 1 : 0]);
+          b.addEventListener("click", () => {
+            opener = b;
+            document.querySelector("#case-art").innerHTML = art(i, "detail");
+            document.querySelector("#case-title").textContent = w.name[en ? 1 : 0];
+            document.querySelector("#case-story").textContent = w.story[en ? 1 : 0];
+            document.querySelector("#case-type").textContent =
+              w.type.toUpperCase() + " / " + w.year;
+            dialog.showModal();
+            document.querySelector("#close").focus();
+          });
+          b.addEventListener("focus", () => {
+            if (layout === "orbit") {
+              index = visible().indexOf(i);
+              arrange();
+            }
+          });
+          gallery.append(b);
+          buttons.push(b);
+        });
+        document.querySelectorAll("[data-filter]").forEach((b) =>
+          b.addEventListener("click", () => {
+            filter = b.dataset.filter;
+            index = 0;
+            document
+              .querySelectorAll("[data-filter]")
+              .forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+            arrange();
+          }),
+        );
+        document.querySelectorAll("#layouts [data-layout]").forEach((b) =>
+          b.addEventListener("click", () => {
+            layout = b.dataset.layout;
+            document
+              .querySelectorAll("#layouts [data-layout]")
+              .forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+            arrange();
+          }),
+        );
+        const still = matchMedia("(prefers-reduced-motion: reduce)");
+        gallery.addEventListener("pointermove", (e) => {
+          if (layout !== "scatter" || still.matches) return;
+          const b = gallery.getBoundingClientRect();
+          gallery.style.setProperty(
+            "--look-x",
+            (-(e.clientY - b.top) / b.height + 0.5) * 4 + "deg",
+          );
+          gallery.style.setProperty("--look-y", ((e.clientX - b.left) / b.width - 0.5) * 6 + "deg");
+        });
+        gallery.addEventListener("pointerleave", () => {
+          gallery.style.setProperty("--look-x", "0deg");
+          gallery.style.setProperty("--look-y", "0deg");
+        });
+        document.querySelector("#previous").addEventListener("click", () => {
+          index--;
+          arrange();
+        });
+        document.querySelector("#next").addEventListener("click", () => {
+          index++;
+          arrange();
+        });
+        document
+          .querySelector("#previous")
+          .setAttribute("aria-label", L("上一个作品", "Previous project"));
+        document.querySelector("#next").setAttribute("aria-label", L("下一个作品", "Next project"));
+        document.querySelector("#close").setAttribute("aria-label", L("关闭故事", "Close story"));
+        document.querySelector("#close").addEventListener("click", () => dialog.close());
+        dialog.addEventListener("close", () => opener?.focus());
+        dialog.setAttribute("aria-labelledby", "case-title");
+        document
+          .querySelector("#filters")
+          .setAttribute("aria-label", L("项目筛选", "Filter projects"));
+        document
+          .querySelector("#layouts")
+          .setAttribute("aria-label", L("画布布局", "Canvas layout"));
+        arrange();
+      })();
+    </script>
+  </body>
+</html>

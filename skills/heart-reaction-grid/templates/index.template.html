@@ -1,0 +1,1452 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title data-skill-field="title">{{title}}</title>
+    <style>
+      :root {
+        --accent: {{accent}};
+        --bg: #0d0f14;
+        --surface: #141821;
+        --surface-elev: #1a1f2b;
+        --ink: #f4f6fa;
+        --muted: #9fa9ba;
+        --line: rgba(255, 255, 255, 0.09);
+        --line-strong: rgba(255, 255, 255, 0.16);
+        --ease-spring: cubic-bezier(0.22, 1.35, 0.36, 1);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family:
+          -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Segoe UI", sans-serif;
+        position: relative;
+        overflow-x: clip;
+      }
+      /* Obsidian architectural studio dot matrix + subtle ruby ambient key light */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background-image:
+          radial-gradient(
+            circle 460px at 80% 16%,
+            color-mix(in srgb, var(--accent) 16%, transparent) 0%,
+            transparent 72%
+          ),
+          radial-gradient(circle 540px at 15% 88%, rgba(56, 189, 248, 0.06) 0%, transparent 70%),
+          radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px);
+        background-size:
+          100% 100%,
+          100% 100%,
+          22px 22px;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 4px;
+      }
+      button:disabled {
+        opacity: 0.42;
+        cursor: default;
+      }
+      .shell {
+        position: relative;
+        z-index: 1;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 28px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.9rem;
+        font-weight: 620;
+        letter-spacing: -0.01em;
+        overflow-wrap: anywhere;
+      }
+      .brand::before {
+        content: "♥";
+        display: grid;
+        place-items: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+        font-size: 0.84rem;
+        color: #ffffff;
+        background: linear-gradient(
+          145deg,
+          var(--accent) 0%,
+          color-mix(in srgb, var(--accent) 72%, #590a22) 100%
+        );
+        box-shadow:
+          0 4px 14px color-mix(in srgb, var(--accent) 40%, transparent),
+          inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      }
+      .header-note {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+        text-align: right;
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--line);
+      }
+      .intro {
+        padding: 16px 0 14px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 336px;
+        gap: 32px;
+        align-items: center;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: color-mix(in srgb, var(--accent) 82%, #ffd0dc);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 10px var(--accent);
+      }
+      h1 {
+        font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+        font-weight: 620;
+        letter-spacing: -0.035em;
+        line-height: 1.14;
+        margin: 8px 0 8px;
+        overflow-wrap: anywhere;
+        text-wrap: balance;
+      }
+      :lang(zh) h1 {
+        letter-spacing: -0.015em;
+      }
+      .intro p {
+        font-size: 0.84rem;
+        color: var(--muted);
+        line-height: 1.58;
+        margin: 0;
+        max-width: 54ch;
+        overflow-wrap: anywhere;
+        text-wrap: pretty;
+      }
+      .legend {
+        display: flex;
+        gap: 10px;
+        color: #d5dce8;
+        font-size: 0.74rem;
+        margin-top: 11px;
+        flex-wrap: wrap;
+      }
+      .legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--line);
+      }
+      .legend span::before {
+        content: "✓";
+        color: color-mix(in srgb, var(--accent) 85%, #ff9eb5);
+        font-weight: 700;
+      }
+      /* Elevated Obsidian Telemetry Motion Lab */
+      .lab {
+        position: relative;
+        border: 1px solid var(--line-strong);
+        border-radius: 16px;
+        background: linear-gradient(180deg, rgba(28, 33, 46, 0.92) 0%, rgba(19, 23, 32, 0.96) 100%);
+        box-shadow:
+          0 20px 44px -16px rgba(0, 0, 0, 0.65),
+          inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        padding: 13px 16px;
+      }
+      .lab h2 {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #dce3ef;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .lab-stage {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-height: 66px;
+        margin: 9px 0;
+        padding: 9px 12px;
+        border-radius: 12px;
+        background: radial-gradient(
+          circle at 26% 50%,
+          color-mix(in srgb, var(--accent) 14%, #10131b) 0%,
+          #0d1016 74%
+        );
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.45);
+      }
+      .heart-wrap {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        flex: none;
+      }
+      .heart-wrap::after {
+        content: "";
+        position: absolute;
+        inset: -6px;
+        border-radius: 50%;
+        border: 1.5px solid var(--accent);
+        opacity: 0;
+        transform: scale(0.4);
+        pointer-events: none;
+      }
+      .burst.heart-wrap::after {
+        animation: ring 460ms ease-out forwards;
+      }
+      .heart {
+        width: 100%;
+        height: 100%;
+        fill: transparent;
+        stroke: currentColor;
+        stroke-width: 2.2;
+        stroke-linejoin: round;
+        overflow: visible;
+        transition:
+          transform 200ms var(--ease-spring),
+          fill 180ms ease,
+          filter 220ms ease;
+      }
+      .lab-heart {
+        width: 38px;
+        height: 38px;
+        color: #8f9bb0;
+        margin: 0 4px;
+      }
+      .lab-heart.filled {
+        color: var(--accent);
+      }
+      .filled .heart {
+        fill: var(--accent);
+        filter: drop-shadow(0 0 12px color-mix(in srgb, var(--accent) 65%, transparent));
+      }
+      .lab-heart.pressed .heart {
+        transform: scale(0.8);
+      }
+      .lab-state {
+        font-size: 0.8rem;
+        font-weight: 550;
+        line-height: 1.45;
+        color: var(--ink);
+      }
+      .lab-state small {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 0.72rem;
+        font-weight: 400;
+      }
+      .lab-controls {
+        display: flex;
+        gap: 9px;
+      }
+      .control {
+        flex: 1;
+        border: 1px solid var(--line-strong);
+        background: rgba(255, 255, 255, 0.04);
+        min-height: 38px;
+        border-radius: 10px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 8px 14px;
+        color: #e4eaf4;
+        transition:
+          background-color 160ms ease,
+          border-color 160ms ease,
+          transform 140ms ease;
+      }
+      @media (hover: hover) {
+        .control:hover:not(:disabled) {
+          background: rgba(255, 255, 255, 0.09);
+          border-color: rgba(255, 255, 255, 0.28);
+        }
+      }
+      .primary {
+        background: linear-gradient(180deg, #ffffff 0%, #e4e9f2 100%);
+        color: #11151d;
+        border-color: #ffffff;
+        box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.45);
+      }
+      @media (hover: hover) {
+        .primary:hover:not(:disabled) {
+          background: #ffffff;
+          border-color: #ffffff;
+        }
+      }
+      /* Sandbox Control Bar */
+      .toolbar {
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        padding: 9px 0;
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .filters {
+        display: inline-flex;
+        gap: 4px;
+        flex-wrap: wrap;
+        padding: 4px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid var(--line);
+      }
+      .filter {
+        border: 1px solid transparent;
+        background: transparent;
+        font-size: 0.78rem;
+        font-weight: 550;
+        color: var(--muted);
+        border-radius: 999px;
+        padding: 7px 14px;
+        min-height: 34px;
+        transition:
+          background-color 160ms ease,
+          color 160ms ease,
+          border-color 160ms ease;
+      }
+      @media (hover: hover) {
+        .filter:hover:not([aria-pressed="true"]) {
+          color: var(--ink);
+          background: rgba(255, 255, 255, 0.05);
+        }
+      }
+      .filter[aria-pressed="true"] {
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.11);
+        border-color: rgba(255, 255, 255, 0.18);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      }
+      .totals {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .count {
+        font-size: 0.8rem;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .count strong {
+        color: color-mix(in srgb, var(--accent) 88%, #ffd1dc);
+        font-size: 1.1rem;
+        font-weight: 650;
+        margin: 0 2px;
+      }
+      .reset {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        color: #dce3ef;
+        font-size: 0.76rem;
+        font-weight: 550;
+        padding: 6px 14px;
+        min-height: 34px;
+        transition:
+          background-color 160ms ease,
+          border-color 160ms ease;
+      }
+      @media (hover: hover) {
+        .reset:hover:not(:disabled) {
+          background: rgba(255, 255, 255, 0.1);
+          border-color: rgba(255, 255, 255, 0.28);
+        }
+      }
+      /* 2x2 Elevated Obsidian Glass Card Grid */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin: 12px 0 8px;
+      }
+      .card {
+        position: relative;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: linear-gradient(180deg, rgba(25, 30, 42, 0.9) 0%, rgba(18, 22, 31, 0.95) 100%);
+        box-shadow:
+          0 16px 32px -18px rgba(0, 0, 0, 0.65),
+          inset 0 1px 0 rgba(255, 255, 255, 0.09);
+        overflow: hidden;
+        min-width: 0;
+        transition:
+          border-color 200ms ease,
+          box-shadow 200ms ease;
+      }
+      .card.is-liked {
+        border-color: color-mix(in srgb, var(--accent) 44%, rgba(255, 255, 255, 0.12));
+        box-shadow:
+          0 16px 34px -16px color-mix(in srgb, var(--accent) 26%, rgba(0, 0, 0, 0.7)),
+          inset 0 1px 0 color-mix(in srgb, var(--accent) 32%, rgba(255, 255, 255, 0.12));
+      }
+      .card-top {
+        padding: 8px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.66rem;
+        letter-spacing: 0.08em;
+        color: #b7c2d4;
+      }
+      .sample {
+        color: #8f9bb0;
+        font-size: 0.64rem;
+      }
+      .card-body {
+        padding: 12px 16px;
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        min-height: 76px;
+      }
+      .art {
+        flex: none;
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        display: grid;
+        place-items: center;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.18),
+          0 8px 16px -8px rgba(0, 0, 0, 0.55);
+      }
+      .art svg {
+        width: 24px;
+        height: 24px;
+        display: block;
+      }
+      .art-0 {
+        background: linear-gradient(145deg, #2a1d2a 0%, #1a1420 100%);
+        color: #ff8aa8;
+      }
+      .art-1 {
+        background: linear-gradient(145deg, #172b28 0%, #111c1d 100%);
+        color: #5eead4;
+      }
+      .art-2 {
+        background: linear-gradient(145deg, #2d2319 0%, #1c1713 100%);
+        color: #fbbf24;
+      }
+      .art-3 {
+        background: linear-gradient(145deg, #182538 0%, #111926 100%);
+        color: #7dd3fc;
+      }
+      .card h3 {
+        font-size: 0.98rem;
+        line-height: 1.35;
+        font-weight: 600;
+        margin: 0 0 5px;
+        color: var(--ink);
+        overflow-wrap: anywhere;
+      }
+      .card p {
+        color: var(--muted);
+        font-size: 0.8rem;
+        line-height: 1.55;
+        margin: 0;
+      }
+      .card-bottom {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 16px;
+        background: rgba(10, 12, 17, 0.35);
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .local-note {
+        font-size: 0.72rem;
+        line-height: 1.4;
+        color: #97a3b6;
+      }
+      /* Tactile Luminous Ruby Heart Button */
+      .like {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 36px;
+        padding: 5px 12px 5px 10px;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.045);
+        font-size: 0.78rem;
+        font-weight: 600;
+        flex: none;
+        color: #e2e8f0;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        transition:
+          transform 160ms var(--ease-spring),
+          background-color 180ms ease,
+          border-color 180ms ease,
+          color 180ms ease,
+          box-shadow 200ms ease;
+      }
+      @media (hover: hover) {
+        .like:hover:not([aria-pressed="true"]) {
+          background: rgba(255, 255, 255, 0.09);
+          border-color: rgba(255, 255, 255, 0.28);
+        }
+      }
+      .like:active {
+        transform: scale(0.94);
+      }
+      .like[aria-pressed="true"] {
+        color: #ffe5ec;
+        border-color: color-mix(in srgb, var(--accent) 76%, #ffffff);
+        background: color-mix(in srgb, var(--accent) 24%, #1e131a);
+        box-shadow:
+          0 0 20px -4px color-mix(in srgb, var(--accent) 55%, transparent),
+          inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      }
+      .like[aria-pressed="true"] .heart {
+        color: var(--accent);
+        fill: var(--accent);
+        filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 70%, transparent));
+      }
+      .like-count {
+        padding-left: 8px;
+        border-left: 1px solid rgba(255, 255, 255, 0.18);
+        min-width: 16px;
+        font-variant-numeric: tabular-nums;
+        text-align: center;
+      }
+      .burst .heart {
+        animation: pop 480ms var(--ease-spring);
+      }
+      .particle {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: var(--psz, 5px);
+        height: var(--psz, 5px);
+        border-radius: var(--prad, 50%);
+        background: var(--pcol, var(--accent));
+        opacity: 0;
+        pointer-events: none;
+        box-shadow: 0 0 6px var(--pcol, var(--accent));
+      }
+      .burst .particle {
+        animation: burst 520ms cubic-bezier(0.16, 0.84, 0.36, 1) both;
+        animation-delay: var(--pdel, 0ms);
+      }
+      .empty {
+        text-align: center;
+        color: var(--muted);
+        border: 1px dashed var(--line-strong);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.02);
+        padding: 32px 20px;
+        font-size: 0.86rem;
+        margin: 18px 0;
+      }
+      .feedback {
+        min-height: 18px;
+        color: #cfd8e8;
+        font-size: 0.76rem;
+        line-height: 1.45;
+        margin: 4px 0 8px;
+      }
+      .foot {
+        border-top: 1px solid var(--line);
+        padding: 10px 0 14px;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        font-size: 0.72rem;
+        line-height: 1.5;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @keyframes pop {
+        0% {
+          transform: scale(0.7);
+        }
+        45% {
+          transform: scale(1.28);
+        }
+        75% {
+          transform: scale(0.95);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      @keyframes ring {
+        0% {
+          opacity: 0.85;
+          transform: scale(0.45);
+        }
+        100% {
+          opacity: 0;
+          transform: scale(1.85);
+        }
+      }
+      @keyframes burst {
+        0% {
+          opacity: 0;
+          transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+        }
+        20% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2)
+            rotate(135deg);
+        }
+      }
+      @media (max-width: 820px) {
+        .shell {
+          padding: 0 20px;
+        }
+        .intro {
+          grid-template-columns: 1fr;
+          gap: 18px;
+          padding: 20px 0;
+        }
+        h1 {
+          font-size: 2rem;
+        }
+        .grid {
+          gap: 14px;
+        }
+      }
+      @media (max-width: 600px) {
+        .shell {
+          padding: 0 16px;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .header-note {
+          font-size: 0.64rem;
+          padding: 4px 8px;
+        }
+        .brand {
+          font-size: 0.84rem;
+        }
+        h1 {
+          font-size: 1.85rem;
+        }
+        .totals {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .filter {
+          font-size: 0.74rem;
+          padding: 6px 11px;
+        }
+        .foot {
+          flex-direction: column;
+          gap: 6px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+        .lab-heart.pressed .heart,
+        .like:active {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <div class="brand" data-copy="label" data-skill-field="label">
+          {{label}}
+        </div>
+        <span class="header-note" data-copy="headerNote">交互组件演示 / 纯前端</span>
+      </header>
+      <main>
+        <section class="intro">
+          <div>
+            <span class="eyebrow" data-copy="eyebrow">让每次点击都有可见回应</span>
+            <h1 data-copy="title" data-skill-field="title">{{title}}</h1>
+            <p data-copy="subtitle" data-skill-field="subtitle">{{subtitle}}</p>
+            <div class="legend">
+              <span data-copy="stepOne">点击点赞，计数 +1</span>
+              <span data-copy="stepTwo">再次点击，取消点赞</span>
+            </div>
+          </div>
+          <aside class="lab" aria-labelledby="lab-title">
+            <h2 id="lab-title" data-copy="labTitle">动效试播 · 独立于点赞状态</h2>
+            <div class="lab-stage">
+              <span class="heart-wrap lab-heart" id="lab-heart" aria-hidden="true">
+                <svg class="heart" viewBox="0 0 48 48">
+                  <path d="M24 41S5 29 5 16C5 6 17 3 24 12C31 3 43 6 43 16C43 29 24 41 24 41Z" />
+                </svg>
+              </span>
+              <div class="lab-state">
+                <span id="lab-state" role="status" aria-live="polite">准备试播</span>
+                <small data-copy="labNote">不更改下方卡片的赞数</small>
+              </div>
+            </div>
+            <div class="lab-controls">
+              <button class="control primary" id="preview" type="button" data-copy="preview">
+                试播一次
+              </button>
+              <button class="control" id="stop" type="button" data-copy="stop" disabled>
+                停止
+              </button>
+            </div>
+          </aside>
+        </section>
+        <section aria-labelledby="collection-title">
+          <div class="toolbar">
+            <div class="filters" role="group" aria-label="筛选卡片">
+              <button
+                class="filter"
+                type="button"
+                data-filter="all"
+                aria-pressed="true"
+                data-copy="all"
+              >
+                全部卡片
+              </button>
+              <button
+                class="filter"
+                type="button"
+                data-filter="liked"
+                aria-pressed="false"
+                data-copy="liked"
+              >
+                已点赞
+              </button>
+              <button
+                class="filter"
+                type="button"
+                data-filter="unliked"
+                aria-pressed="false"
+                data-copy="unliked"
+              >
+                未点赞
+              </button>
+            </div>
+            <div class="totals">
+              <span class="count" id="count"></span>
+              <button class="reset" id="reset" type="button" disabled data-copy="reset">
+                重置点赞
+              </button>
+            </div>
+          </div>
+          <h2 id="collection-title" hidden data-copy="collectionTitle">点赞使用场景</h2>
+          <div class="grid" id="grid"></div>
+          <p class="empty" id="empty" hidden></p>
+          <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+        </section>
+        <noscript><p>Enable JavaScript to try the like buttons.</p></noscript>
+      </main>
+      <footer class="foot">
+        <span data-copy="boundary">赞数只在当前页面中变化，不会提交到服务器；刷新后归零。</span>
+        <span data-copy="accessibility">支持键盘操作与系统「减少动态效果」设置。</span>
+      </footer>
+    </div>
+    <!-- usefulshelf-runtime:start -->
+    <script>
+      // Inlined into each downloadable template: no sibling runtime is required.
+      (() => {
+        "use strict";
+        const dictionary = {};
+        const normalize = (value) => value.replace(/\s+/g, " ").trim();
+        const normalizeLang = (value) => {
+          if (!value) return "";
+          const lower = String(value).trim().toLowerCase();
+          if (lower === "zh" || lower.startsWith("zh-")) return "zh";
+          if (lower === "en" || lower.startsWith("en-")) return "en";
+          return "";
+        };
+        const readQueryLang = () => {
+          try {
+            return normalizeLang(new URLSearchParams(location.search).get("lang"));
+          } catch {
+            return "";
+          }
+        };
+        const resolveLang = () =>
+          readQueryLang() ||
+          normalizeLang(document.documentElement.dataset.skillLang) ||
+          (normalizeLang(document.documentElement.lang) === "zh" ? "zh" : "en");
+
+        let currentLang = resolveLang();
+        let chinese = currentLang === "zh";
+        document.documentElement.lang = chinese ? "zh-CN" : "en";
+
+        const actionZh = { receive: "收款", send: "发送", swap: "兑换" };
+        const flavorZh = {
+          vanilla: "香草",
+          berry: "莓果",
+          matcha: "抹茶",
+          cocoa: "可可",
+          citrus: "柑橘",
+          peach: "蜜桃",
+        };
+        const localizedAttrs = ["aria-label", "placeholder", "title", "data-hint"];
+        const skipSelector =
+          "script,style,pre,code,textarea,[contenteditable],[data-skill-custom-text]";
+        const originalTextNodes = new WeakMap();
+        const originalAttrs = new WeakMap();
+        let originalDocumentTitle = null;
+
+        window.__usefulshelfConfigure = (config) => {
+          const accent = document.documentElement.dataset.skillAccent;
+          return /^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(accent || "")
+            ? { ...config, accent }
+            : config;
+        };
+
+        window.__usefulshelfText = (value) => {
+          if (!chinese || typeof value !== "string") return value;
+          const normalized = normalize(value);
+          if (!normalized) return value;
+          const exact = dictionary[normalized];
+          if (exact !== undefined) return exact;
+          return value
+            .replace(/What is ([^?]+)\?/g, "什么是 $1？")
+            .replace(/(\d+) of 4 memories discovered/g, "已发现 $1 / 4 段回忆")
+            .replace(/PLAYING\s+(\d+)\s*\/\s*(\d+)/g, "正在播放 $1 / $2")
+            .replace(
+              /^(Vanilla|Berry|Matcha|Cocoa|Citrus|Peach)\s*·\s*(\d+)\s+bites?\s+to happiness$/i,
+              (_, flavor, count) =>
+                `${flavorZh[flavor.toLowerCase()] || flavor} · 还有 ${count} 口小快乐`,
+            )
+            .replace(/(\d+)\s+bites?\s+to happiness/g, "还有 $1 口小快乐")
+            .replace(/All gone!\s*(\d+)\s+cookies?\s+enjoyed\./g, "吃完啦！已享用 $1 枚饼干。")
+            .replace(
+              /\bPreview\s+(Receive|Send|Swap)\b/gi,
+              (_, action) => `预览${actionZh[action.toLowerCase()] || action}`,
+            )
+            .replace(
+              /^(Receive|Send|Swap)\s+preview:\s*(\$[\d.,]+)\s*·\s*no transaction sent$/i,
+              (_, action, amount) =>
+                `${actionZh[action.toLowerCase()] || action}预览：${amount} · 未发送真实交易`,
+            )
+            .replace(/(\d+)\s*\/\s*12\s+STICKERS/g, "$1 / 12 张贴纸")
+            .replace(/(\d+)\s+stickers? on your sheet\./g, "画布上有 $1 张贴纸。")
+            .replace(
+              /Landed in column (\d+)\.\s*Try a different launch position\./g,
+              "落在第 $1 列。换个发射位置试试。",
+            )
+            .replace(/Landed in column (\d+)\./g, "落在第 $1 列。")
+            .replace(/Try a different launch position\./g, "换个发射位置试试。")
+            .replace(/Selected sticker rotated to\s*(-?\d+)\s*degrees\./g, "所选贴纸旋转至 $1 度。")
+            .replace(/Selected sticker rotated to/g, "所选贴纸旋转至")
+            .replace(/collection opened\. Pick a shape to add\./g, "集合已展开，选一个图形加入。")
+            .replace(/added to your journal\./g, "已加入咖啡记录。")
+            .replace(/(\d+)\s+wish(?:es)?\s+added to your sky\./g, "$1 个愿望已加入夜空。")
+            .replace(/added to your sky\./g, "已加入夜空。")
+            .replace(/(\d+)\s+little clouds?\s+drifting by\./g, "$1 朵小云正轻轻飘过。")
+            .replace(/(\d+)\s+little clouds?/g, "$1 朵小云")
+            .replace(/drifting by\./g, "正轻轻飘过。")
+            .replace(
+              /Files stay on this device\. Maximum (\d+) MB\./g,
+              "文件留在此设备，最大 $1 MB。",
+            )
+            .replace(
+              /Packed ([\d,]+) bytes\. CRC32 ([0-9a-f]+)\. Download contains the complete file, ready to decode\./gi,
+              "已打包 $1 字节。CRC32 $2。下载文件包含完整内容，可直接解码。",
+            )
+            .replace(/· no transaction sent/g, "· 未发送真实交易");
+        };
+
+        function isCustomDocumentTitle(sourceTitle) {
+          const titleEl = document.querySelector("title");
+          if (titleEl?.hasAttribute("data-skill-custom-text")) return true;
+          const normalizedTitle = normalize(sourceTitle || "");
+          if (!normalizedTitle) return false;
+          for (const element of document.querySelectorAll("[data-skill-custom-text]")) {
+            if (normalize(element.textContent || "") === normalizedTitle) return true;
+          }
+          return false;
+        }
+
+        function applyLanguage(nextLang) {
+          const resolved = normalizeLang(nextLang) || "en";
+          currentLang = resolved;
+          chinese = resolved === "zh";
+          document.documentElement.lang = chinese ? "zh-CN" : "en";
+          if (!document.body) return;
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            if (node.parentElement?.closest(skipSelector)) continue;
+            if (chinese) {
+              const source = originalTextNodes.has(node)
+                ? originalTextNodes.get(node)
+                : node.textContent;
+              const next = window.__usefulshelfText(source);
+              if (next !== source) {
+                if (!originalTextNodes.has(node)) originalTextNodes.set(node, source);
+                if (node.textContent !== next) node.textContent = next;
+              }
+            } else if (originalTextNodes.has(node)) {
+              const source = originalTextNodes.get(node);
+              if (node.textContent !== source) node.textContent = source;
+            }
+          }
+
+          for (const element of document.querySelectorAll(
+            "[aria-label],[placeholder],[title],[data-hint]",
+          )) {
+            if (element.closest("[data-skill-custom-text]")) continue;
+            let saved = originalAttrs.get(element);
+            for (const name of localizedAttrs) {
+              if (!element.hasAttribute(name)) continue;
+              if (chinese) {
+                const source =
+                  saved && Object.prototype.hasOwnProperty.call(saved, name)
+                    ? saved[name]
+                    : element.getAttribute(name);
+                const next = window.__usefulshelfText(source);
+                if (next !== source) {
+                  if (!saved) {
+                    saved = {};
+                    originalAttrs.set(element, saved);
+                  }
+                  if (!Object.prototype.hasOwnProperty.call(saved, name)) {
+                    saved[name] = source;
+                  }
+                  if (element.getAttribute(name) !== next) element.setAttribute(name, next);
+                }
+              } else if (saved && Object.prototype.hasOwnProperty.call(saved, name)) {
+                if (element.getAttribute(name) !== saved[name]) {
+                  element.setAttribute(name, saved[name]);
+                }
+              }
+            }
+          }
+
+          if (!isCustomDocumentTitle(originalDocumentTitle)) {
+            const targetTitle = chinese
+              ? window.__usefulshelfText(originalDocumentTitle)
+              : originalDocumentTitle;
+            if (document.title !== targetTitle) document.title = targetTitle;
+          }
+        }
+
+        window.__usefulshelfSetLang = (lang) => {
+          const resolved = normalizeLang(lang) || "en";
+          if (document.documentElement.dataset.skillLang !== resolved) {
+            document.documentElement.dataset.skillLang = resolved;
+          }
+          applyLanguage(resolved);
+        };
+
+        function boot() {
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+          if (chinese) applyLanguage("zh");
+
+          let langObserver;
+          if (typeof MutationObserver === "function") {
+            langObserver = new MutationObserver(() => {
+              const next =
+                normalizeLang(document.documentElement.dataset.skillLang) || resolveLang();
+              if (next !== currentLang) applyLanguage(next);
+            });
+            langObserver.observe(document.documentElement, {
+              attributes: true,
+              attributeFilter: ["data-skill-lang"],
+            });
+            window.addEventListener("pagehide", () => langObserver.disconnect(), { once: true });
+          }
+
+          if (parent === window) return;
+          // Freeze viewport-based demo heights before measuring, avoiding vh feedback
+          // when the parent grows the iframe. Intentional inner demo scrollers remain.
+          const initialHeight = Math.max(360, Math.min(760, innerHeight));
+          function fixRules(rules) {
+            for (const rule of rules) {
+              if (rule.cssRules) fixRules(rule.cssRules);
+              if (!rule.style) continue;
+              if (/v[hbs]/.test(rule.style.minHeight))
+                rule.style.setProperty("min-height", "0", "important");
+              if (/v[hbs]/.test(rule.style.height))
+                rule.style.setProperty("height", `${initialHeight}px`, "important");
+            }
+          }
+          for (const sheet of document.styleSheets) {
+            try {
+              fixRules(sheet.cssRules);
+            } catch {
+              /* Same-file styles are sufficient. */
+            }
+          }
+          for (const element of [document.documentElement, document.body]) {
+            element.style.setProperty("height", "auto", "important");
+            element.style.setProperty("min-height", "0", "important");
+          }
+          document.documentElement.style.overflowX = "clip";
+          let frame = 0,
+            lastHeight = 0;
+          const measure = () => {
+            frame = 0;
+            const height = Math.ceil(
+              Math.max(document.body.scrollHeight, document.body.getBoundingClientRect().height),
+            );
+            if (height > 0 && height <= 20000 && height !== lastHeight) {
+              lastHeight = height;
+              parent.postMessage({ type: "usefulshelf:resize", height }, "*");
+            }
+          };
+          const schedule = () => {
+            if (!frame) frame = requestAnimationFrame(measure);
+          };
+          const observer = new ResizeObserver(schedule);
+          observer.observe(document.body);
+          window.addEventListener("resize", schedule);
+          const onMessage = (event) => {
+            if (event.source === parent && event.data?.type === "usefulshelf:measure") {
+              // The first resize may precede parent hydration. A measurement request
+              // must acknowledge even an unchanged height, so that message is recovered.
+              lastHeight = 0;
+              schedule();
+            }
+          };
+          window.addEventListener("message", onMessage);
+          document.fonts?.ready.then(schedule);
+          window.addEventListener(
+            "pagehide",
+            () => {
+              observer.disconnect();
+              cancelAnimationFrame(frame);
+              window.removeEventListener("resize", schedule);
+              window.removeEventListener("message", onMessage);
+            },
+            { once: true },
+          );
+          schedule();
+        }
+        if (document.readyState === "loading")
+          document.addEventListener("DOMContentLoaded", boot, { once: true });
+        else boot();
+      })();
+    </script>
+    <!-- usefulshelf-runtime:end -->
+    <script>
+      const config = window.__usefulshelfConfigure({{config}});
+      (() => {
+        "use strict";
+        const resolvedLang =
+          new URLSearchParams(location.search).get("lang") ||
+          document.documentElement.dataset.skillLang ||
+          (/^zh/i.test(document.documentElement.lang) ? "zh" : "en");
+        const locale = resolvedLang === "zh" ? "zh" : "en";
+        document.documentElement.lang = locale === "zh" ? "zh-CN" : "en";
+        const strings = {
+          zh: {
+            label: "点赞反馈动效",
+            title: "点一下，让反馈更明确。",
+            subtitle:
+              "点击卡片下方的按钮点赞，再点一次取消。每次操作都会更新当前卡片和总计；独立试播只展示动效。",
+            headerNote: "交互组件演示 / 纯前端",
+            eyebrow: "让每次点击都有可见回应",
+            stepOne: "点击点赞，计数 +1",
+            stepTwo: "再次点击，取消点赞",
+            labTitle: "动效试播 · 独立于点赞状态",
+            labNote: "不更改下方卡片的赞数",
+            preview: "试播一次",
+            stop: "停止",
+            all: "全部卡片",
+            liked: "已点赞",
+            unliked: "未点赞",
+            reset: "重置点赞",
+            collectionTitle: "点赞使用场景",
+            boundary: "赞数只在当前页面中变化，不会提交到服务器；刷新后归零。",
+            accessibility: "支持键盘操作与系统「减少动态效果」设置。",
+            filterLabel: "筛选卡片",
+            sample: "示例卡片",
+            local: "当前卡片的演示赞数",
+            like: "点赞",
+            likeLabel: "点赞：",
+            unlikeLabel: "取消点赞：",
+            ready: "准备试播",
+            press: "按压反馈",
+            fill: "点亮与粒子反馈",
+            done: "试播完成，点赞未改变",
+            stopped: "试播已停止",
+            motion: "已按系统设置减少动态效果",
+            hidden: "页面隐藏，试播已停止",
+            emptyLiked: "还没有点赞。切换到「全部卡片」试着点一个。",
+            emptyUnliked: "所有卡片都已点赞。切换到「已点赞」可以取消。",
+            totalBefore: "已点赞 ",
+            totalAfter: " / 4 张",
+            resetDone: "已重置点赞：4 张卡片的赞数全部归零。",
+            added: "已点赞，当前卡片 1 赞。",
+            removed: "已取消点赞，当前卡片 0 赞。",
+            titles: ["教程内容卡", "作品展示卡", "产品更新卡", "社区讨论卡"],
+            types: ["内容阅读", "作品展示", "功能反馈", "社区交流"],
+            bodies: [
+              "在内容底部放一个轻量反馈入口。",
+              "用清晰选中态，表达对作品的认可。",
+              "为新功能提供一步完成的反馈。",
+              "让读者的支持有明确、即时的回应。",
+            ],
+            filtered: "筛选已切换，点赞状态保持不变。",
+          },
+          en: {
+            label: "Like button feedback",
+            title: "One click. Clear feedback.",
+            subtitle:
+              "Like a card, then click again to undo. Each action updates its count and the total. The separate preview demonstrates motion only.",
+            headerNote: "INTERACTION COMPONENT / FRONTEND ONLY",
+            eyebrow: "MAKE EVERY CLICK VISIBLE",
+            stepOne: "Like once, count +1",
+            stepTwo: "Click again to undo",
+            labTitle: "Motion preview · separate from likes",
+            labNote: "Does not change the card counts",
+            preview: "Preview once",
+            stop: "Stop",
+            all: "All cards",
+            liked: "Liked",
+            unliked: "Not liked",
+            reset: "Reset likes",
+            collectionTitle: "Like button use cases",
+            boundary:
+              "Counts stay in this page and are never sent to a server. Refreshing resets them.",
+            accessibility: "Keyboard accessible. Respects reduced-motion preferences.",
+            filterLabel: "Filter cards",
+            sample: "SAMPLE CARD",
+            local: "Local demo like count",
+            like: "Like",
+            likeLabel: "Like: ",
+            unlikeLabel: "Unlike: ",
+            ready: "Ready to preview",
+            press: "Press feedback",
+            fill: "Fill and particle feedback",
+            done: "Preview complete. Likes unchanged.",
+            stopped: "Preview stopped",
+            motion: "Reduced motion preference applied",
+            hidden: "Page hidden. Preview stopped.",
+            emptyLiked: "No likes yet. Choose All cards and try a like button.",
+            emptyUnliked: "Every card is liked. Choose Liked to undo one.",
+            totalBefore: "Liked ",
+            totalAfter: " / 4 cards",
+            resetDone: "Likes reset. All four card counts are now zero.",
+            added: "Liked. This card now has 1 like.",
+            removed: "Like removed. This card now has 0 likes.",
+            titles: [
+              "Tutorial content card",
+              "Portfolio showcase",
+              "Product update",
+              "Community discussion",
+            ],
+            types: ["CONTENT READING", "CREATIVE WORK", "FEATURE FEEDBACK", "COMMUNITY"],
+            bodies: [
+              "A lightweight feedback action at the end of an article.",
+              "A clear selected state shows appreciation for a piece of work.",
+              "One simple action lets people respond to a new feature.",
+              "Make support from readers visible and immediate.",
+            ],
+            filtered: "Filter changed. Your likes are unchanged.",
+          },
+        };
+        const t = strings[locale];
+        document
+          .querySelectorAll("[data-copy]")
+          .forEach((el) => (el.textContent = t[el.dataset.copy]));
+        for (const key of ["title", "subtitle", "label"])
+          if (config.custom[key] !== null)
+            document.querySelector('[data-copy="' + key + '"]').textContent = config.custom[key];
+        document.title = config.custom.title ?? config.custom.label ?? t.title;
+        document.querySelector(".filters").setAttribute("aria-label", t.filterLabel);
+        document.querySelector("noscript")?.remove();
+        const media = matchMedia("(prefers-reduced-motion: reduce)"),
+          grid = document.querySelector("#grid"),
+          feedback = document.querySelector("#feedback"),
+          labHeart = document.querySelector("#lab-heart"),
+          labState = document.querySelector("#lab-state"),
+          preview = document.querySelector("#preview"),
+          stop = document.querySelector("#stop"),
+          reset = document.querySelector("#reset"),
+          likes = [false, false, false, false];
+        let filter = "all",
+          timer = 0,
+          previewRun = 0;
+        const cards = [],
+          buttons = [];
+        const heartSvg =
+          '<svg class="heart" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 41S5 29 5 16C5 6 17 3 24 12C31 3 43 6 43 16C43 29 24 41 24 41Z"/></svg>';
+        const artIcons = [
+          '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="20" height="20" rx="4"/><path d="M9 10h10M9 14.5h7M9 19h5"/><circle cx="19" cy="18.5" r="2" fill="currentColor" stroke="none"/></svg>',
+          '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 11 11l5 6 3-4 4 6H5Z"/><circle cx="19.5" cy="9" r="2.2"/><rect x="3.5" y="4.5" width="21" height="19" rx="4"/></svg>',
+          '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4.5 16.5 11 23 13.5 16.5 16 14 22.5 11.5 16 5 13.5 11.5 11 14 4.5Z"/><circle cx="21" cy="7" r="1.3" fill="currentColor" stroke="none"/></svg>',
+          '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7.5h12a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h-5l-4.5 3.5v-3.5H6a3 3 0 0 1-3-3v-5a3 3 0 0 1 3-3Z"/><path d="M8.5 12h7M8.5 15.2h4.5"/></svg>',
+        ];
+        function particles(wrap, radius) {
+          const colors = ["var(--accent)", "#ff9bb3", "#ffd166", "#ffffff", "var(--accent)"];
+          for (let i = 0; i < 10; i++) {
+            const angle = (i * Math.PI * 2) / 10;
+            const dist = radius * (i % 2 === 0 ? 1.15 : 0.78);
+            const dot = document.createElement("i");
+            dot.className = "particle";
+            dot.style.setProperty("--dx", (Math.cos(angle) * dist).toFixed(1) + "px");
+            dot.style.setProperty("--dy", (Math.sin(angle) * dist).toFixed(1) + "px");
+            dot.style.setProperty("--psz", i % 2 === 0 ? "5px" : "4px");
+            dot.style.setProperty("--prad", i % 2 === 0 ? "50%" : "1px");
+            dot.style.setProperty("--pcol", colors[i % colors.length]);
+            dot.style.setProperty("--pdel", (i % 2) * 35 + "ms");
+            wrap.append(dot);
+          }
+        }
+        function burst(el) {
+          el.classList.remove("burst");
+          if (!media.matches) {
+            void el.offsetWidth;
+            el.classList.add("burst");
+          }
+        }
+        particles(labHeart, 34);
+        labHeart.addEventListener("animationend", (e) => {
+          if (e.animationName === "pop") labHeart.classList.remove("burst");
+        });
+        t.titles.forEach((title, i) => {
+          const card = document.createElement("article");
+          card.className = "card";
+          const top = document.createElement("div");
+          top.className = "card-top";
+          const type = document.createElement("span");
+          type.textContent = t.types[i];
+          const sample = document.createElement("span");
+          sample.className = "sample";
+          sample.textContent = t.sample;
+          top.append(type, sample);
+          const body = document.createElement("div");
+          body.className = "card-body";
+          const art = document.createElement("div");
+          art.className = "art art-" + i;
+          art.setAttribute("aria-hidden", "true");
+          art.innerHTML = artIcons[i];
+          const copy = document.createElement("div"),
+            h3 = document.createElement("h3"),
+            p = document.createElement("p");
+          h3.textContent = title;
+          p.textContent = t.bodies[i];
+          copy.append(h3, p);
+          body.append(art, copy);
+          const bottom = document.createElement("div");
+          bottom.className = "card-bottom";
+          const note = document.createElement("span");
+          note.className = "local-note";
+          note.textContent = t.local;
+          const button = document.createElement("button");
+          button.className = "like";
+          button.type = "button";
+          const wrap = document.createElement("span");
+          wrap.className = "heart-wrap";
+          wrap.setAttribute("aria-hidden", "true");
+          wrap.innerHTML = heartSvg;
+          particles(wrap, 24);
+          const label = document.createElement("span");
+          label.className = "like-label";
+          const count = document.createElement("span");
+          count.className = "like-count";
+          count.setAttribute("aria-hidden", "true");
+          button.append(wrap, label, count);
+          button.onclick = () => {
+            const focused = document.activeElement === button;
+            likes[i] = !likes[i];
+            sync();
+            if (likes[i]) burst(wrap);
+            else wrap.classList.remove("burst");
+            feedback.textContent = title + " · " + (likes[i] ? t.added : t.removed);
+            if (focused && card.hidden) {
+              const next = buttons
+                .slice(i + 1)
+                .concat(buttons.slice(0, i))
+                .find((b) => !b.closest(".card").hidden);
+              (next || document.querySelector('[data-filter="' + filter + '"]')).focus();
+            }
+          };
+          wrap.addEventListener("animationend", (e) => {
+            if (e.animationName === "pop") wrap.classList.remove("burst");
+          });
+          bottom.append(note, button);
+          card.append(top, body, bottom);
+          grid.append(card);
+          cards.push(card);
+          buttons.push(button);
+        });
+        function sync() {
+          const total = likes.filter(Boolean).length;
+          buttons.forEach((button, i) => {
+            button.setAttribute("aria-pressed", String(likes[i]));
+            button.setAttribute(
+              "aria-label",
+              (likes[i] ? t.unlikeLabel : t.likeLabel) +
+                t.titles[i] +
+                (locale === "en" ? ". Count: " : "，当前赞数：") +
+                (likes[i] ? 1 : 0),
+            );
+            button.querySelector(".like-label").textContent = likes[i] ? t.liked : t.like;
+            button.querySelector(".like-count").textContent = likes[i] ? "1" : "0";
+            cards[i].classList.toggle("is-liked", likes[i]);
+            cards[i].hidden =
+              filter === "liked" ? !likes[i] : filter === "unliked" ? likes[i] : false;
+          });
+          const count = document.querySelector("#count");
+          count.textContent = t.totalBefore;
+          const strong = document.createElement("strong");
+          strong.textContent = String(total);
+          count.append(strong, document.createTextNode(t.totalAfter));
+          reset.disabled = total === 0;
+          document
+            .querySelectorAll("[data-filter]")
+            .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === filter)));
+          const empty = document.querySelector("#empty");
+          empty.hidden = cards.some((c) => !c.hidden);
+          empty.textContent = filter === "liked" ? t.emptyLiked : t.emptyUnliked;
+        }
+        document.querySelectorAll("[data-filter]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              filter = b.dataset.filter;
+              sync();
+              feedback.textContent = t.filtered;
+            }),
+        );
+        reset.onclick = () => {
+          likes.fill(false);
+          filter = "all";
+          document.querySelectorAll(".like .burst").forEach((el) => el.classList.remove("burst"));
+          sync();
+          feedback.textContent = t.resetDone;
+          document.querySelector('[data-filter="all"]').focus();
+        };
+        function stopPreview(message) {
+          const restoreFocus = document.activeElement === stop;
+          previewRun++;
+          clearTimeout(timer);
+          timer = 0;
+          labHeart.classList.remove("pressed", "filled", "burst");
+          preview.disabled = false;
+          stop.disabled = true;
+          labState.textContent = message ?? t.ready;
+          if (restoreFocus) preview.focus();
+        }
+        preview.onclick = () => {
+          stopPreview();
+          const run = previewRun;
+          preview.disabled = true;
+          stop.disabled = false;
+          labState.textContent = media.matches ? t.fill : t.press;
+          if (!media.matches) labHeart.classList.add("pressed");
+          timer = setTimeout(
+            () => {
+              if (run !== previewRun) return;
+              labHeart.classList.remove("pressed");
+              labHeart.classList.add("filled");
+              burst(labHeart);
+              labState.textContent = t.fill;
+              timer = setTimeout(() => {
+                if (run !== previewRun) return;
+                stopPreview(t.done);
+              }, config.stagger * 2);
+            },
+            media.matches ? 0 : config.stagger,
+          );
+        };
+        stop.onclick = () => {
+          stopPreview(t.stopped);
+          preview.focus();
+        };
+        media.addEventListener("change", () => {
+          stopPreview(t.motion);
+          document.querySelectorAll(".burst").forEach((el) => el.classList.remove("burst"));
+        });
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden && !stop.disabled) stopPreview(t.hidden);
+        });
+        labState.textContent = t.ready;
+        sync();
+      })();
+    </script>
+    <script>
+      // Optional host sizing keeps embedded controls in the page's normal scroll flow.
+      if (window.parent !== window) {
+        let previousHeight = 0;
+        const reportHeight = () => {
+          const height = Math.ceil(document.body.getBoundingClientRect().height);
+          if (height !== previousHeight) {
+            previousHeight = height;
+            window.parent.postMessage({ type: "usefulshelf:resize", height }, "*");
+          }
+        };
+        window.addEventListener("message", (event) => {
+          if (event.source === window.parent && event.data?.type === "usefulshelf:measure") {
+            previousHeight = 0;
+            reportHeight();
+          }
+        });
+        new ResizeObserver(reportHeight).observe(document.body);
+        requestAnimationFrame(reportHeight);
+      }
+    </script>
+  </body>
+</html>

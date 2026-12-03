@@ -1,0 +1,1177 @@
+<!doctype html>
+<html lang="{{htmlLang}}" {{htmlLangAttr}}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title {{titleCustomAttr}}>{{title}}</title>
+    <style>
+      :root {
+        --accent: {{accent}};
+        --bg: #14161b;
+        --chassis: #1b1e25;
+        --bay: #111318;
+        --keycap: #252933;
+        --ink: #f3f5fa;
+        --muted: #a2aab9;
+        --line: rgba(255, 255, 255, 0.09);
+        --line-strong: rgba(255, 255, 255, 0.16);
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family:
+          -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Segoe UI", sans-serif;
+        position: relative;
+        overflow-x: clip;
+      }
+      /* Precision anodized aluminum micro-sheen backdrop */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background:
+          radial-gradient(ellipse 70% 52% at 50% 0%, rgba(255, 255, 255, 0.05) 0%, transparent 65%),
+          radial-gradient(
+            circle 460px at 32% 58%,
+            color-mix(in srgb, var(--accent) 10%, transparent) 0%,
+            transparent 72%
+          );
+      }
+      button,
+      input {
+        font: inherit;
+      }
+      button,
+      a {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 4px;
+      }
+      button {
+        cursor: pointer;
+        color: inherit;
+      }
+      button:disabled {
+        cursor: default;
+        opacity: 0.42;
+      }
+      main {
+        position: relative;
+        z-index: 1;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 24px 32px 26px;
+      }
+      /* Precision-machined Teenage Engineering / Dieter Rams anodized deck */
+      .chassis {
+        position: relative;
+        background: linear-gradient(180deg, #1f232b 0%, var(--chassis) 100%);
+        border: 1px solid var(--line-strong);
+        border-radius: 22px;
+        padding: 22px 28px 24px;
+        box-shadow:
+          0 34px 72px -24px rgba(0, 0, 0, 0.72),
+          inset 0 1px 0 rgba(255, 255, 255, 0.12),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+      }
+      /* Four subtle precision machined corner fasteners */
+      .screw {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 35%, #3c4250 0%, #1d2028 70%, #0d0f13 100%);
+        box-shadow:
+          inset 0 1px 2px rgba(0, 0, 0, 0.8),
+          0 1px 0 rgba(255, 255, 255, 0.12);
+        pointer-events: none;
+      }
+      .screw::after {
+        content: "";
+        position: absolute;
+        left: 2px;
+        right: 2px;
+        top: 50%;
+        height: 1.2px;
+        background: #0c0e12;
+        transform: translateY(-50%) rotate(-32deg);
+      }
+      .screw.tl {
+        top: 12px;
+        left: 12px;
+      }
+      .screw.tr {
+        top: 12px;
+        right: 12px;
+      }
+      .screw.bl {
+        bottom: 12px;
+        left: 12px;
+      }
+      .screw.br {
+        bottom: 12px;
+        right: 12px;
+      }
+      .mast {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 18px;
+        color: #b4bccd;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        padding: 4px 12px 14px;
+        border-bottom: 1px solid var(--line);
+      }
+      .led-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.34);
+        border: 1px solid var(--line);
+      }
+      .dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        background: #7ee29a;
+        border-radius: 50%;
+        box-shadow: 0 0 8px rgba(126, 226, 154, 0.75);
+      }
+      header {
+        margin: 22px 0 22px;
+        padding: 0 4px;
+      }
+      h1 {
+        font-size: clamp(2rem, 4.4vw, 3.35rem);
+        font-weight: 580;
+        letter-spacing: -0.045em;
+        line-height: 1.08;
+        margin: 0 0 10px;
+        overflow-wrap: anywhere;
+        text-wrap: balance;
+      }
+      :lang(zh) h1 {
+        letter-spacing: -0.02em;
+      }
+      header p {
+        max-width: 52ch;
+        line-height: 1.62;
+        font-size: 0.92rem;
+        color: var(--muted);
+        margin: 0;
+        text-wrap: pretty;
+      }
+      .workbench {
+        display: grid;
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+        gap: 22px;
+        align-items: stretch;
+      }
+      /* Left Recessed Actuator Bay with Calibrated Index Rules */
+      .stage {
+        min-width: 0;
+        min-height: 286px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: radial-gradient(
+          ellipse 70% 62% at 50% 50%,
+          color-mix(in srgb, var(--accent) 13%, #1b1f2b) 0%,
+          var(--bay) 72%
+        );
+        box-shadow:
+          inset 0 6px 20px rgba(0, 0, 0, 0.58),
+          0 1px 0 rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+      }
+      /* Calibrated Dieter Rams millimeter scale ticks along bottom */
+      .stage::after {
+        content: "";
+        position: absolute;
+        left: 20px;
+        right: 20px;
+        bottom: 12px;
+        height: 7px;
+        background-image: repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.24) 0 1px,
+          transparent 1px 12px
+        );
+        opacity: 0.5;
+        pointer-events: none;
+      }
+      .axis {
+        position: absolute;
+        inset: 16px 18px 26px;
+        color: #abb4c8;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
+        pointer-events: none;
+      }
+      .axis span:last-child {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+      }
+      /* Sculptural Beveled Mechanical Push-Button */
+      .transfer {
+        position: relative;
+        isolation: isolate;
+        width: min(312px, 88%);
+        height: 88px;
+        border: 1px solid #090b0f;
+        border-radius: 26px;
+        background: linear-gradient(180deg, #323846 0%, #242934 55%, #1d212b 100%);
+        box-shadow:
+          0 8px 0 #0c0e13,
+          0 18px 34px rgba(0, 0, 0, 0.62),
+          inset 0 1px 1px rgba(255, 255, 255, 0.24),
+          inset 0 -2px 3px rgba(0, 0, 0, 0.45);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        color: var(--accent);
+        font-size: 1.04rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        transition:
+          transform 130ms cubic-bezier(0.2, 0.85, 0.3, 1),
+          box-shadow 130ms ease;
+      }
+      @media (hover: hover) {
+        .transfer:hover {
+          transform: translateY(-2px);
+          box-shadow:
+            0 10px 0 #0c0e13,
+            0 22px 38px rgba(0, 0, 0, 0.68),
+            inset 0 1px 1px rgba(255, 255, 255, 0.3),
+            inset 0 -2px 3px rgba(0, 0, 0, 0.45);
+        }
+      }
+      .transfer:active {
+        transform: translateY(4px);
+        box-shadow:
+          0 4px 0 #0c0e13,
+          0 10px 18px rgba(0, 0, 0, 0.55),
+          inset 0 2px 4px rgba(0, 0, 0, 0.45);
+      }
+      .transfer svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        pointer-events: none;
+      }
+      .track {
+        fill: none;
+        stroke: rgba(162, 175, 204, 0.2);
+        stroke-width: 1.25;
+      }
+      .glow {
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-dasharray: 24 76;
+        filter: drop-shadow(0 0 8px var(--accent));
+        animation: orbit 2.2s linear infinite;
+        animation-play-state: paused;
+      }
+      .working .glow {
+        animation-play-state: running;
+      }
+      .done .glow {
+        stroke-dasharray: 100 0;
+      }
+      .icon {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 11px;
+        background: color-mix(in srgb, var(--accent) 16%, rgba(0, 0, 0, 0.35));
+        border: 1px solid color-mix(in srgb, var(--accent) 38%, rgba(255, 255, 255, 0.1));
+        font-size: 1.15rem;
+      }
+      /* Right OLED Telemetry & Checksum Deck */
+      .details {
+        min-width: 0;
+        padding: 20px 22px;
+        border-radius: 16px;
+        background: linear-gradient(180deg, #13161d 0%, #0f1117 100%);
+        border: 1px solid var(--line);
+        box-shadow:
+          inset 0 4px 16px rgba(0, 0, 0, 0.55),
+          0 1px 0 rgba(255, 255, 255, 0.08);
+        display: flex;
+        flex-direction: column;
+      }
+      .eyebrow {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.11em;
+        color: #9da6b8;
+      }
+      .filename {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin: 10px 0 6px;
+        color: var(--ink);
+        letter-spacing: -0.02em;
+        overflow-wrap: anywhere;
+      }
+      .meta {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.76rem;
+        font-variant-numeric: tabular-nums;
+        color: #a6afc2;
+      }
+      /* Recessed LED Progress Meter */
+      .bar {
+        position: relative;
+        height: 10px;
+        background: #090b0f;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8);
+        margin: 18px 0 10px;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .bar::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: repeating-linear-gradient(
+          90deg,
+          transparent 0 14px,
+          rgba(9, 11, 15, 0.55) 14px 16px
+        );
+        pointer-events: none;
+      }
+      .bar div {
+        width: 0;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(
+          90deg,
+          color-mix(in srgb, var(--accent) 76%, #ffffff) 0%,
+          var(--accent) 100%
+        );
+        box-shadow: 0 0 12px var(--accent);
+        transition: width 120ms linear;
+      }
+      .progress-row {
+        display: flex;
+        justify-content: space-between;
+        color: #c5cde0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.76rem;
+        font-variant-numeric: tabular-nums;
+        gap: 16px;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-top: 18px;
+      }
+      .small {
+        border: 1px solid var(--line-strong);
+        border-radius: 10px;
+        background: linear-gradient(180deg, #272c38 0%, #1d212b 100%);
+        min-height: 38px;
+        padding: 8px 14px;
+        font-size: 0.8rem;
+        font-weight: 550;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #eef2fa;
+        box-shadow:
+          0 2px 0 #0a0c10,
+          inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        transition:
+          transform 120ms ease,
+          border-color 150ms ease,
+          background-color 150ms ease;
+      }
+      @media (hover: hover) {
+        .small:hover:not(:disabled) {
+          border-color: rgba(255, 255, 255, 0.34);
+          background: linear-gradient(180deg, #303645 0%, #242936 100%);
+        }
+      }
+      .small:active:not(:disabled) {
+        transform: translateY(1px);
+      }
+      .primary {
+        background: linear-gradient(180deg, #eef2ff 0%, #cdd7f7 100%);
+        color: #121726;
+        font-weight: 650;
+        border-color: #ffffff;
+        box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--accent) 55%, transparent);
+      }
+      @media (hover: hover) {
+        .primary:hover {
+          background: #ffffff;
+          color: #101422;
+        }
+      }
+      .receipt {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.74rem;
+        line-height: 1.6;
+        color: #b7c0d4;
+        min-height: 54px;
+        margin-top: 16px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px dashed rgba(255, 255, 255, 0.12);
+        overflow-wrap: anywhere;
+      }
+      /* Bottom Hardware Sample Switch Strip */
+      .samples {
+        margin-top: 20px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .sample {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(180deg, #252933 0%, #1d2029 100%);
+        border: 1px solid var(--line-strong);
+        min-height: 38px;
+        padding: 8px 14px;
+        border-radius: 10px;
+        font-size: 0.8rem;
+        font-weight: 550;
+        color: #dbe1ef;
+        box-shadow:
+          0 2px 0 #0a0c10,
+          inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        transition:
+          border-color 160ms ease,
+          color 160ms ease,
+          box-shadow 160ms ease;
+      }
+      .sample::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #4e5668;
+        transition:
+          background-color 160ms ease,
+          box-shadow 160ms ease;
+      }
+      .sample[aria-pressed="true"] {
+        border-color: color-mix(in srgb, var(--accent) 75%, #ffffff);
+        color: #ffffff;
+        background: color-mix(in srgb, var(--accent) 14%, #202430);
+        box-shadow:
+          0 2px 0 #0a0c10,
+          0 0 14px -4px color-mix(in srgb, var(--accent) 55%, transparent);
+      }
+      .sample[aria-pressed="true"]::before {
+        background: var(--accent);
+        box-shadow: 0 0 8px var(--accent);
+      }
+      footer {
+        margin-top: 18px;
+        padding: 0 4px;
+        font-size: 0.74rem;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        line-height: 1.6;
+      }
+      .hidden {
+        display: none !important;
+      }
+      @keyframes orbit {
+        to {
+          stroke-dashoffset: -100;
+        }
+      }
+      @media (max-width: 780px) {
+        main {
+          padding: 16px 14px 20px;
+        }
+        .chassis {
+          padding: 18px 16px 20px;
+          border-radius: 18px;
+        }
+        .workbench {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+        header {
+          margin: 18px 0;
+        }
+        h1 {
+          font-size: 1.95rem;
+        }
+        .stage {
+          min-height: 224px;
+        }
+        footer {
+          flex-direction: column;
+          gap: 6px;
+          margin-top: 14px;
+        }
+        .mast {
+          font-size: 0.64rem;
+          padding: 2px 4px 12px;
+        }
+        .samples {
+          gap: 8px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="chassis">
+        <span class="screw tl" aria-hidden="true"></span>
+        <span class="screw tr" aria-hidden="true"></span>
+        <span class="screw bl" aria-hidden="true"></span>
+        <span class="screw br" aria-hidden="true"></span>
+        <div class="mast">
+          <span>POCKET POST / LOCAL FILE LAB</span>
+          <span class="led-badge">
+            <i class="dot"></i>
+            OFFLINE BY DESIGN
+          </span>
+        </div>
+        <header>
+          <h1 {{titleCustomAttr}}>{{title}}</h1>
+          <p {{subtitleCustomAttr}}>{{subtitle}}</p>
+        </header>
+        <div class="workbench">
+          <section class="stage" aria-label="File processing button">
+            <div class="axis">
+              <span>01 / THE DELIVERY</span>
+              <span>NO NETWORK REQUIRED</span>
+            </div>
+            <button id="transfer" class="transfer" type="button" aria-describedby="status">
+              <svg viewBox="0 0 312 88" preserveAspectRatio="none" aria-hidden="true">
+                <rect class="track" x="1.5" y="1.5" width="309" height="85" rx="25" />
+                <rect
+                  class="glow"
+                  x="1.5"
+                  y="1.5"
+                  width="309"
+                  height="85"
+                  rx="25"
+                  pathLength="100"
+                />
+              </svg>
+              <span class="icon" id="icon" aria-hidden="true">↗</span>
+              <span id="buttonText">Wrap this file</span>
+            </button>
+          </section>
+          <section class="details" aria-label="Parcel details">
+            <div class="eyebrow">YOUR NEXT LITTLE PARCEL</div>
+            <div class="filename" id="filename"></div>
+            <div class="meta" id="filemeta"></div>
+            <div
+              class="bar"
+              role="progressbar"
+              aria-label="Bytes packaged"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              id="progress"
+            >
+              <div id="fill"></div>
+            </div>
+            <div class="progress-row">
+              <span id="phase">Ready to wrap</span>
+              <span id="percent">0%</span>
+            </div>
+            <div class="controls">
+              <button class="small" id="choose" type="button">Choose a file</button>
+              <button class="small hidden" id="cancel" type="button">Cancel</button>
+              <a class="small primary hidden" id="download" download="parcel.json">
+                Download parcel
+              </a>
+            </div>
+            <input type="file" id="file" hidden />
+            <div class="receipt" id="status" role="status">
+              A real local file, a glowing journey, and a parcel you can keep.
+            </div>
+          </section>
+        </div>
+        <div class="samples">
+          <span class="eyebrow">TRY A SAMPLE</span>
+          <button class="sample" type="button" data-sample="0" aria-pressed="true">
+            ↗ Moon notes
+          </button>
+          <button class="sample" type="button" data-sample="1" aria-pressed="false">
+            ✳ Field journal
+          </button>
+          <button class="sample" type="button" data-sample="2" aria-pressed="false">
+            ◈ Tiny manifesto
+          </button>
+        </div>
+      </div>
+      <footer>
+        <span>
+          JSON parcel · Base64 file contents + CRC32 checksum
+          <br />
+          Files stay on this device. Maximum {{max_mb}} MB.
+        </span>
+        <span>Choose → Wrap → Keep → Repeat</span>
+      </footer>
+    </main>
+    <!-- usefulshelf-runtime:start -->
+    <script>
+      // Inlined into each downloadable template: no sibling runtime is required.
+      (() => {
+        "use strict";
+        const dictionary = {
+          "01 / THE DELIVERY": "01 / 文件封装",
+          "A real local file, a glowing journey, and a parcel you can keep.":
+            "读取真实本地文件，看见处理进度，再带走完整包裹。",
+          "Bytes packaged": "已打包字节",
+          Cancel: "取消",
+          Cancelled: "已取消",
+          "Choose a file": "选择文件",
+          "Choose → Wrap → Keep → Repeat": "选择 → 打包 → 保存 → 再试一次",
+          "Could not read file": "无法读取文件",
+          "Download parcel": "下载包裹",
+          "Encoding bytes": "正在编码字节",
+          "File processing button": "文件处理按钮",
+          "JSON parcel · Base64 file contents + CRC32 checksum":
+            "JSON 包裹 · Base64 文件内容与 CRC32 校验和",
+          LIVE: "运行中",
+          List: "列表",
+          "MB.": "MB 的文件。",
+          "Make a little delivery.": "送出一个小包裹。",
+          "NO NETWORK REQUIRED": "无需联网",
+          "OFFLINE BY DESIGN": "原生离线运行",
+          "POCKET POST / LOCAL FILE LAB": "口袋邮局 / 本地文件实验",
+          Packed: "已打包",
+          "Parcel details": "包裹详情",
+          "Parcel ready": "包裹已就绪",
+          "Reading and encoding your file on this device…": "正在此设备上读取并编码文件…",
+          "Ready to wrap": "准备打包",
+          "Ready. Your file will be encoded locally into a portable JSON parcel.":
+            "已准备好，文件将在本地编码为可携带的 JSON 包裹。",
+          Select: "选择",
+          "TRY A SAMPLE": "试试示例",
+          "This file could not be read. Choose another file and try again.":
+            "无法读取此文件，请重新选择文件后再试。",
+          "This file is too large. Choose a file under": "文件过大，请选择小于",
+          "Try again": "重试",
+          "Turn any small file into a portable parcel. Everything happens on your device.":
+            "把小文件装进可携带的包裹，所有处理都在你的设备上完成。",
+          "Wrap this file": "打包文件",
+          "Wrapped with care": "已完成打包",
+          "Wrapping cancelled. The original file is unchanged.": "打包已取消，原文件未改动。",
+          "Wrapping…": "正在打包…",
+          "YOUR NEXT LITTLE PARCEL": "下一份小包裹",
+          "binary file": "二进制文件",
+          "bytes ·": "字节 ·",
+          "bytes. CRC32": "字节。CRC32",
+          leaf: "树叶",
+          name: "名称",
+          star: "星星",
+          "↗ Moon notes": "↗ 月亮便笺",
+          "◈ Tiny manifesto": "◈ 小小宣言",
+          "✳ Field journal": "✳ 田野笔记",
+        };
+        const normalize = (value) => value.replace(/\s+/g, " ").trim();
+        const normalizeLang = (value) => {
+          if (!value) return "";
+          const lower = String(value).trim().toLowerCase();
+          if (lower === "zh" || lower.startsWith("zh-")) return "zh";
+          if (lower === "en" || lower.startsWith("en-")) return "en";
+          return "";
+        };
+        const readQueryLang = () => {
+          try {
+            return normalizeLang(new URLSearchParams(location.search).get("lang"));
+          } catch {
+            return "";
+          }
+        };
+        const resolveLang = () =>
+          readQueryLang() ||
+          normalizeLang(document.documentElement.dataset.skillLang) ||
+          (normalizeLang(document.documentElement.lang) === "zh" ? "zh" : "en");
+
+        let currentLang = resolveLang();
+        let chinese = currentLang === "zh";
+        document.documentElement.lang = chinese ? "zh-CN" : "en";
+
+        const actionZh = { receive: "收款", send: "发送", swap: "兑换" };
+        const flavorZh = {
+          vanilla: "香草",
+          berry: "莓果",
+          matcha: "抹茶",
+          cocoa: "可可",
+          citrus: "柑橘",
+          peach: "蜜桃",
+        };
+        const localizedAttrs = ["aria-label", "placeholder", "title", "data-hint"];
+        const skipSelector =
+          "script,style,pre,code,textarea,[contenteditable],[data-skill-custom-text]";
+        const originalTextNodes = new WeakMap();
+        const originalAttrs = new WeakMap();
+        let originalDocumentTitle = null;
+
+        window.__usefulshelfConfigure = (config) => {
+          const accent = document.documentElement.dataset.skillAccent;
+          return /^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(accent || "")
+            ? { ...config, accent }
+            : config;
+        };
+
+        window.__usefulshelfText = (value) => {
+          if (!chinese || typeof value !== "string") return value;
+          const normalized = normalize(value);
+          if (!normalized) return value;
+          const exact = dictionary[normalized];
+          if (exact !== undefined) return exact;
+          return value
+            .replace(/What is ([^?]+)\?/g, "什么是 $1？")
+            .replace(/(\d+) of 4 memories discovered/g, "已发现 $1 / 4 段回忆")
+            .replace(/PLAYING\s+(\d+)\s*\/\s*(\d+)/g, "正在播放 $1 / $2")
+            .replace(
+              /^(Vanilla|Berry|Matcha|Cocoa|Citrus|Peach)\s*·\s*(\d+)\s+bites?\s+to happiness$/i,
+              (_, flavor, count) =>
+                `${flavorZh[flavor.toLowerCase()] || flavor} · 还有 ${count} 口小快乐`,
+            )
+            .replace(/(\d+)\s+bites?\s+to happiness/g, "还有 $1 口小快乐")
+            .replace(/All gone!\s*(\d+)\s+cookies?\s+enjoyed\./g, "吃完啦！已享用 $1 枚饼干。")
+            .replace(
+              /\bPreview\s+(Receive|Send|Swap)\b/gi,
+              (_, action) => `预览${actionZh[action.toLowerCase()] || action}`,
+            )
+            .replace(
+              /^(Receive|Send|Swap)\s+preview:\s*(\$[\d.,]+)\s*·\s*no transaction sent$/i,
+              (_, action, amount) =>
+                `${actionZh[action.toLowerCase()] || action}预览：${amount} · 未发送真实交易`,
+            )
+            .replace(/(\d+)\s*\/\s*12\s+STICKERS/g, "$1 / 12 张贴纸")
+            .replace(/(\d+)\s+stickers? on your sheet\./g, "画布上有 $1 张贴纸。")
+            .replace(
+              /Landed in column (\d+)\.\s*Try a different launch position\./g,
+              "落在第 $1 列。换个发射位置试试。",
+            )
+            .replace(/Landed in column (\d+)\./g, "落在第 $1 列。")
+            .replace(/Try a different launch position\./g, "换个发射位置试试。")
+            .replace(/Selected sticker rotated to\s*(-?\d+)\s*degrees\./g, "所选贴纸旋转至 $1 度。")
+            .replace(/Selected sticker rotated to/g, "所选贴纸旋转至")
+            .replace(/collection opened\. Pick a shape to add\./g, "集合已展开，选一个图形加入。")
+            .replace(/added to your journal\./g, "已加入咖啡记录。")
+            .replace(/(\d+)\s+wish(?:es)?\s+added to your sky\./g, "$1 个愿望已加入夜空。")
+            .replace(/added to your sky\./g, "已加入夜空。")
+            .replace(/(\d+)\s+little clouds?\s+drifting by\./g, "$1 朵小云正轻轻飘过。")
+            .replace(/(\d+)\s+little clouds?/g, "$1 朵小云")
+            .replace(/drifting by\./g, "正轻轻飘过。")
+            .replace(
+              /Files stay on this device\. Maximum (\d+) MB\./g,
+              "文件留在此设备，最大 $1 MB。",
+            )
+            .replace(
+              /Packed ([\d,]+) bytes\. CRC32 ([0-9a-f]+)\. Download contains the complete file, ready to decode\./gi,
+              "已打包 $1 字节。CRC32 $2。下载文件包含完整内容，可直接解码。",
+            )
+            .replace(/· no transaction sent/g, "· 未发送真实交易");
+        };
+
+        function isCustomDocumentTitle(sourceTitle) {
+          const titleEl = document.querySelector("title");
+          if (titleEl?.hasAttribute("data-skill-custom-text")) return true;
+          const normalizedTitle = normalize(sourceTitle || "");
+          if (!normalizedTitle) return false;
+          for (const element of document.querySelectorAll("[data-skill-custom-text]")) {
+            if (normalize(element.textContent || "") === normalizedTitle) return true;
+          }
+          return false;
+        }
+
+        function applyLanguage(nextLang) {
+          const resolved = normalizeLang(nextLang) || "en";
+          currentLang = resolved;
+          chinese = resolved === "zh";
+          document.documentElement.lang = chinese ? "zh-CN" : "en";
+          if (!document.body) return;
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            if (node.parentElement?.closest(skipSelector)) continue;
+            if (chinese) {
+              const source = originalTextNodes.has(node)
+                ? originalTextNodes.get(node)
+                : node.textContent;
+              const next = window.__usefulshelfText(source);
+              if (next !== source) {
+                if (!originalTextNodes.has(node)) originalTextNodes.set(node, source);
+                if (node.textContent !== next) node.textContent = next;
+              }
+            } else if (originalTextNodes.has(node)) {
+              const source = originalTextNodes.get(node);
+              if (node.textContent !== source) node.textContent = source;
+            }
+          }
+
+          for (const element of document.querySelectorAll(
+            "[aria-label],[placeholder],[title],[data-hint]",
+          )) {
+            if (element.closest("[data-skill-custom-text]")) continue;
+            let saved = originalAttrs.get(element);
+            for (const name of localizedAttrs) {
+              if (!element.hasAttribute(name)) continue;
+              if (chinese) {
+                const source =
+                  saved && Object.prototype.hasOwnProperty.call(saved, name)
+                    ? saved[name]
+                    : element.getAttribute(name);
+                const next = window.__usefulshelfText(source);
+                if (next !== source) {
+                  if (!saved) {
+                    saved = {};
+                    originalAttrs.set(element, saved);
+                  }
+                  if (!Object.prototype.hasOwnProperty.call(saved, name)) {
+                    saved[name] = source;
+                  }
+                  if (element.getAttribute(name) !== next) element.setAttribute(name, next);
+                }
+              } else if (saved && Object.prototype.hasOwnProperty.call(saved, name)) {
+                if (element.getAttribute(name) !== saved[name]) {
+                  element.setAttribute(name, saved[name]);
+                }
+              }
+            }
+          }
+
+          if (!isCustomDocumentTitle(originalDocumentTitle)) {
+            const targetTitle = chinese
+              ? window.__usefulshelfText(originalDocumentTitle)
+              : originalDocumentTitle;
+            if (document.title !== targetTitle) document.title = targetTitle;
+          }
+        }
+
+        window.__usefulshelfSetLang = (lang) => {
+          const resolved = normalizeLang(lang) || "en";
+          if (document.documentElement.dataset.skillLang !== resolved) {
+            document.documentElement.dataset.skillLang = resolved;
+          }
+          applyLanguage(resolved);
+        };
+
+        function boot() {
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+          if (chinese) applyLanguage("zh");
+
+          let langObserver;
+          if (typeof MutationObserver === "function") {
+            langObserver = new MutationObserver(() => {
+              const next =
+                normalizeLang(document.documentElement.dataset.skillLang) || resolveLang();
+              if (next !== currentLang) applyLanguage(next);
+            });
+            langObserver.observe(document.documentElement, {
+              attributes: true,
+              attributeFilter: ["data-skill-lang"],
+            });
+            window.addEventListener("pagehide", () => langObserver.disconnect(), { once: true });
+          }
+
+          if (parent === window) return;
+          // Freeze viewport-based demo heights before measuring, avoiding vh feedback
+          // when the parent grows the iframe. Intentional inner demo scrollers remain.
+          const initialHeight = Math.max(360, Math.min(760, innerHeight));
+          function fixRules(rules) {
+            for (const rule of rules) {
+              if (rule.cssRules) fixRules(rule.cssRules);
+              if (!rule.style) continue;
+              if (/v[hbs]/.test(rule.style.minHeight))
+                rule.style.setProperty("min-height", "0", "important");
+              if (/v[hbs]/.test(rule.style.height))
+                rule.style.setProperty("height", `${initialHeight}px`, "important");
+            }
+          }
+          for (const sheet of document.styleSheets) {
+            try {
+              fixRules(sheet.cssRules);
+            } catch {
+              /* Same-file styles are sufficient. */
+            }
+          }
+          for (const element of [document.documentElement, document.body]) {
+            element.style.setProperty("height", "auto", "important");
+            element.style.setProperty("min-height", "0", "important");
+          }
+          document.documentElement.style.overflowX = "clip";
+          let frame = 0,
+            lastHeight = 0;
+          const measure = () => {
+            frame = 0;
+            const height = Math.ceil(
+              Math.max(document.body.scrollHeight, document.body.getBoundingClientRect().height),
+            );
+            if (height > 0 && height <= 20000 && height !== lastHeight) {
+              lastHeight = height;
+              parent.postMessage({ type: "usefulshelf:resize", height }, "*");
+            }
+          };
+          const schedule = () => {
+            if (!frame) frame = requestAnimationFrame(measure);
+          };
+          const observer = new ResizeObserver(schedule);
+          observer.observe(document.body);
+          window.addEventListener("resize", schedule);
+          const onMessage = (event) => {
+            if (event.source === parent && event.data?.type === "usefulshelf:measure") {
+              // The first resize may precede parent hydration. A measurement request
+              // must acknowledge even an unchanged height, so that message is recovered.
+              lastHeight = 0;
+              schedule();
+            }
+          };
+          window.addEventListener("message", onMessage);
+          document.fonts?.ready.then(schedule);
+          window.addEventListener(
+            "pagehide",
+            () => {
+              observer.disconnect();
+              cancelAnimationFrame(frame);
+              window.removeEventListener("resize", schedule);
+              window.removeEventListener("message", onMessage);
+            },
+            { once: true },
+          );
+          schedule();
+        }
+        if (document.readyState === "loading")
+          document.addEventListener("DOMContentLoaded", boot, { once: true });
+        else boot();
+      })();
+    </script>
+    <!-- usefulshelf-runtime:end -->
+    <script>
+      const config = window.__usefulshelfConfigure({{config}});
+      const $ = (id) => document.getElementById(id);
+      let selected,
+        run = 0,
+        busy = false,
+        url = "";
+      const samples = ["moon-notes.txt", "field-journal.txt", "tiny-manifesto.txt"];
+      const lines = [
+        "Meet me where the quiet satellites go.\n",
+        "A small leaf, a long walk, an unexpected turn.\n",
+        "Make room for a little unnecessary delight.\n",
+      ];
+      const crcTable = Array.from({ length: 256 }, (_, i) => {
+        let c = i;
+        for (let j = 0; j < 8; j++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+        return c >>> 0;
+      });
+      function reset() {
+        run++;
+        busy = false;
+        $("transfer").classList.remove("working", "done");
+        $("buttonText").textContent = window.__usefulshelfText("Wrap this file");
+        $("icon").textContent = "↗";
+        $("cancel").classList.add("hidden");
+        $("download").classList.add("hidden");
+        $("choose").disabled = false;
+        document.querySelectorAll("[data-sample]").forEach((b) => (b.disabled = false));
+        if (url) {
+          URL.revokeObjectURL(url);
+          url = "";
+        }
+        setProgress(0);
+        $("phase").textContent = window.__usefulshelfText("Ready to wrap");
+      }
+      function setProgress(n) {
+        $("fill").style.width = n + "%";
+        $("percent").textContent = n + "%";
+        $("progress").setAttribute("aria-valuenow", n);
+      }
+      function select(file) {
+        reset();
+        selected = file;
+        $("filename").textContent = file.name;
+        $("filemeta").textContent =
+          new Intl.NumberFormat("en").format(file.size) +
+          " " +
+          window.__usefulshelfText("bytes ·") +
+          " " +
+          (file.type || window.__usefulshelfText("binary file"));
+        $("status").textContent = window.__usefulshelfText(
+          "Ready. Your file will be encoded locally into a portable JSON parcel.",
+        );
+      }
+      function sample(i) {
+        select(
+          new File(
+            [
+              lines[i].repeat(
+                Math.min(40000, Math.floor((config.max_mb * 1024 * 1024) / lines[i].length)),
+              ),
+            ],
+            samples[i],
+            { type: "text/plain" },
+          ),
+        );
+        document
+          .querySelectorAll("[data-sample]")
+          .forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.sample === i)));
+      }
+      $("choose").onclick = () => $("file").click();
+      $("file").onchange = () => {
+        const f = $("file").files[0];
+        if (!f) return;
+        if (f.size > config.max_mb * 1024 * 1024) {
+          $("status").textContent =
+            window.__usefulshelfText("This file is too large. Choose a file under ") +
+            config.max_mb +
+            window.__usefulshelfText(" MB.");
+          $("file").value = "";
+          return;
+        }
+        select(f);
+        document
+          .querySelectorAll("[data-sample]")
+          .forEach((b) => b.setAttribute("aria-pressed", "false"));
+        $("file").value = "";
+      };
+      document
+        .querySelectorAll("[data-sample]")
+        .forEach((b) => (b.onclick = () => sample(+b.dataset.sample)));
+      $("cancel").onclick = () => {
+        reset();
+        $("phase").textContent = window.__usefulshelfText("Cancelled");
+        $("status").textContent = window.__usefulshelfText(
+          "Wrapping cancelled. The original file is unchanged.",
+        );
+      };
+      $("transfer").onclick = async () => {
+        if (busy) return;
+        reset();
+        busy = true;
+        const token = run;
+        const file = selected;
+        $("transfer").classList.add("working");
+        $("buttonText").textContent = window.__usefulshelfText("Wrapping…");
+        $("icon").textContent = "↻";
+        $("cancel").classList.remove("hidden");
+        $("choose").disabled = true;
+        document.querySelectorAll("[data-sample]").forEach((b) => (b.disabled = true));
+        $("phase").textContent = window.__usefulshelfText("Encoding bytes");
+        $("status").textContent = window.__usefulshelfText(
+          "Reading and encoding your file on this device…",
+        );
+        let crc = 0xffffffff;
+        const pieces = [];
+        try {
+          for (let start = 0; start < file.size; start += 49152) {
+            const bytes = new Uint8Array(await file.slice(start, start + 49152).arrayBuffer());
+            if (token !== run) return;
+            let binary = "";
+            for (const byte of bytes) {
+              binary += String.fromCharCode(byte);
+              crc = (crc >>> 8) ^ crcTable[(crc ^ byte) & 255];
+            }
+            pieces.push(btoa(binary));
+            setProgress(Math.floor((Math.min(start + bytes.length, file.size) / file.size) * 100));
+            await new Promise(requestAnimationFrame);
+            if (token !== run) return;
+          }
+          const checksum = ((crc ^ 0xffffffff) >>> 0).toString(16).padStart(8, "0");
+          const parcel = {
+            format: "pocket-parcel-v1",
+            name: file.name,
+            type: file.type,
+            size: file.size,
+            crc32: checksum,
+            encoding: "base64",
+            contents: pieces.join(""),
+          };
+          url = URL.createObjectURL(
+            new Blob([JSON.stringify(parcel, null, 2)], { type: "application/json" }),
+          );
+          $("download").href = url;
+          $("download").download = file.name + ".parcel.json";
+          $("download").classList.remove("hidden");
+          setProgress(100);
+          $("transfer").classList.replace("working", "done");
+          $("icon").textContent = "✓";
+          $("buttonText").textContent = window.__usefulshelfText("Wrapped with care");
+          $("phase").textContent = window.__usefulshelfText("Parcel ready");
+          $("status").textContent = window.__usefulshelfText(
+            `Packed ${file.size.toLocaleString("en")} bytes. CRC32 ${checksum}. Download contains the complete file, ready to decode.`,
+          );
+        } catch (error) {
+          $("transfer").classList.remove("working");
+          $("buttonText").textContent = window.__usefulshelfText("Try again");
+          $("phase").textContent = window.__usefulshelfText("Could not read file");
+          $("status").textContent = window.__usefulshelfText(
+            "This file could not be read. Choose another file and try again.",
+          );
+        } finally {
+          if (token === run) {
+            busy = false;
+            $("cancel").classList.add("hidden");
+            $("choose").disabled = false;
+            document.querySelectorAll("[data-sample]").forEach((b) => (b.disabled = false));
+          }
+        }
+      };
+      sample(0);
+    </script>
+  </body>
+</html>

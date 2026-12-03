@@ -1,0 +1,1176 @@
+<!doctype html>
+<html lang="{{htmlLang}}" {{htmlLangAttr}}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title {{titleCustomAttr}}>{{title}}</title>
+    <style>
+      :root {
+        --accent: {{accent}};
+        --bg: {{bg}};
+        --ink: #1e231f;
+        --muted: #4b524a;
+        --rule: rgba(30, 35, 31, 0.16);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background-color: var(--bg);
+        background-image:
+          radial-gradient(ellipse 70% 60% at 80% 15%, rgba(255, 252, 244, 0.72), transparent 72%),
+          radial-gradient(ellipse 60% 50% at 15% 90%, rgba(196, 179, 152, 0.18), transparent 70%),
+          url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48ZmlsdGVyIGlkPSJuIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC44MiIgbnVtT2N0YXZlcz0iMiIgc3RpdGNoVGlsZXM9InN0aXRjaCIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiBmaWx0ZXI9InVybCgjbikiIG9wYWNpdHk9IjAuMDM2Ii8+PC9zdmc+");
+        color: var(--ink);
+        font:
+          14px/1.55 -apple-system,
+          BlinkMacSystemFont,
+          "PingFang SC",
+          "Hiragino Sans GB",
+          "Noto Sans CJK SC",
+          system-ui,
+          sans-serif;
+      }
+      main {
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 18px 32px 20px;
+      }
+      .mast {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        border-bottom: 1.5px solid rgba(30, 35, 31, 0.2);
+        padding-bottom: 11px;
+        font:
+          600 11px/1.2 ui-monospace,
+          "SFMono-Regular",
+          Menlo,
+          monospace;
+        letter-spacing: 0.13em;
+        color: var(--muted);
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+        gap: 44px;
+        margin-top: 18px;
+        align-items: start;
+      }
+      .kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font:
+          600 11px/1.2 ui-monospace,
+          "SFMono-Regular",
+          Menlo,
+          monospace;
+        color: var(--accent);
+        letter-spacing: 0.13em;
+      }
+      .kicker::before {
+        content: "";
+        width: 16px;
+        height: 1.5px;
+        background: var(--accent);
+      }
+      h1 {
+        font:
+          600 clamp(32px, 3.8vw, 48px)/1.12 "Iowan Old Style",
+          "Palatino Linotype",
+          Georgia,
+          "Songti SC",
+          "Noto Serif CJK SC",
+          serif;
+        letter-spacing: -0.03em;
+        margin: 10px 0 10px;
+        overflow-wrap: anywhere;
+        text-wrap: balance;
+        color: #171b18;
+      }
+      :lang(zh) h1 {
+        font-size: clamp(30px, 3.4vw, 44px);
+        line-height: 1.18;
+        letter-spacing: -0.015em;
+        word-break: keep-all;
+      }
+      .sub {
+        font-size: 13.5px;
+        line-height: 1.62;
+        color: var(--muted);
+        max-width: 400px;
+        margin: 0;
+        text-wrap: pretty;
+      }
+      .controls-card {
+        margin-top: 18px;
+        padding: 18px 20px 18px;
+        background: linear-gradient(180deg, rgba(255, 253, 248, 0.9), rgba(248, 245, 236, 0.85));
+        border: 1px solid rgba(30, 35, 31, 0.14);
+        border-radius: 14px;
+        box-shadow:
+          0 1px 0 rgba(255, 255, 255, 0.88) inset,
+          0 14px 28px rgba(34, 38, 30, 0.06);
+      }
+      .field {
+        display: block;
+        margin: 15px 0 8px;
+        font:
+          600 11.5px/1.2 ui-monospace,
+          "SFMono-Regular",
+          Menlo,
+          monospace;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+      }
+      .field:first-child {
+        margin-top: 0;
+      }
+      input[type="text"] {
+        width: 100%;
+        border: 0;
+        border-bottom: 1.5px solid rgba(30, 35, 31, 0.28);
+        background: rgba(255, 255, 255, 0.55);
+        padding: 9px 10px;
+        border-radius: 6px 6px 0 0;
+        font:
+          600 18px/1.3 "Iowan Old Style",
+          Georgia,
+          "Songti SC",
+          serif;
+        color: var(--ink);
+        transition:
+          border-color 0.18s ease,
+          background-color 0.18s ease;
+      }
+      input[type="text"]:focus {
+        border-bottom-color: var(--accent);
+        background: #ffffff;
+      }
+      .choice {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .choice button {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 13px;
+        background: rgba(255, 254, 250, 0.8);
+        border: 1px solid rgba(30, 35, 31, 0.2);
+        border-radius: 999px;
+        font:
+          600 12px/1.2 -apple-system,
+          BlinkMacSystemFont,
+          system-ui,
+          sans-serif;
+        color: var(--ink);
+        cursor: pointer;
+        box-shadow: 0 1px 2px rgba(24, 30, 22, 0.05);
+        transition:
+          transform 0.15s ease,
+          background-color 0.15s ease,
+          border-color 0.15s ease,
+          color 0.15s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      @media (hover: hover) {
+        .choice button:hover {
+          transform: translateY(-1px);
+          border-color: rgba(30, 35, 31, 0.45);
+          background: #ffffff;
+        }
+      }
+      .choice button[aria-pressed="true"] {
+        background: #1e231f;
+        border-color: #1e231f;
+        color: #ffffff;
+        box-shadow: 0 4px 12px rgba(24, 30, 22, 0.18);
+      }
+      .swatch {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        display: inline-block;
+        background: var(--c);
+        box-shadow:
+          inset 0 1.5px 2px rgba(255, 255, 255, 0.45),
+          0 0 0 1px rgba(0, 0, 0, 0.2);
+      }
+      .choice button[aria-pressed="true"] .swatch {
+        box-shadow:
+          inset 0 1.5px 2px rgba(255, 255, 255, 0.45),
+          0 0 0 1.5px rgba(255, 255, 255, 0.85);
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2.5px solid var(--accent);
+        outline-offset: 3px;
+      }
+      .download {
+        margin-top: 18px;
+        width: 100%;
+        padding: 13px 20px;
+        border: 1px solid color-mix(in srgb, var(--accent) 85%, #000 15%);
+        background-color: var(--accent);
+        background-image: linear-gradient(
+          180deg,
+          color-mix(in srgb, var(--accent) 92%, #fff 8%),
+          var(--accent)
+        );
+        color: #ffffff;
+        border-radius: 9px;
+        font:
+          600 13.5px/1.2 -apple-system,
+          BlinkMacSystemFont,
+          system-ui,
+          sans-serif;
+        letter-spacing: 0.01em;
+        cursor: pointer;
+        box-shadow:
+          0 1px 0 rgba(255, 255, 255, 0.24) inset,
+          0 8px 18px color-mix(in srgb, var(--accent) 26%, transparent);
+        transition:
+          transform 0.16s ease,
+          box-shadow 0.16s ease,
+          filter 0.16s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      @media (hover: hover) {
+        .download:hover {
+          transform: translateY(-1px);
+          filter: brightness(1.04);
+          box-shadow:
+            0 1px 0 rgba(255, 255, 255, 0.3) inset,
+            0 12px 22px color-mix(in srgb, var(--accent) 32%, transparent);
+        }
+      }
+      .poster-frame {
+        position: relative;
+        background:
+          radial-gradient(ellipse 80% 55% at 50% 15%, rgba(255, 254, 249, 0.65), transparent 72%),
+          linear-gradient(165deg, #e5e1d6 0%, #d8d3c5 100%);
+        border: 1px solid rgba(30, 35, 31, 0.15);
+        border-radius: 14px;
+        padding: 20px 26px;
+        display: grid;
+        place-items: center;
+        min-width: 0;
+        box-shadow:
+          inset 0 2px 10px rgba(32, 36, 28, 0.08),
+          inset 0 1px 0 rgba(255, 255, 255, 0.72),
+          0 18px 34px rgba(32, 36, 28, 0.07);
+      }
+      .poster-frame::before,
+      .poster-frame::after {
+        content: "+";
+        position: absolute;
+        font:
+          500 11px/1 ui-monospace,
+          monospace;
+        color: rgba(45, 50, 42, 0.35);
+        pointer-events: none;
+      }
+      .poster-frame::before {
+        top: 8px;
+        left: 11px;
+      }
+      .poster-frame::after {
+        bottom: 8px;
+        right: 11px;
+      }
+      .poster-frame svg {
+        width: 100%;
+        height: auto;
+        max-width: 318px;
+        display: block;
+        border-radius: 2px;
+        box-shadow:
+          0 22px 38px rgba(24, 28, 22, 0.2),
+          0 4px 10px rgba(24, 28, 22, 0.12),
+          0 0 0 1px rgba(0, 0, 0, 0.08);
+      }
+      .thumbs {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .thumbs button {
+        padding: 6px 6px 7px;
+        background: rgba(255, 253, 248, 0.65);
+        border: 1.5px solid rgba(30, 35, 31, 0.12);
+        border-radius: 8px;
+        cursor: pointer;
+        min-width: 0;
+        transition:
+          transform 0.15s ease,
+          border-color 0.15s ease,
+          background-color 0.15s ease,
+          box-shadow 0.15s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      @media (hover: hover) {
+        .thumbs button:hover {
+          transform: translateY(-2px);
+          background: #ffffff;
+          border-color: rgba(30, 35, 31, 0.34);
+        }
+      }
+      .thumbs button[aria-pressed="true"] {
+        border-color: var(--accent);
+        background: #ffffff;
+        box-shadow:
+          0 6px 14px color-mix(in srgb, var(--accent) 18%, transparent),
+          0 0 0 1px var(--accent);
+      }
+      .thumbs svg {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 2px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      }
+      .thumbs span {
+        font:
+          600 10.5px/1.2 ui-monospace,
+          "SFMono-Regular",
+          Menlo,
+          monospace;
+        font-variant-numeric: tabular-nums;
+        display: block;
+        margin-top: 6px;
+        color: var(--muted);
+      }
+      .thumbs button[aria-pressed="true"] span {
+        color: var(--accent);
+      }
+      #status {
+        min-height: 22px;
+        line-height: 1.5;
+        font:
+          500 12px/1.5 ui-monospace,
+          "SFMono-Regular",
+          Menlo,
+          monospace;
+        color: var(--muted);
+        margin: 12px 0 0;
+      }
+      .foot {
+        margin-top: 16px;
+        padding-top: 11px;
+        border-top: 1px solid var(--rule);
+        font:
+          600 10.5px/1.4 ui-monospace,
+          "SFMono-Regular",
+          Menlo,
+          monospace;
+        letter-spacing: 0.11em;
+        color: var(--muted);
+      }
+      @media (max-width: 760px) {
+        main {
+          padding: 18px 18px 22px;
+        }
+        .layout {
+          grid-template-columns: 1fr;
+          gap: 22px;
+        }
+        .poster-frame {
+          padding: 18px;
+        }
+        .poster-frame svg {
+          max-width: 300px;
+        }
+        h1 {
+          max-width: 460px;
+        }
+        .sub {
+          max-width: 100%;
+        }
+        .mast {
+          font-size: 9.5px;
+          letter-spacing: 0.08em;
+        }
+        input[type="text"] {
+          font-size: 16px;
+        }
+        .thumbs {
+          gap: 7px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="mast">
+        <span>SMALL PRESS / PRINT ROOM</span>
+        <span data-zh="四张海报 · 无限小想法" data-en="FOUR PRINTS · ENDLESS LITTLE IDEAS">
+          四张海报 · 无限小想法
+        </span>
+      </div>
+      <div class="layout">
+        <section>
+          <span class="kicker">FORM / SIGNAL / HUMAN / OBJECT</span>
+          <h1 {{titleCustomAttr}}>{{title}}</h1>
+          <p class="sub" id="subtitle" {{subtitleCustomAttr}}>
+            {{subtitle}}
+          </p>
+          <div class="controls-card">
+            <label
+              class="field"
+              for="headline"
+              data-zh="海报上的一句话"
+              data-en="YOUR POSTER HEADLINE"
+            >
+              海报上的一句话
+            </label>
+            <input
+              id="headline"
+              type="text"
+              maxlength="48"
+              value="慢一点，也很好"
+              aria-label="海报文字"
+            />
+            <span class="field" data-zh="挑选油墨" data-en="CHOOSE YOUR INK">挑选油墨</span>
+            <div class="choice" id="palettes">
+              <button data-palette="0" aria-pressed="true">
+                <i class="swatch" style="--c: #c24124"></i>
+                <span data-zh="赤陶" data-en="Terracotta">赤陶</span>
+              </button>
+              <button data-palette="1" aria-pressed="false">
+                <i class="swatch" style="--c: #365ca8"></i>
+                <span data-zh="蓝调" data-en="Blue hour">蓝调</span>
+              </button>
+              <button data-palette="2" aria-pressed="false">
+                <i class="swatch" style="--c: #3f6a4b"></i>
+                <span data-zh="苔绿" data-en="Moss">苔绿</span>
+              </button>
+            </div>
+            <span class="field" data-zh="排版方式" data-en="COMPOSITION">排版方式</span>
+            <div class="choice" id="layouts">
+              <button data-layout="0" aria-pressed="true" data-zh="留白版" data-en="Airy">
+                留白版
+              </button>
+              <button data-layout="1" aria-pressed="false" data-zh="大字版" data-en="Bold type">
+                大字版
+              </button>
+            </div>
+            <button
+              class="download"
+              id="download"
+              data-zh="下载这张 SVG 海报 ↓"
+              data-en="Download SVG poster ↓"
+            >
+              下载这张 SVG 海报 ↓
+            </button>
+          </div>
+          <p
+            id="status"
+            role="status"
+            data-zh="从右侧挑一张，开始你的印刷小实验。"
+            data-en="Pick a print and make it your own."
+          >
+            从右侧挑一张，开始你的印刷小实验。
+          </p>
+        </section>
+        <section aria-label="海报预览" id="preview-area">
+          <div class="poster-frame" id="poster"></div>
+          <div class="thumbs" id="thumbs" role="group" aria-label="选择海报"></div>
+        </section>
+      </div>
+      <div class="foot">FOUR DISTINCT SYSTEMS. ONE PRINT ROOM. / VECTOR EDITION 002</div>
+    </main>
+    <!-- usefulshelf-runtime:start -->
+    <script>
+      // Inlined into each downloadable template: no sibling runtime is required.
+      (() => {
+        "use strict";
+        const dictionary = {};
+        const normalize = (value) => value.replace(/\s+/g, " ").trim();
+        const normalizeLang = (value) => {
+          if (!value) return "";
+          const lower = String(value).trim().toLowerCase();
+          if (lower === "zh" || lower.startsWith("zh-")) return "zh";
+          if (lower === "en" || lower.startsWith("en-")) return "en";
+          return "";
+        };
+        const readQueryLang = () => {
+          try {
+            return normalizeLang(new URLSearchParams(location.search).get("lang"));
+          } catch {
+            return "";
+          }
+        };
+        const resolveLang = () =>
+          readQueryLang() ||
+          normalizeLang(document.documentElement.dataset.skillLang) ||
+          (normalizeLang(document.documentElement.lang) === "zh" ? "zh" : "en");
+
+        let currentLang = resolveLang();
+        let chinese = currentLang === "zh";
+        document.documentElement.lang = chinese ? "zh-CN" : "en";
+
+        const actionZh = { receive: "收款", send: "发送", swap: "兑换" };
+        const flavorZh = {
+          vanilla: "香草",
+          berry: "莓果",
+          matcha: "抹茶",
+          cocoa: "可可",
+          citrus: "柑橘",
+          peach: "蜜桃",
+        };
+        const localizedAttrs = ["aria-label", "placeholder", "title", "data-hint"];
+        const skipSelector =
+          "script,style,pre,code,textarea,[contenteditable],[data-skill-custom-text]";
+        const originalTextNodes = new WeakMap();
+        const originalAttrs = new WeakMap();
+        let originalDocumentTitle = null;
+
+        window.__usefulshelfConfigure = (config) => {
+          const accent = document.documentElement.dataset.skillAccent;
+          return /^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(accent || "")
+            ? { ...config, accent }
+            : config;
+        };
+
+        window.__usefulshelfText = (value) => {
+          if (!chinese || typeof value !== "string") return value;
+          const normalized = normalize(value);
+          if (!normalized) return value;
+          const exact = dictionary[normalized];
+          if (exact !== undefined) return exact;
+          return value
+            .replace(/What is ([^?]+)\?/g, "什么是 $1？")
+            .replace(/(\d+) of 4 memories discovered/g, "已发现 $1 / 4 段回忆")
+            .replace(/PLAYING\s+(\d+)\s*\/\s*(\d+)/g, "正在播放 $1 / $2")
+            .replace(
+              /^(Vanilla|Berry|Matcha|Cocoa|Citrus|Peach)\s*·\s*(\d+)\s+bites?\s+to happiness$/i,
+              (_, flavor, count) =>
+                `${flavorZh[flavor.toLowerCase()] || flavor} · 还有 ${count} 口小快乐`,
+            )
+            .replace(/(\d+)\s+bites?\s+to happiness/g, "还有 $1 口小快乐")
+            .replace(/All gone!\s*(\d+)\s+cookies?\s+enjoyed\./g, "吃完啦！已享用 $1 枚饼干。")
+            .replace(
+              /\bPreview\s+(Receive|Send|Swap)\b/gi,
+              (_, action) => `预览${actionZh[action.toLowerCase()] || action}`,
+            )
+            .replace(
+              /^(Receive|Send|Swap)\s+preview:\s*(\$[\d.,]+)\s*·\s*no transaction sent$/i,
+              (_, action, amount) =>
+                `${actionZh[action.toLowerCase()] || action}预览：${amount} · 未发送真实交易`,
+            )
+            .replace(/(\d+)\s*\/\s*12\s+STICKERS/g, "$1 / 12 张贴纸")
+            .replace(/(\d+)\s+stickers? on your sheet\./g, "画布上有 $1 张贴纸。")
+            .replace(
+              /Landed in column (\d+)\.\s*Try a different launch position\./g,
+              "落在第 $1 列。换个发射位置试试。",
+            )
+            .replace(/Landed in column (\d+)\./g, "落在第 $1 列。")
+            .replace(/Try a different launch position\./g, "换个发射位置试试。")
+            .replace(/Selected sticker rotated to\s*(-?\d+)\s*degrees\./g, "所选贴纸旋转至 $1 度。")
+            .replace(/Selected sticker rotated to/g, "所选贴纸旋转至")
+            .replace(/collection opened\. Pick a shape to add\./g, "集合已展开，选一个图形加入。")
+            .replace(/added to your journal\./g, "已加入咖啡记录。")
+            .replace(/(\d+)\s+wish(?:es)?\s+added to your sky\./g, "$1 个愿望已加入夜空。")
+            .replace(/added to your sky\./g, "已加入夜空。")
+            .replace(/(\d+)\s+little clouds?\s+drifting by\./g, "$1 朵小云正轻轻飘过。")
+            .replace(/(\d+)\s+little clouds?/g, "$1 朵小云")
+            .replace(/drifting by\./g, "正轻轻飘过。")
+            .replace(
+              /Files stay on this device\. Maximum (\d+) MB\./g,
+              "文件留在此设备，最大 $1 MB。",
+            )
+            .replace(
+              /Packed ([\d,]+) bytes\. CRC32 ([0-9a-f]+)\. Download contains the complete file, ready to decode\./gi,
+              "已打包 $1 字节。CRC32 $2。下载文件包含完整内容，可直接解码。",
+            )
+            .replace(/· no transaction sent/g, "· 未发送真实交易");
+        };
+
+        function isCustomDocumentTitle(sourceTitle) {
+          const titleEl = document.querySelector("title");
+          if (titleEl?.hasAttribute("data-skill-custom-text")) return true;
+          const normalizedTitle = normalize(sourceTitle || "");
+          if (!normalizedTitle) return false;
+          for (const element of document.querySelectorAll("[data-skill-custom-text]")) {
+            if (normalize(element.textContent || "") === normalizedTitle) return true;
+          }
+          return false;
+        }
+
+        function applyLanguage(nextLang) {
+          const resolved = normalizeLang(nextLang) || "en";
+          currentLang = resolved;
+          chinese = resolved === "zh";
+          document.documentElement.lang = chinese ? "zh-CN" : "en";
+          if (!document.body) return;
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            if (node.parentElement?.closest(skipSelector)) continue;
+            if (chinese) {
+              const source = originalTextNodes.has(node)
+                ? originalTextNodes.get(node)
+                : node.textContent;
+              const next = window.__usefulshelfText(source);
+              if (next !== source) {
+                if (!originalTextNodes.has(node)) originalTextNodes.set(node, source);
+                if (node.textContent !== next) node.textContent = next;
+              }
+            } else if (originalTextNodes.has(node)) {
+              const source = originalTextNodes.get(node);
+              if (node.textContent !== source) node.textContent = source;
+            }
+          }
+
+          for (const element of document.querySelectorAll(
+            "[aria-label],[placeholder],[title],[data-hint]",
+          )) {
+            if (element.closest("[data-skill-custom-text]")) continue;
+            let saved = originalAttrs.get(element);
+            for (const name of localizedAttrs) {
+              if (!element.hasAttribute(name)) continue;
+              if (chinese) {
+                const source =
+                  saved && Object.prototype.hasOwnProperty.call(saved, name)
+                    ? saved[name]
+                    : element.getAttribute(name);
+                const next = window.__usefulshelfText(source);
+                if (next !== source) {
+                  if (!saved) {
+                    saved = {};
+                    originalAttrs.set(element, saved);
+                  }
+                  if (!Object.prototype.hasOwnProperty.call(saved, name)) {
+                    saved[name] = source;
+                  }
+                  if (element.getAttribute(name) !== next) element.setAttribute(name, next);
+                }
+              } else if (saved && Object.prototype.hasOwnProperty.call(saved, name)) {
+                if (element.getAttribute(name) !== saved[name]) {
+                  element.setAttribute(name, saved[name]);
+                }
+              }
+            }
+          }
+
+          if (!isCustomDocumentTitle(originalDocumentTitle)) {
+            const targetTitle = chinese
+              ? window.__usefulshelfText(originalDocumentTitle)
+              : originalDocumentTitle;
+            if (document.title !== targetTitle) document.title = targetTitle;
+          }
+        }
+
+        window.__usefulshelfSetLang = (lang) => {
+          const resolved = normalizeLang(lang) || "en";
+          if (document.documentElement.dataset.skillLang !== resolved) {
+            document.documentElement.dataset.skillLang = resolved;
+          }
+          applyLanguage(resolved);
+        };
+
+        function boot() {
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+          if (chinese) applyLanguage("zh");
+
+          let langObserver;
+          if (typeof MutationObserver === "function") {
+            langObserver = new MutationObserver(() => {
+              const next =
+                normalizeLang(document.documentElement.dataset.skillLang) || resolveLang();
+              if (next !== currentLang) applyLanguage(next);
+            });
+            langObserver.observe(document.documentElement, {
+              attributes: true,
+              attributeFilter: ["data-skill-lang"],
+            });
+            window.addEventListener("pagehide", () => langObserver.disconnect(), { once: true });
+          }
+
+          if (parent === window) return;
+          // Freeze viewport-based demo heights before measuring, avoiding vh feedback
+          // when the parent grows the iframe. Intentional inner demo scrollers remain.
+          const initialHeight = Math.max(360, Math.min(760, innerHeight));
+          function fixRules(rules) {
+            for (const rule of rules) {
+              if (rule.cssRules) fixRules(rule.cssRules);
+              if (!rule.style) continue;
+              if (/v[hbs]/.test(rule.style.minHeight))
+                rule.style.setProperty("min-height", "0", "important");
+              if (/v[hbs]/.test(rule.style.height))
+                rule.style.setProperty("height", `${initialHeight}px`, "important");
+            }
+          }
+          for (const sheet of document.styleSheets) {
+            try {
+              fixRules(sheet.cssRules);
+            } catch {
+              /* Same-file styles are sufficient. */
+            }
+          }
+          for (const element of [document.documentElement, document.body]) {
+            element.style.setProperty("height", "auto", "important");
+            element.style.setProperty("min-height", "0", "important");
+          }
+          document.documentElement.style.overflowX = "clip";
+          let frame = 0,
+            lastHeight = 0;
+          const measure = () => {
+            frame = 0;
+            const height = Math.ceil(
+              Math.max(document.body.scrollHeight, document.body.getBoundingClientRect().height),
+            );
+            if (height > 0 && height <= 20000 && height !== lastHeight) {
+              lastHeight = height;
+              parent.postMessage({ type: "usefulshelf:resize", height }, "*");
+            }
+          };
+          const schedule = () => {
+            if (!frame) frame = requestAnimationFrame(measure);
+          };
+          const observer = new ResizeObserver(schedule);
+          observer.observe(document.body);
+          window.addEventListener("resize", schedule);
+          const onMessage = (event) => {
+            if (event.source === parent && event.data?.type === "usefulshelf:measure") {
+              // The first resize may precede parent hydration. A measurement request
+              // must acknowledge even an unchanged height, so that message is recovered.
+              lastHeight = 0;
+              schedule();
+            }
+          };
+          window.addEventListener("message", onMessage);
+          document.fonts?.ready.then(schedule);
+          window.addEventListener(
+            "pagehide",
+            () => {
+              observer.disconnect();
+              cancelAnimationFrame(frame);
+              window.removeEventListener("resize", schedule);
+              window.removeEventListener("message", onMessage);
+            },
+            { once: true },
+          );
+          schedule();
+        }
+        if (document.readyState === "loading")
+          document.addEventListener("DOMContentLoaded", boot, { once: true });
+        else boot();
+      })();
+    </script>
+    <!-- usefulshelf-runtime:end -->
+    <script>
+      (() => {
+        "use strict";
+        const config = window.__usefulshelfConfigure({{config}}),
+          resolvedLang =
+            new URLSearchParams(location.search).get("lang") ||
+            document.documentElement.dataset.skillLang ||
+            (document.documentElement.lang?.toLowerCase().startsWith("zh") ? "zh" : "en"),
+          en = resolvedLang !== "zh",
+          L = (zh, english) => (en ? english : zh);
+        document.documentElement.lang = en ? "en" : "zh-CN";
+        document
+          .querySelectorAll("[data-en]")
+          .forEach((e) => (e.textContent = e.dataset[en ? "en" : "zh"]));
+        if (en && !config.customTitle) {
+          document.querySelector("h1").textContent = "Good ideas deserve good paper.";
+          document.title = "Good ideas deserve good paper.";
+        }
+        if (en && !config.customSubtitle)
+          document.querySelector("#subtitle").textContent =
+            "Four visual worlds: a tactile card, connected signals, a human conversation, and a layered object. Make each one your own.";
+        const input = document.querySelector("#headline");
+        input.value = L("把想法带向远方", "IDEAS, TAKEN FURTHER");
+        input.setAttribute("aria-label", L("海报文字", "Poster headline"));
+        document
+          .querySelector("#preview-area")
+          .setAttribute("aria-label", L("海报预览", "Poster preview"));
+        document
+          .querySelector("#thumbs")
+          .setAttribute("aria-label", L("选择海报", "Choose a poster"));
+
+        let selected = 0,
+          palette = 0,
+          layout = 0;
+
+        // Each palette: [primaryInk, warmPaperTint, secondaryDeepInk, risoAccentWash]
+        const colors = [
+            [config.accent, "#f7eedb", "#26211d", "#e9b949"],
+            ["#365ca8", "#edf0f4", "#182542", "#e88a68"],
+            ["#3f6a4b", "#eef1e4", "#1d3123", "#d89f43"],
+          ],
+          names = [
+            ["透视实体卡", "Perspective card"],
+            ["数据与节点", "Signal network"],
+            ["人物与对话", "Human dialogue"],
+            ["分层静物", "Layered object"],
+          ],
+          esc = (s) =>
+            s.replace(
+              /[&<>"']/g,
+              (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c],
+            );
+
+        const metricCanvas = document.createElement("canvas"),
+          metrics = metricCanvas.getContext("2d");
+        const graphemes = (text) =>
+          typeof Intl.Segmenter === "function"
+            ? [...new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(text)].map(
+                (x) => x.segment,
+              )
+            : Array.from(text);
+
+        function fitHeadline(text, width, height, maxSize) {
+          const units = graphemes(text);
+          let result;
+          for (let size = maxSize; size >= 8; size--) {
+            metrics.font = `700 ${size}px Arial, sans-serif`;
+            const lines = [];
+            let line = "";
+            for (const unit of units) {
+              if (unit === "\n") {
+                lines.push(line);
+                line = "";
+                continue;
+              }
+              if (line && metrics.measureText(line + unit).width > width - 2) {
+                const space = line.lastIndexOf(" ");
+                if (space > 0) {
+                  lines.push(line.slice(0, space));
+                  line = line.slice(space + 1) + unit;
+                } else {
+                  lines.push(line);
+                  line = unit;
+                }
+              } else line += unit;
+            }
+            if (line || !lines.length) lines.push(line);
+            const lineHeight = size * 1.15;
+            result = { size, lineHeight, lines };
+            if (
+              lines.length * lineHeight <= height &&
+              lines.every((x) => metrics.measureText(x).width <= width - 2)
+            )
+              break;
+          }
+          return result;
+        }
+
+        function titleBlock(text, box, fill, maxSize) {
+          const fit = fitHeadline(text, box.w, box.h, maxSize);
+          return `<text data-headline="true" x="${box.x}" y="${box.y + fit.size}" fill="${fill}" font-family="Arial, sans-serif" font-size="${fit.size}" font-weight="700" letter-spacing="-0.3">${fit.lines.map((line, j) => `<tspan x="${box.x}" dy="${j ? fit.lineHeight : 0}">${esc(line)}</tspan>`).join("")}</text>`;
+        }
+
+        function posterScene(i, pal, id) {
+          const [a, paper, deep, wash] = pal;
+          const defs = `<defs>
+            <linearGradient id="${id}paper" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fdfbf4"/>
+              <stop offset="1" stop-color="${paper}"/>
+            </linearGradient>
+            <linearGradient id="${id}card" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset=".42" stop-color="#f2f4f0"/>
+              <stop offset=".78" stop-color="#dfe4de"/>
+              <stop offset="1" stop-color="#c3cbc6"/>
+            </linearGradient>
+            <linearGradient id="${id}metal" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#6b7470"/>
+              <stop offset=".25" stop-color="#eef3ef"/>
+              <stop offset=".52" stop-color="#9aa6a0"/>
+              <stop offset=".78" stop-color="#f7faf7"/>
+              <stop offset="1" stop-color="#67736e"/>
+            </linearGradient>
+            <linearGradient id="${id}gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#c79e54"/>
+              <stop offset=".35" stop-color="#f6e3aa"/>
+              <stop offset=".68" stop-color="#b48a42"/>
+              <stop offset="1" stop-color="#ecd493"/>
+            </linearGradient>
+            <linearGradient id="${id}night" x1="0" y1="0" x2="0.8" y2="1">
+              <stop offset="0" stop-color="#111916"/>
+              <stop offset=".55" stop-color="#0b110f"/>
+              <stop offset="1" stop-color="#15201b"/>
+            </linearGradient>
+            <linearGradient id="${id}mist" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#d4e0e2"/>
+              <stop offset=".55" stop-color="#eef3f1"/>
+              <stop offset="1" stop-color="#fbfcf9"/>
+            </linearGradient>
+            <linearGradient id="${id}portraitBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#8b968a"/>
+              <stop offset=".55" stop-color="#a8b1a4"/>
+              <stop offset="1" stop-color="#768176"/>
+            </linearGradient>
+            <linearGradient id="${id}skin" x1="0" y1="0" x2="1" y2=".5">
+              <stop offset="0" stop-color="#e3ded2"/>
+              <stop offset=".48" stop-color="#bdb9ad"/>
+              <stop offset="1" stop-color="#6e736a"/>
+            </linearGradient>
+            <linearGradient id="${id}fabric" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#6e786e"/>
+              <stop offset="1" stop-color="#222a25"/>
+            </linearGradient>
+            <linearGradient id="${id}glass" x1="0" y1="0" x2="1" y2="0.4">
+              <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+              <stop offset=".24" stop-color="#bfd7ce" stop-opacity=".68"/>
+              <stop offset=".66" stop-color="#f6fffb" stop-opacity=".92"/>
+              <stop offset="1" stop-color="#7d9c92" stop-opacity=".75"/>
+            </linearGradient>
+            <linearGradient id="${id}amber" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="${wash}" stop-opacity=".55"/>
+              <stop offset="1" stop-color="${a}" stop-opacity=".78"/>
+            </linearGradient>
+            <pattern id="${id}dots" width="8" height="8" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1.05" fill="${a}" opacity=".17"/>
+            </pattern>
+            <pattern id="${id}halftone" width="6" height="6" patternUnits="userSpaceOnUse">
+              <circle cx="3" cy="3" r="0.9" fill="#ffffff" opacity=".16"/>
+            </pattern>
+            <pattern id="${id}ribs" width="6" height="6" patternUnits="userSpaceOnUse">
+              <path d="M0 0H6" stroke="#7d8c84" stroke-width="0.6" opacity=".2"/>
+            </pattern>
+            <filter id="${id}shadow" x="-.3" y="-.3" width="1.6" height="1.6">
+              <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#1c2a24" flood-opacity=".2"/>
+            </filter>
+          </defs>`;
+
+          if (i === 0) {
+            return (
+              defs +
+              `<rect width="400" height="520" fill="url(#${id}paper)"/>
+              <circle cx="322" cy="128" r="118" fill="${wash}" opacity=".28"/>
+              <rect x="24" y="48" width="352" height="304" fill="url(#${id}dots)" opacity=".65"/>
+              <path d="M24 48H376M24 352H376M200 48V352" stroke="${deep}" stroke-width=".6" opacity=".16"/>
+              <path d="M24 44V52M20 48H28M376 44V52M372 48H380" stroke="${a}" stroke-width="1"/>
+              <text x="24" y="34" font-family="monospace" font-size="8.5" font-weight="700" fill="${deep}" letter-spacing="1.8">FORM / EVERYDAY EDITION</text>
+              <text x="376" y="34" text-anchor="end" font-family="monospace" font-size="8.5" font-weight="700" fill="${a}">01 — 04</text>
+              <g filter="url(#${id}shadow)" transform="translate(24 224) rotate(-23) skewX(11)">
+                <rect x="0" y="0" width="346" height="190" rx="16" fill="url(#${id}card)" stroke="#aeb9b1" stroke-width="1.2"/>
+                <rect x="6" y="6" width="334" height="178" rx="11" fill="url(#${id}ribs)" stroke="#ffffff" stroke-width="1"/>
+                <path d="M18 148Q120 112 224 148T330 132" fill="none" stroke="${a}" stroke-width=".9" opacity=".32"/>
+                <path d="M18 158Q120 122 224 158T330 142" fill="none" stroke="${a}" stroke-width=".7" opacity=".2"/>
+                <text x="26" y="54" font-family="Arial,sans-serif" font-weight="700" font-size="25" fill="${deep}" letter-spacing="2.8">MOMENT</text>
+                <text x="28" y="74" font-family="monospace" font-size="7.5" fill="#5e6b63" letter-spacing="2.2">SMALL PRESS PASS / NO. 0001</text>
+                <rect x="28" y="108" width="54" height="40" rx="7" fill="url(#${id}gold)" stroke="#9a7a3e" stroke-width=".9"/>
+                <path d="M46 108V148M64 108V148M28 122H82M28 134H82" stroke="#fff8e0" stroke-width=".85"/>
+                <circle cx="286" cy="140" r="17" fill="${a}" opacity=".86"/>
+                <circle cx="305" cy="140" r="17" fill="${wash}" opacity=".78"/>
+                <circle cx="286" cy="140" r="17" fill="none" stroke="#ffffff" stroke-width=".9" opacity=".7"/>
+              </g>
+              <rect x="24" y="362" width="34" height="4" fill="${a}"/>
+              <text x="24" y="498" font-family="monospace" font-size="7.5" fill="${deep}" opacity=".72" letter-spacing="1.4">RISOGRAPH EDITION · A SMALL PASS TO BIG POSSIBILITIES</text>
+              <circle cx="370" cy="494" r="5" fill="${a}"/>`
+            );
+          }
+
+          if (i === 1) {
+            const nodes = [
+              [42, 188, "Observation"],
+              [100, 240, "Conversation"],
+              [154, 286, "Experiment"],
+              [206, 332, "Understanding"],
+            ];
+            return (
+              defs +
+              `<rect width="400" height="520" fill="url(#${id}night)"/>
+              <circle cx="364" cy="352" r="185" fill="none" stroke="${a}" stroke-width=".8" opacity=".2"/>
+              <circle cx="364" cy="352" r="126" fill="none" stroke="#a6c2b0" stroke-width=".7" stroke-dasharray="3 5" opacity=".24"/>
+              <circle cx="364" cy="352" r="68" fill="none" stroke="#a6c2b0" stroke-width=".7" opacity=".28"/>
+              <path d="M24 44H376M24 156H376M24 44V496M376 44V496" fill="none" stroke="#7d9685" stroke-dasharray="2 5" opacity=".32"/>
+              <text x="24" y="32" fill="#a9beaf" font-family="monospace" font-size="8" font-weight="700" letter-spacing="2">INPUT / PATTERNS / OUTCOME</text>
+              <text x="376" y="32" text-anchor="end" fill="${a}" font-family="monospace" font-size="8" font-weight="700">SYS.02</text>
+              <g font-family="Arial,sans-serif" font-size="10.5" fill="#e6efe8">${nodes
+                .map(
+                  ([x, y, label], n) =>
+                    `<path d="M${x} ${y}V${392 + n * 24}L246 476L376 346" fill="none" stroke="#97b29e" stroke-dasharray="2 4" opacity=".52"/>
+                    <path d="M${x} ${392 + n * 24}L246 476L${x} 520Z" fill="${n % 2 === 0 ? a : "#9fc2ad"}" opacity="${0.14 + n * 0.065}"/>
+                    <circle cx="${x}" cy="${y}" r="8" fill="${a}" opacity=".26"/>
+                    <circle cx="${x}" cy="${y}" r="3" fill="#ffffff"/>
+                    <text x="${x + 12}" y="${y + 4}" font-weight="600">${label}</text>`,
+                )
+                .join("")}</g>
+              <path d="M196 520L376 340V520Z" fill="#f3f5ec"/>
+              <path d="M196 520L376 340V520Z" fill="url(#${id}dots)" opacity=".45"/>
+              <path d="M214 502L376 340" stroke="${a}" stroke-width="3"/>
+              <circle cx="376" cy="340" r="8" fill="${a}" opacity=".35"/>
+              <circle cx="376" cy="340" r="3.8" fill="#ffffff"/>
+              <text x="360" y="486" text-anchor="end" fill="${deep}" font-family="monospace" font-size="8.5" font-weight="700" letter-spacing="1.8">A CLEARER WAY</text>`
+            );
+          }
+
+          if (i === 2) {
+            return (
+              defs +
+              `<rect width="400" height="520" fill="url(#${id}paper)"/>
+              <rect x="14" y="14" width="372" height="362" rx="4" fill="url(#${id}portraitBg)"/>
+              <rect x="14" y="14" width="372" height="362" rx="4" fill="url(#${id}halftone)"/>
+              <circle cx="152" cy="112" r="96" fill="${wash}" opacity=".28"/>
+              <path d="M14 246L386 106V376H14Z" fill="#1b241e" opacity=".16"/>
+              <path d="M98 376Q128 322 216 308L292 296Q364 296 386 326V376Z" fill="url(#${id}fabric)"/>
+              <path d="M168 376L218 308L252 376Z" fill="#f6f3ea" opacity=".18"/>
+              <path d="M232 302L242 232L310 236L320 310Q276 342 232 302Z" fill="url(#${id}skin)"/>
+              <path d="M220 98Q234 46 298 60Q358 76 348 156L336 234Q322 278 284 282Q248 278 226 242L212 194Q196 184 205 162L217 144Z" fill="url(#${id}skin)"/>
+              <path d="M206 156Q176 104 210 60Q248 14 306 36Q368 36 376 98Q384 142 346 184L350 120Q308 134 276 92Q244 134 214 138Z" fill="#232b26"/>
+              <path d="M218 84Q254 38 308 58M236 70Q276 52 324 78" fill="none" stroke="#809184" stroke-width="1.8" opacity=".55"/>
+              <path d="M238 160Q252 151 268 158M298 156Q312 149 325 159" fill="none" stroke="#3c443d" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M246 165Q254 161 262 164M304 164Q311 160 319 164" fill="none" stroke="#222c25" stroke-width="2" stroke-linecap="round"/>
+              <path d="M280 162L270 201Q280 207 291 200" fill="none" stroke="#6f7769" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M259 228Q279 239 305 221" fill="none" stroke="#485146" stroke-width="2.8" stroke-linecap="round"/>
+              <g filter="url(#${id}shadow)">
+                <rect x="26" y="122" width="194" height="84" rx="12" fill="#fcfaf2" fill-opacity=".9" stroke="#ffffff" stroke-width="1.2"/>
+                <rect x="38" y="136" width="22" height="3" rx="1.5" fill="${a}"/>
+                <text x="38" y="156" fill="${deep}" font-family="Arial,sans-serif" font-weight="600" font-size="9.5">${L("让下一步，变得简单一点。", "Make the next step feel simpler.")}</text>
+                <circle cx="44" cy="184" r="8" fill="${a}" opacity=".16"/>
+                <path d="M40 184H48M44 180V188" stroke="${a}" stroke-width="1.4" stroke-linecap="round"/>
+                <circle cx="70" cy="184" r="7" fill="none" stroke="${deep}" stroke-opacity=".5"/>
+                <path d="M65 184H75M70 179V189" stroke="${deep}" stroke-opacity=".5" stroke-width=".9"/>
+              </g>
+              <text x="26" y="360" font-size="7.5" font-family="monospace" font-weight="700" fill="#f7f9f2" letter-spacing="1.6">BETTER QUESTIONS / HUMAN ANSWERS</text>
+              <rect x="24" y="392" width="28" height="4" fill="${a}"/>
+              <text x="376" y="397" text-anchor="end" font-family="monospace" font-size="7.5" fill="${deep}" opacity=".65">ISSUE 03</text>`
+            );
+          }
+
+          return (
+            defs +
+            `<rect width="400" height="520" fill="url(#${id}mist)"/>
+            <rect x="24" y="132" width="352" height="360" fill="url(#${id}dots)" opacity=".45"/>
+            <text x="24" y="32" fill="${deep}" font-family="monospace" font-size="8" font-weight="700" letter-spacing="2">STILL / OBJECT STUDY 004</text>
+            <text x="376" y="32" text-anchor="end" fill="${a}" font-family="monospace" font-size="8" font-weight="700">30 mL</text>
+            <g filter="url(#${id}shadow)">
+              <path d="M116 184L225 130L338 178L222 240Z" fill="#fbfcf9"/>
+              <path d="M116 184L222 240V268L116 212Z" fill="#c5d3d0"/>
+              <path d="M222 240L338 178V208L222 268Z" fill="#dce5e2"/>
+              <path d="M136 183L225 142L314 178L222 224Z" fill="none" stroke="${a}" stroke-opacity=".45" stroke-width=".9"/>
+              <text x="178" y="166" transform="rotate(23 178 166)" font-family="Arial,sans-serif" font-weight="700" font-size="11.5" fill="${deep}" letter-spacing="3.2">STILL</text>
+            </g>
+            <g filter="url(#${id}shadow)">
+              <path d="M92 396L220 330L342 388L214 464Z" fill="#fbfcf9"/>
+              <path d="M92 396L214 464V496L92 428Z" fill="#c2d0cc"/>
+              <path d="M214 464L342 388V422L214 496Z" fill="#dde6e2"/>
+              <path d="M116 394L219 346L316 390L212 448Z" fill="#b4c8c0"/>
+              <path d="M132 392L219 355L294 391L212 433Z" fill="#d7e6de"/>
+            </g>
+            <g filter="url(#${id}shadow)" transform="translate(186 248) rotate(-7)">
+              <rect x="2" y="34" width="68" height="114" rx="16" fill="url(#${id}glass)" stroke="#7c988e" stroke-width="1.2"/>
+              <rect x="6" y="76" width="60" height="68" rx="12" fill="url(#${id}amber)"/>
+              <ellipse cx="36" cy="76" rx="30" ry="5" fill="#fff6df" opacity=".55"/>
+              <ellipse cx="36" cy="144" rx="28" ry="6" fill="#5e796e" opacity=".45"/>
+              <rect x="12" y="14" width="48" height="28" rx="5" fill="url(#${id}metal)" stroke="#889b92"/>
+              <path d="M18 18V38M24 18V38M30 18V38M36 18V38M42 18V38M48 18V38M54 18V38" stroke="#ffffff" stroke-opacity=".35" stroke-width="1"/>
+              <ellipse cx="36" cy="15" rx="24" ry="4.5" fill="#eef3f1"/>
+              <rect x="8" y="64" width="56" height="54" rx="3" fill="#fcfaf2" stroke="#d8ded4" stroke-width=".7"/>
+              <text x="14" y="82" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="${a}" letter-spacing="1.2">STILL</text>
+              <text x="14" y="96" font-family="monospace" font-size="5.4" fill="#4f6356">BOTANICAL SCENT</text>
+              <text x="14" y="107" font-family="monospace" font-size="5.4" fill="#4f6356">30 mL / EDITION 01</text>
+              <path d="M13 46V60M13 122V135" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".82"/>
+            </g>
+            <g stroke="${deep}" stroke-opacity=".42" fill="none" stroke-dasharray="2 3">
+              <path d="M24 218H126M24 308H176M24 412H100"/>
+            </g>
+            <g fill="${deep}" font-family="monospace" font-size="7" font-weight="700">
+              <text x="24" y="211">01 / OPEN</text>
+              <text x="24" y="301">02 / PAUSE</text>
+              <text x="24" y="405">03 / KEEP</text>
+            </g>`
+          );
+        }
+
+        function svg(i, thumb = false) {
+          const pal = colors[palette],
+            a = pal[0],
+            deep = pal[2],
+            id = "print" + i + (thumb ? "thumb" : "main"),
+            text = input.value.trim() || L("留一点想象", "LEAVE ROOM FOR POSSIBILITY");
+          const boxes = [
+              { x: 24, y: 374, w: 352, h: 100 },
+              { x: 29, y: 58, w: 340, h: 86 },
+              { x: 24, y: 408, w: 352, h: 78 },
+              { x: 24, y: 50, w: 352, h: 74 },
+            ],
+            inks = [a, "#f2f6ef", deep, deep],
+            max = [layout ? 52 : 42, layout ? 40 : 30, layout ? 37 : 27, layout ? 36 : 27];
+          return `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="520" viewBox="0 0 400 520" role="img" aria-label="${esc(names[i][en ? 1 : 0])}" data-system="${["perspective-card", "data-nodes", "human-dialogue", "layered-product"][i]}">${posterScene(i, pal, id)}${titleBlock(text, boxes[i], inks[i], max[i])}</svg>`;
+        }
+
+        function render() {
+          document.querySelector("#poster").innerHTML = svg(selected);
+          document.querySelectorAll("#thumbs button").forEach((b, i) => {
+            b.innerHTML = svg(i, true) + "<span>0" + (i + 1) + "</span>";
+            b.setAttribute("aria-pressed", String(i === selected));
+          });
+        }
+
+        names.forEach((n, i) => {
+          const b = document.createElement("button");
+          b.setAttribute("aria-label", n[en ? 1 : 0]);
+          b.addEventListener("click", () => {
+            selected = i;
+            render();
+            document.querySelector("#status").textContent =
+              L("正在编辑：", "Editing: ") + n[en ? 1 : 0];
+          });
+          document.querySelector("#thumbs").append(b);
+        });
+
+        input.addEventListener("input", render);
+        document.querySelectorAll("[data-palette]").forEach((b) =>
+          b.addEventListener("click", () => {
+            palette = Number(b.dataset.palette);
+            document
+              .querySelectorAll("[data-palette]")
+              .forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+            render();
+            document.querySelector("#status").textContent = L(
+              "新油墨已印上画面。",
+              "Fresh ink, freshly printed.",
+            );
+          }),
+        );
+        document.querySelectorAll("[data-layout]").forEach((b) =>
+          b.addEventListener("click", () => {
+            layout = Number(b.dataset.layout);
+            document
+              .querySelectorAll("[data-layout]")
+              .forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+            render();
+          }),
+        );
+        document.querySelector("#download").addEventListener("click", () => {
+          const blob = new Blob([svg(selected)], { type: "image/svg+xml" }),
+            url = URL.createObjectURL(blob),
+            a = document.createElement("a");
+          a.href = url;
+          a.download = "small-press-" + (selected + 1) + ".svg";
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          document.querySelector("#status").textContent = L(
+            "SVG 已准备好，保留了你的文字与配色。",
+            "SVG ready with your words and chosen ink.",
+          );
+        });
+        render();
+      })();
+    </script>
+  </body>
+</html>

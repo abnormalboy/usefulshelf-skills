@@ -1,0 +1,1421 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title data-skill-field="title">{{title}}</title>
+    <style>
+      :root {
+        --accent: {{accent}};
+        --bg: #070b14;
+        --chassis: rgba(14, 22, 38, 0.88);
+        --ink: #eef4fc;
+        --muted: #9eb0cb;
+        --line: rgba(164, 198, 245, 0.14);
+        --line-strong: rgba(164, 198, 245, 0.26);
+        font-family:
+          "SF Pro Display",
+          Inter,
+          -apple-system,
+          BlinkMacSystemFont,
+          "PingFang SC",
+          "Hiragino Sans GB",
+          "Noto Sans SC",
+          system-ui,
+          sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        color-scheme: dark;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background-color: var(--bg);
+        background-image:
+          radial-gradient(ellipse 66% 52% at 38% 36%, rgba(62, 122, 212, 0.16), transparent 68%),
+          radial-gradient(ellipse 46% 42% at 86% 82%, rgba(181, 216, 255, 0.08), transparent 72%);
+        color: var(--ink);
+      }
+      button,
+      input {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      canvas:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+      main {
+        max-width: 1120px;
+        margin: auto;
+        padding: 12px 28px 14px;
+      }
+      .eyebrow {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        font:
+          500 0.7rem/1 ui-monospace,
+          "SF Mono",
+          Menlo,
+          monospace;
+        letter-spacing: 0.12em;
+        color: #9db2cf;
+        padding-bottom: 9px;
+        border-bottom: 1px solid var(--line);
+      }
+      .hero-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 24px;
+        margin: 10px 0 12px;
+      }
+      h1 {
+        font-size: clamp(1.75rem, 3vw, 2.45rem);
+        font-weight: 600;
+        letter-spacing: -0.04em;
+        line-height: 1.08;
+        margin: 0;
+        overflow-wrap: anywhere;
+        color: #f6faff;
+        text-wrap: balance;
+      }
+      :lang(zh) h1 {
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+      }
+      .intro {
+        font-size: 0.85rem;
+        color: var(--muted);
+        line-height: 1.5;
+        max-width: 44ch;
+        margin: 0;
+        text-wrap: pretty;
+      }
+      .lab {
+        display: grid;
+        grid-template-columns: minmax(0, 710px) 288px;
+        justify-content: center;
+        gap: 18px;
+        align-items: stretch;
+      }
+      .board-wrap {
+        min-width: 0;
+        border: 1px solid var(--line-strong);
+        border-radius: 18px;
+        overflow: hidden;
+        background: #040812;
+        box-shadow:
+          0 26px 56px rgba(0, 0, 0, 0.58),
+          inset 0 1px 0 rgba(210, 232, 255, 0.14);
+        display: flex;
+        flex-direction: column;
+      }
+      .board-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 16px;
+        font:
+          500 0.7rem/1 ui-monospace,
+          "SF Mono",
+          Menlo,
+          monospace;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.1em;
+        color: #a4b8d4;
+        background: rgba(12, 21, 36, 0.9);
+        border-bottom: 1px solid var(--line);
+      }
+      #mode {
+        color: var(--accent);
+      }
+      canvas {
+        width: 100%;
+        display: block;
+        aspect-ratio: 640 / 460;
+        touch-action: pan-y;
+        cursor: crosshair;
+        user-select: none;
+      }
+      .board-foot {
+        padding: 10px 16px;
+        font:
+          500 0.7rem/1 ui-monospace,
+          "SF Mono",
+          Menlo,
+          monospace;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.08em;
+        color: #9eb3cf;
+        background: rgba(10, 18, 31, 0.9);
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      #last {
+        color: #dce9fc;
+      }
+      .controls {
+        background: var(--chassis);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 16px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-shadow:
+          0 18px 40px rgba(0, 0, 0, 0.42),
+          inset 0 1px 0 rgba(210, 232, 255, 0.09);
+      }
+      .section-title {
+        font:
+          600 0.68rem/1.2 ui-monospace,
+          "SF Mono",
+          Menlo,
+          monospace;
+        letter-spacing: 0.12em;
+        color: #9eb4d2;
+        margin: 0 0 10px;
+      }
+      .range-label {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: #cedbf0;
+        margin: 0 0 6px;
+        gap: 12px;
+      }
+      .range-label output {
+        font:
+          600 0.78rem/1 ui-monospace,
+          "SF Mono",
+          Menlo,
+          monospace;
+        font-variant-numeric: tabular-nums;
+        color: var(--accent);
+      }
+      input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(164, 198, 245, 0.16);
+        accent-color: var(--accent);
+        margin: 4px 0 12px;
+        cursor: pointer;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #f5faff;
+        border: 3px solid var(--accent);
+        box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 65%, transparent);
+      }
+      input[type="range"]::-moz-range-thumb {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #f5faff;
+        border: 3px solid var(--accent);
+        box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 65%, transparent);
+      }
+      .buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+      }
+      button {
+        border: 1px solid rgba(164, 198, 245, 0.22);
+        background: rgba(25, 38, 60, 0.85);
+        color: #dce8fa;
+        border-radius: 10px;
+        padding: 8px 9px;
+        min-height: 36px;
+        font-size: 0.78rem;
+        font-weight: 500;
+        transition:
+          background-color 0.18s ease,
+          border-color 0.18s ease,
+          box-shadow 0.18s ease;
+      }
+      @media (hover: hover) {
+        button:hover:not(.primary):not(:disabled) {
+          background: rgba(41, 61, 94, 0.95);
+          border-color: rgba(181, 216, 255, 0.45);
+          color: #ffffff;
+        }
+      }
+      .primary {
+        background: var(--accent);
+        color: #081526;
+        border-color: var(--accent);
+        font-weight: 600;
+        min-height: 40px;
+        box-shadow:
+          0 0 22px color-mix(in srgb, var(--accent) 42%, transparent),
+          inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      }
+      @media (hover: hover) {
+        .primary:hover {
+          filter: brightness(1.07);
+        }
+      }
+      .wide {
+        grid-column: 1 / -1;
+        width: 100%;
+      }
+      .separator {
+        border: 0;
+        border-top: 1px solid var(--line);
+        margin: 12px 0;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin: 0 0 10px;
+      }
+      .metric {
+        padding: 9px 11px;
+        border-radius: 10px;
+        background: rgba(6, 12, 22, 0.65);
+        border: 1px solid rgba(164, 198, 245, 0.12);
+      }
+      .metric strong {
+        font-size: 1.45rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: #f4f9ff;
+        line-height: 1.1;
+      }
+      .metric span {
+        display: block;
+        margin-top: 3px;
+        font:
+          500 0.65rem/1 ui-monospace,
+          "SF Mono",
+          Menlo,
+          monospace;
+        color: #9cb2cf;
+        letter-spacing: 0.08em;
+      }
+      .histogram {
+        height: 82px;
+        padding: 8px 6px 6px;
+        border-radius: 10px;
+        background: rgba(5, 10, 19, 0.72);
+        border: 1px solid rgba(164, 198, 245, 0.12);
+        display: grid;
+        grid-template-columns: repeat(9, 1fr);
+        gap: 4px;
+        align-items: end;
+      }
+      .bin {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-direction: column;
+        gap: 3px;
+        font:
+          500 0.64rem/1 ui-monospace,
+          "SF Mono",
+          Menlo,
+          monospace;
+        font-variant-numeric: tabular-nums;
+        color: #9eb3cf;
+      }
+      .bar {
+        width: 100%;
+        height: 2px;
+        min-height: 2px;
+        background: linear-gradient(
+          180deg,
+          #ffffff 0%,
+          var(--accent) 45%,
+          rgba(62, 122, 212, 0.85) 100%
+        );
+        opacity: 0.88;
+        border-radius: 3px 3px 0 0;
+        box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 45%, transparent);
+      }
+      .bin em {
+        font-style: normal;
+        color: #d6e4f7;
+        font-size: 0.66rem;
+      }
+      .small-note {
+        font-size: 0.72rem;
+        line-height: 1.45;
+        color: #9bb0cb;
+        margin: 8px 0 9px;
+      }
+      .status {
+        font-size: 0.76rem;
+        line-height: 1.5;
+        color: #c2d5ef;
+        min-height: 30px;
+        margin: 10px 0 0;
+      }
+      footer {
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font:
+          400 0.68rem/1.5 ui-monospace,
+          "SF Mono",
+          Menlo,
+          monospace;
+        color: #9ab0cc;
+      }
+      button:disabled {
+        opacity: 0.38;
+        cursor: default;
+      }
+      @media (max-width: 860px) {
+        main {
+          padding: 18px 18px 20px;
+        }
+        .hero-head {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 8px;
+        }
+        .lab {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+        .controls {
+          gap: 14px;
+        }
+        .eyebrow span:last-child {
+          display: none;
+        }
+        .board-head,
+        .board-foot {
+          font-size: 0.64rem;
+          padding: 9px 12px;
+        }
+        footer {
+          flex-direction: column;
+          gap: 4px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="eyebrow">
+        <span>PHYSICS OF PLAY / EXPERIMENT 03</span>
+        <span>LIGHT HAS A PLAYFUL SIDE</span>
+      </div>
+      <div class="hero-head">
+        <h1 data-skill-field="title">{{title}}</h1>
+        <p class="intro" data-skill-field="subtitle">{{subtitle}}</p>
+      </div>
+      <div class="lab">
+        <section class="board-wrap" aria-label="Luminous pegboard">
+          <div class="board-head">
+            <span>LIGHT FIELD / 640 × 460</span>
+            <span id="mode">LIVE</span>
+          </div>
+          <canvas
+            id="board"
+            width="1280"
+            height="920"
+            tabindex="0"
+            aria-label="Pegboard simulation. Click to release a ball at that position, or press Space to release at the launch position."
+          >
+            A glowing ball simulation. Use the Release ball button and read the landing distribution
+            below.
+          </canvas>
+          <div class="board-foot">
+            <span>CLICK TO DROP · SPACE TO REPEAT</span>
+            <span id="last">LAST LANDING —</span>
+          </div>
+        </section>
+        <section class="controls" aria-label="Experiment controls">
+          <div>
+            <p class="section-title">MAKE A SMALL CHANGE</p>
+            <label class="range-label" for="launch">
+              Launch position
+              <output id="launchValue">50%</output>
+            </label>
+            <input id="launch" type="range" min="8" max="92" value="50" />
+            <label class="range-label" for="bounce">
+              Bounciness
+              <output id="bounceValue">62%</output>
+            </label>
+            <input id="bounce" type="range" min="25" max="85" value="62" />
+            <div class="buttons">
+              <button class="primary wide" id="drop">Release a ball ↓</button>
+              <button id="burst">Release five</button>
+              <button id="pause" aria-pressed="false">Pause</button>
+              <button id="step">Advance 1s</button>
+              <button id="clear">Start over</button>
+            </div>
+          </div>
+          <hr class="separator" />
+          <div>
+            <p class="section-title">WHERE CURIOSITY LANDS</p>
+            <div class="metrics">
+              <div class="metric">
+                <strong id="landed">0</strong>
+                <span>LANDED</span>
+              </div>
+              <div class="metric">
+                <strong id="collisions">0</strong>
+                <span>COLLISIONS</span>
+              </div>
+            </div>
+            <div class="histogram" id="histogram" aria-label="Landing distribution"></div>
+            <p class="small-note">
+              Each column counts real landings.
+              <br />
+              One path, many possibilities.
+            </p>
+            <button id="path" class="wide" aria-pressed="true">Last path: on</button>
+          </div>
+          <p class="status" id="status" role="status">
+            Release a ball. Change the launch point. Follow the light.
+          </p>
+        </section>
+      </div>
+      <footer>
+        <span>CIRCLE COLLISIONS · FIXED TIME STEP · MOVING SHADOWS</span>
+        <span>A PLAYFUL PHYSICS EXPERIMENT</span>
+      </footer>
+    </main>
+    <!-- usefulshelf-runtime:start -->
+    <script>
+      // Inlined into each downloadable template: no sibling runtime is required.
+      (() => {
+        "use strict";
+        const dictionary = {
+          "A PLAYFUL PHYSICS EXPERIMENT": "一场轻盈的物理实验",
+          "A clean board. Your next experiment starts here.": "画布已清空，下一次实验从这里开始。",
+          "A glowing ball simulation. Use the Release ball button and read the landing distribution below.":
+            "发光弹珠模拟。点击放下球按钮，并在下方查看落点分布。",
+          Add: "添加",
+          "Advance 1s": "前进一秒",
+          "Advanced one second. Step again to inspect the next part of the journey.":
+            "已前进一秒，再走一步看看接下来的路线。",
+          "Ball ready. Use Advance 1s or Resume to follow its journey.":
+            "球已准备好，可用前进一秒或继续观察路线。",
+          "Ball released. Watch its shadow move across the pegs.":
+            "球已放下，观察阴影如何经过钉点。",
+          Bounciness: "弹性",
+          "CIRCLE COLLISIONS · FIXED TIME STEP · MOVING SHADOWS":
+            "圆形碰撞 · 固定时间步长 · 流动光影",
+          "CLICK TO DROP · SPACE TO REPEAT": "点击放下 · 空格再来一次",
+          COLLISIONS: "碰撞",
+          Column: "列",
+          "Each column counts real landings.": "每一列记录真实落点次数。",
+          "Experiment controls": "实验控件",
+          "IN FLIGHT": "颗球飞行中",
+          LANDED: "已落下",
+          "LAST LANDING": "上次落点",
+          "LAST LANDING —": "上次落点 —",
+          "LIGHT FIELD / 640 × 460": "光场 / 640 × 460",
+          "LIGHT HAS A PLAYFUL SIDE": "光也有好玩的一面",
+          LIVE: "运行中",
+          "LIVE ·": "运行中 ·",
+          "Landed in column": "落在第",
+          "Landing distribution": "落点分布",
+          "Last path: off": "上次轨迹：隐藏",
+          "Last path: on": "上次轨迹：显示",
+          "Launch position": "发射位置",
+          "Let curiosity fall.": "让好奇心，落在光里。",
+          List: "列表",
+          "Luminous pegboard": "发光弹珠板",
+          "MAKE A SMALL CHANGE": "试着改一点",
+          "Motion is paused for your preference. Use Advance 1s to explore without animation.":
+            "已按减少动态效果偏好暂停，可用单秒步进进行探索。",
+          "Motion paused for your preference. Advance 1s to inspect a static step.":
+            "已按减少动态效果偏好暂停，可前进一秒查看静态结果。",
+          "One path, many possibilities.": "一条路线，许多可能。",
+          "One small nudge. A different journey. Explore light, chance and collisions.":
+            "轻轻一放，走出不同的路线，观察光影与碰撞。",
+          "PAUSED · STEP TO EXPLORE": "已暂停 · 单步探索",
+          "PHYSICS OF PLAY / EXPERIMENT 03": "趣味物理 / 实验 03",
+          Pause: "暂停",
+          "Paused. Inspect the light or advance one second at a time.":
+            "已暂停，可以观察光影，或逐秒前进。",
+          "Pegboard simulation. Click to release a ball at that position, or press Space to release at the launch position.":
+            "弹珠板模拟。点击任意位置放球，或按空格键从发射位置放球。",
+          "Release a ball ↓": "放下一颗球 ↓",
+          "Release a ball. Change the launch point. Follow the light.":
+            "放下一颗球，换个起点，跟着光走。",
+          "Release five": "放下五颗",
+          Resume: "继续",
+          "Start over": "重新开始",
+          "The board is full. Wait for a few landings or start over.":
+            "画布上的球已满，请等球落下，或重新开始。",
+          "The experiment is running.": "实验正在运行。",
+          "Try a different launch position.": "换个发射位置试试。",
+          "WHERE CURIOSITY LANDS": "让好奇心在这里落下",
+          landings: "次落点",
+          name: "名称",
+          star: "星星",
+        };
+        const normalize = (value) => value.replace(/\s+/g, " ").trim();
+        const normalizeLang = (value) => {
+          if (!value) return "";
+          const lower = String(value).trim().toLowerCase();
+          if (lower === "zh" || lower.startsWith("zh-")) return "zh";
+          if (lower === "en" || lower.startsWith("en-")) return "en";
+          return "";
+        };
+        const readQueryLang = () => {
+          try {
+            return normalizeLang(new URLSearchParams(location.search).get("lang"));
+          } catch {
+            return "";
+          }
+        };
+        const resolveLang = () =>
+          readQueryLang() ||
+          normalizeLang(document.documentElement.dataset.skillLang) ||
+          (normalizeLang(document.documentElement.lang) === "zh" ? "zh" : "en");
+
+        let currentLang = resolveLang();
+        let chinese = currentLang === "zh";
+        document.documentElement.lang = chinese ? "zh-CN" : "en";
+
+        const actionZh = { receive: "收款", send: "发送", swap: "兑换" };
+        const flavorZh = {
+          vanilla: "香草",
+          berry: "莓果",
+          matcha: "抹茶",
+          cocoa: "可可",
+          citrus: "柑橘",
+          peach: "蜜桃",
+        };
+        const localizedAttrs = ["aria-label", "placeholder", "title", "data-hint"];
+        const skipSelector =
+          "script,style,pre,code,textarea,[contenteditable],[data-skill-custom-text]";
+        const originalTextNodes = new WeakMap();
+        const originalAttrs = new WeakMap();
+        let originalDocumentTitle = null;
+
+        window.__usefulshelfConfigure = (config) => {
+          const accent = document.documentElement.dataset.skillAccent;
+          return /^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(accent || "")
+            ? { ...config, accent }
+            : config;
+        };
+
+        window.__usefulshelfText = (value) => {
+          if (!chinese || typeof value !== "string") return value;
+          const normalized = normalize(value);
+          if (!normalized) return value;
+          const exact = dictionary[normalized];
+          if (exact !== undefined) return exact;
+          return value
+            .replace(/What is ([^?]+)\?/g, "什么是 $1？")
+            .replace(/(\d+) of 4 memories discovered/g, "已发现 $1 / 4 段回忆")
+            .replace(/PLAYING\s+(\d+)\s*\/\s*(\d+)/g, "正在播放 $1 / $2")
+            .replace(
+              /^(Vanilla|Berry|Matcha|Cocoa|Citrus|Peach)\s*·\s*(\d+)\s+bites?\s+to happiness$/i,
+              (_, flavor, count) =>
+                `${flavorZh[flavor.toLowerCase()] || flavor} · 还有 ${count} 口小快乐`,
+            )
+            .replace(/(\d+)\s+bites?\s+to happiness/g, "还有 $1 口小快乐")
+            .replace(/All gone!\s*(\d+)\s+cookies?\s+enjoyed\./g, "吃完啦！已享用 $1 枚饼干。")
+            .replace(
+              /\bPreview\s+(Receive|Send|Swap)\b/gi,
+              (_, action) => `预览${actionZh[action.toLowerCase()] || action}`,
+            )
+            .replace(
+              /^(Receive|Send|Swap)\s+preview:\s*(\$[\d.,]+)\s*·\s*no transaction sent$/i,
+              (_, action, amount) =>
+                `${actionZh[action.toLowerCase()] || action}预览：${amount} · 未发送真实交易`,
+            )
+            .replace(/(\d+)\s*\/\s*12\s+STICKERS/g, "$1 / 12 张贴纸")
+            .replace(/(\d+)\s+stickers? on your sheet\./g, "画布上有 $1 张贴纸。")
+            .replace(
+              /Landed in column (\d+)\.\s*Try a different launch position\./g,
+              "落在第 $1 列。换个发射位置试试。",
+            )
+            .replace(/Landed in column (\d+)\./g, "落在第 $1 列。")
+            .replace(/Try a different launch position\./g, "换个发射位置试试。")
+            .replace(/Selected sticker rotated to\s*(-?\d+)\s*degrees\./g, "所选贴纸旋转至 $1 度。")
+            .replace(/Selected sticker rotated to/g, "所选贴纸旋转至")
+            .replace(/collection opened\. Pick a shape to add\./g, "集合已展开，选一个图形加入。")
+            .replace(/added to your journal\./g, "已加入咖啡记录。")
+            .replace(/(\d+)\s+wish(?:es)?\s+added to your sky\./g, "$1 个愿望已加入夜空。")
+            .replace(/added to your sky\./g, "已加入夜空。")
+            .replace(/(\d+)\s+little clouds?\s+drifting by\./g, "$1 朵小云正轻轻飘过。")
+            .replace(/(\d+)\s+little clouds?/g, "$1 朵小云")
+            .replace(/drifting by\./g, "正轻轻飘过。")
+            .replace(
+              /Files stay on this device\. Maximum (\d+) MB\./g,
+              "文件留在此设备，最大 $1 MB。",
+            )
+            .replace(
+              /Packed ([\d,]+) bytes\. CRC32 ([0-9a-f]+)\. Download contains the complete file, ready to decode\./gi,
+              "已打包 $1 字节。CRC32 $2。下载文件包含完整内容，可直接解码。",
+            )
+            .replace(/· no transaction sent/g, "· 未发送真实交易");
+        };
+
+        function isCustomDocumentTitle(sourceTitle) {
+          const titleEl = document.querySelector("title");
+          if (titleEl?.hasAttribute("data-skill-custom-text")) return true;
+          const normalizedTitle = normalize(sourceTitle || "");
+          if (!normalizedTitle) return false;
+          for (const element of document.querySelectorAll("[data-skill-custom-text]")) {
+            if (normalize(element.textContent || "") === normalizedTitle) return true;
+          }
+          return false;
+        }
+
+        function applyLanguage(nextLang) {
+          const resolved = normalizeLang(nextLang) || "en";
+          currentLang = resolved;
+          chinese = resolved === "zh";
+          document.documentElement.lang = chinese ? "zh-CN" : "en";
+          if (!document.body) return;
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            if (node.parentElement?.closest(skipSelector)) continue;
+            if (chinese) {
+              const source = originalTextNodes.has(node)
+                ? originalTextNodes.get(node)
+                : node.textContent;
+              const next = window.__usefulshelfText(source);
+              if (next !== source) {
+                if (!originalTextNodes.has(node)) originalTextNodes.set(node, source);
+                if (node.textContent !== next) node.textContent = next;
+              }
+            } else if (originalTextNodes.has(node)) {
+              const source = originalTextNodes.get(node);
+              if (node.textContent !== source) node.textContent = source;
+            }
+          }
+
+          for (const element of document.querySelectorAll(
+            "[aria-label],[placeholder],[title],[data-hint]",
+          )) {
+            if (element.closest("[data-skill-custom-text]")) continue;
+            let saved = originalAttrs.get(element);
+            for (const name of localizedAttrs) {
+              if (!element.hasAttribute(name)) continue;
+              if (chinese) {
+                const source =
+                  saved && Object.prototype.hasOwnProperty.call(saved, name)
+                    ? saved[name]
+                    : element.getAttribute(name);
+                const next = window.__usefulshelfText(source);
+                if (next !== source) {
+                  if (!saved) {
+                    saved = {};
+                    originalAttrs.set(element, saved);
+                  }
+                  if (!Object.prototype.hasOwnProperty.call(saved, name)) {
+                    saved[name] = source;
+                  }
+                  if (element.getAttribute(name) !== next) element.setAttribute(name, next);
+                }
+              } else if (saved && Object.prototype.hasOwnProperty.call(saved, name)) {
+                if (element.getAttribute(name) !== saved[name]) {
+                  element.setAttribute(name, saved[name]);
+                }
+              }
+            }
+          }
+
+          if (!isCustomDocumentTitle(originalDocumentTitle)) {
+            const targetTitle = chinese
+              ? window.__usefulshelfText(originalDocumentTitle)
+              : originalDocumentTitle;
+            if (document.title !== targetTitle) document.title = targetTitle;
+          }
+        }
+
+        window.__usefulshelfSetLang = (lang) => {
+          const resolved = normalizeLang(lang) || "en";
+          if (document.documentElement.dataset.skillLang !== resolved) {
+            document.documentElement.dataset.skillLang = resolved;
+          }
+          applyLanguage(resolved);
+        };
+
+        function boot() {
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+          if (chinese) applyLanguage("zh");
+
+          let langObserver;
+          if (typeof MutationObserver === "function") {
+            langObserver = new MutationObserver(() => {
+              const next =
+                normalizeLang(document.documentElement.dataset.skillLang) || resolveLang();
+              if (next !== currentLang) applyLanguage(next);
+            });
+            langObserver.observe(document.documentElement, {
+              attributes: true,
+              attributeFilter: ["data-skill-lang"],
+            });
+            window.addEventListener("pagehide", () => langObserver.disconnect(), { once: true });
+          }
+
+          if (parent === window) return;
+          // Freeze viewport-based demo heights before measuring, avoiding vh feedback
+          // when the parent grows the iframe. Intentional inner demo scrollers remain.
+          const initialHeight = Math.max(360, Math.min(760, innerHeight));
+          function fixRules(rules) {
+            for (const rule of rules) {
+              if (rule.cssRules) fixRules(rule.cssRules);
+              if (!rule.style) continue;
+              if (/v[hbs]/.test(rule.style.minHeight))
+                rule.style.setProperty("min-height", "0", "important");
+              if (/v[hbs]/.test(rule.style.height))
+                rule.style.setProperty("height", `${initialHeight}px`, "important");
+            }
+          }
+          for (const sheet of document.styleSheets) {
+            try {
+              fixRules(sheet.cssRules);
+            } catch {
+              /* Same-file styles are sufficient. */
+            }
+          }
+          for (const element of [document.documentElement, document.body]) {
+            element.style.setProperty("height", "auto", "important");
+            element.style.setProperty("min-height", "0", "important");
+          }
+          document.documentElement.style.overflowX = "clip";
+          let frame = 0,
+            lastHeight = 0;
+          const measure = () => {
+            frame = 0;
+            const height = Math.ceil(
+              Math.max(document.body.scrollHeight, document.body.getBoundingClientRect().height),
+            );
+            if (height > 0 && height <= 20000 && height !== lastHeight) {
+              lastHeight = height;
+              parent.postMessage({ type: "usefulshelf:resize", height }, "*");
+            }
+          };
+          const schedule = () => {
+            if (!frame) frame = requestAnimationFrame(measure);
+          };
+          const observer = new ResizeObserver(schedule);
+          observer.observe(document.body);
+          window.addEventListener("resize", schedule);
+          const onMessage = (event) => {
+            if (event.source === parent && event.data?.type === "usefulshelf:measure") {
+              // The first resize may precede parent hydration. A measurement request
+              // must acknowledge even an unchanged height, so that message is recovered.
+              lastHeight = 0;
+              schedule();
+            }
+          };
+          window.addEventListener("message", onMessage);
+          document.fonts?.ready.then(schedule);
+          window.addEventListener(
+            "pagehide",
+            () => {
+              observer.disconnect();
+              cancelAnimationFrame(frame);
+              window.removeEventListener("resize", schedule);
+              window.removeEventListener("message", onMessage);
+            },
+            { once: true },
+          );
+          schedule();
+        }
+        if (document.readyState === "loading")
+          document.addEventListener("DOMContentLoaded", boot, { once: true });
+        else boot();
+      })();
+    </script>
+    <!-- usefulshelf-runtime:end -->
+    <script>
+      const config = window.__usefulshelfConfigure({{config}}),
+        $ = (id) => document.getElementById(id),
+        canvas = $("board"),
+        ctx = canvas.getContext("2d");
+      ctx.scale(2, 2);
+      const W = 640,
+        H = 460,
+        R = 6,
+        pegR = 6;
+      const pegs = [];
+      for (let row = 0; row < 6; row++)
+        for (let col = 0; col < 10; col++) {
+          const x = 32 + col * 64 + (row % 2 ? 32 : 0);
+          if (x < 620) pegs.push({ x, y: 88 + row * 48, hit: 0 });
+        }
+      const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+      let balls = [],
+        bins = Array(9).fill(0),
+        binFlash = Array(9).fill(0),
+        collisions = 0,
+        lastPath = [],
+        showPath = true,
+        paused = motionPreference.matches,
+        last = 0,
+        accumulator = 0,
+        sequence = 0,
+        frameId = 0;
+      let color = config.accent;
+      if (color.length === 4) color = "#" + [...color.slice(1)].map((c) => c + c).join("");
+      const rgb = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16));
+      const tint = (a) => `rgba(${rgb.join(",")},${a})`;
+      function say(t) {
+        $("status").textContent = t;
+      }
+      function sync() {
+        const total = bins.reduce((a, b) => a + b, 0);
+        $("landed").textContent = total;
+        $("collisions").textContent = collisions;
+        const max = Math.max(1, ...bins);
+        $("histogram").replaceChildren(
+          ...bins.map((n, i) => {
+            const d = document.createElement("div");
+            d.className = "bin";
+            d.setAttribute(
+              "aria-label",
+              window.__usefulshelfText("Column ") +
+                (i + 1) +
+                ": " +
+                n +
+                window.__usefulshelfText(" landings"),
+            );
+            const count = document.createElement("em");
+            count.textContent = n;
+            const bar = document.createElement("span");
+            bar.className = "bar";
+            bar.style.height = Math.max(3, (n / max) * 44) + "px";
+            const label = document.createElement("span");
+            label.textContent = i + 1;
+            d.append(count, bar, label);
+            return d;
+          }),
+        );
+        $("mode").textContent = paused
+          ? window.__usefulshelfText("PAUSED · STEP TO EXPLORE")
+          : window.__usefulshelfText("LIVE · ") +
+            balls.length +
+            window.__usefulshelfText(" IN FLIGHT");
+        $("pause").textContent = paused
+          ? window.__usefulshelfText("Resume")
+          : window.__usefulshelfText("Pause");
+        $("pause").setAttribute("aria-pressed", paused);
+      }
+      function add(x = (+$("launch").value / 100) * W) {
+        if (balls.length >= 24) {
+          say(
+            window.__usefulshelfText("The board is full. Wait for a few landings or start over."),
+          );
+          return;
+        }
+        sequence++;
+        balls.push({
+          x: Math.max(12, Math.min(W - 12, x)),
+          y: 22,
+          vx: (Math.random() - 0.5) * 32,
+          vy: 0,
+          trail: [],
+          path: [],
+          ticks: 0,
+        });
+        sync();
+        draw();
+        wake();
+        say(
+          paused
+            ? window.__usefulshelfText(
+                "Ball ready. Use Advance 1s or Resume to follow its journey.",
+              )
+            : window.__usefulshelfText("Ball released. Watch its shadow move across the pegs."),
+        );
+      }
+      function tick(dt) {
+        let changed = false;
+        for (const p of pegs) if (p.hit > 0) p.hit = Math.max(0, p.hit - dt * 2.6);
+        for (let i = 0; i < 9; i++)
+          if (binFlash[i] > 0) binFlash[i] = Math.max(0, binFlash[i] - dt * 1.8);
+        for (const b of balls) {
+          b.vy += config.gravity * dt;
+          b.vx *= 0.999;
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
+          b.ticks++;
+          if (b.x < R) {
+            b.x = R;
+            b.vx = Math.abs(b.vx) * 0.7;
+          }
+          if (b.x > W - R) {
+            b.x = W - R;
+            b.vx = -Math.abs(b.vx) * 0.7;
+          }
+          for (const p of pegs) {
+            const dx = b.x - p.x,
+              dy = b.y - p.y,
+              d = Math.hypot(dx, dy);
+            if (d < R + pegR) {
+              const nx = d ? dx / d : 0,
+                ny = d ? dy / d : -1;
+              b.x = p.x + nx * (R + pegR + 0.05);
+              b.y = p.y + ny * (R + pegR + 0.05);
+              const impact = b.vx * nx + b.vy * ny;
+              if (impact < 0) {
+                const e = +$("bounce").value / 100;
+                b.vx -= (1 + e) * impact * nx;
+                b.vy -= (1 + e) * impact * ny;
+                if (Math.abs(b.vx) < 8) b.vx += (b.x < W / 2 ? -1 : 1) * 12;
+                p.hit = 1;
+                collisions++;
+                changed = true;
+              }
+            }
+          }
+          if (b.ticks % 2 === 0) {
+            b.path.push([b.x, b.y]);
+            if (b.path.length > 1200) b.path.shift();
+            b.trail.push([b.x, b.y]);
+            if (b.trail.length > 14) b.trail.shift();
+          }
+          if (b.y > 414) {
+            const index = Math.min(8, Math.max(0, Math.floor((b.x / W) * 9)));
+            bins[index]++;
+            binFlash[index] = 1;
+            lastPath = b.path.slice();
+            $("last").textContent = window.__usefulshelfText("LAST LANDING ") + (index + 1);
+            b.finished = true;
+            changed = true;
+            say(
+              window.__usefulshelfText("Landed in column " + (index + 1) + ".") +
+                " " +
+                window.__usefulshelfText("Try a different launch position."),
+            );
+          }
+        }
+        balls = balls.filter((b) => !b.finished);
+        if (changed) sync();
+      }
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+
+        // Deep midnight glass chassis backdrop
+        const bg = ctx.createRadialGradient(W * 0.5, H * 0.35, 30, W * 0.5, H * 0.5, W * 0.72);
+        bg.addColorStop(0, "#0b1628");
+        bg.addColorStop(0.65, "#050b16");
+        bg.addColorStop(1, "#03060d");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Finely etched calibration grid & side ticks
+        ctx.strokeStyle = "rgba(140, 178, 224, 0.055)";
+        ctx.lineWidth = 1;
+        for (let x = 32; x < W; x += 64) {
+          ctx.beginPath();
+          ctx.moveTo(x, 26);
+          ctx.lineTo(x, 412);
+          ctx.stroke();
+        }
+        for (let y = 88; y <= 376; y += 48) {
+          ctx.beginPath();
+          ctx.moveTo(14, y);
+          ctx.lineTo(W - 14, y);
+          ctx.stroke();
+        }
+        // Top etched launch rail calibration scale
+        ctx.strokeStyle = "rgba(165, 205, 250, 0.22)";
+        ctx.beginPath();
+        ctx.moveTo(16, 16);
+        ctx.lineTo(W - 16, 16);
+        ctx.stroke();
+        for (let pct = 10; pct <= 90; pct += 10) {
+          const tx = (pct / 100) * W;
+          ctx.beginPath();
+          ctx.moveTo(tx, 12);
+          ctx.lineTo(tx, pct === 50 ? 22 : 19);
+          ctx.stroke();
+        }
+
+        // Launch laser sightline
+        const lx = (+$("launch").value / 100) * W;
+        const sight = ctx.createLinearGradient(lx, 16, lx, 84);
+        sight.addColorStop(0, tint(0.55));
+        sight.addColorStop(1, tint(0));
+        ctx.strokeStyle = sight;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([2, 4]);
+        ctx.beginPath();
+        ctx.moveTo(lx, 18);
+        ctx.lineTo(lx, 84);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Bottom 9 illuminated collector slots
+        const maxBin = Math.max(1, ...bins);
+        for (let i = 0; i < 9; i++) {
+          const bx = (i * W) / 9,
+            bw = W / 9;
+          ctx.fillStyle = i % 2 ? "#0a1322" : "#0d182b";
+          ctx.fillRect(bx + 1, 416, bw - 2, 44);
+          const fillRatio = bins[i] / maxBin;
+          if (bins[i] > 0 || binFlash[i] > 0) {
+            const glowH = Math.max(4, fillRatio * 34);
+            const g = ctx.createLinearGradient(0, 460 - glowH, 0, 460);
+            g.addColorStop(0, tint(0.22 + binFlash[i] * 0.45));
+            g.addColorStop(1, tint(0.06 + binFlash[i] * 0.15));
+            ctx.fillStyle = g;
+            ctx.fillRect(bx + 2, 460 - glowH, bw - 4, glowH);
+          }
+          ctx.strokeStyle = "rgba(165, 205, 250, 0.2)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(bx, 414);
+          ctx.lineTo(bx, 460);
+          ctx.stroke();
+
+          ctx.fillStyle = binFlash[i] > 0.1 ? "#ffffff" : "#89a0c0";
+          ctx.font = "600 10px ui-monospace, monospace";
+          ctx.textAlign = "center";
+          ctx.fillText(String(i + 1), bx + bw / 2, 443);
+        }
+        ctx.strokeStyle = "rgba(165, 205, 250, 0.25)";
+        ctx.beginPath();
+        ctx.moveTo(0, 416);
+        ctx.lineTo(W, 416);
+        ctx.stroke();
+
+        // Last completed path trace
+        if (showPath && lastPath.length > 1) {
+          ctx.beginPath();
+          lastPath.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+          ctx.strokeStyle = tint(0.4);
+          ctx.lineWidth = 1.25;
+          ctx.setLineDash([4, 4]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        // Additive volumetric light blooms around active balls
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        for (const b of balls) {
+          const glow = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, 165);
+          glow.addColorStop(0, tint(0.55));
+          glow.addColorStop(0.24, tint(0.18));
+          glow.addColorStop(0.6, tint(0.05));
+          glow.addColorStop(1, tint(0));
+          ctx.fillStyle = glow;
+          ctx.fillRect(b.x - 165, b.y - 165, 330, 330);
+        }
+        ctx.restore();
+
+        // Real-time directional shadows cast by pegs from active balls
+        for (const p of pegs) {
+          let nearestDist = 999,
+            lightNx = -0.5,
+            lightNy = -0.85;
+          for (const b of balls) {
+            const dx = p.x - b.x,
+              dy = p.y - b.y,
+              d = Math.hypot(dx, dy);
+            if (d < nearestDist) {
+              nearestDist = d;
+              if (d > 1) {
+                lightNx = -dx / d;
+                lightNy = -dy / d;
+              }
+            }
+            if (d > 165 || d < 9) continue;
+            const nx = dx / d,
+              ny = dy / d,
+              tx = -ny * pegR,
+              ty = nx * pegR,
+              length = 104 * (1 - d / 172);
+            ctx.beginPath();
+            ctx.moveTo(p.x + tx, p.y + ty);
+            ctx.lineTo(p.x - tx, p.y - ty);
+            ctx.lineTo(p.x - tx * 1.15 + nx * length, p.y - ty * 1.15 + ny * length);
+            ctx.lineTo(p.x + tx * 1.15 + nx * length, p.y + ty * 1.15 + ny * length);
+            ctx.closePath();
+            ctx.fillStyle = `rgba(1, 4, 11, ${(0.82 * (1 - d / 172)).toFixed(3)})`;
+            ctx.fill();
+          }
+
+          // Expanding luminous ripple ring on peg impact
+          if (p.hit > 0.01) {
+            const rippleR = pegR + (1 - p.hit) * 24;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, rippleR, 0, Math.PI * 2);
+            ctx.strokeStyle = tint((p.hit * 0.85).toFixed(3));
+            ctx.lineWidth = 1.6 * p.hit + 0.5;
+            ctx.stroke();
+          }
+
+          // Machined optical glass peg body with dynamic rim highlight
+          const proximity = Math.max(0, 1 - nearestDist / 160),
+            lit = Math.min(1, proximity * 0.85 + p.hit);
+          const pegGrad = ctx.createRadialGradient(
+            p.x + lightNx * 2.6,
+            p.y + lightNy * 2.6,
+            0.5,
+            p.x,
+            p.y,
+            pegR,
+          );
+          pegGrad.addColorStop(0, lit > 0.3 ? tint(0.55 + lit * 0.4) : "#334766");
+          pegGrad.addColorStop(0.55, "#15233a");
+          pegGrad.addColorStop(1, "#09111f");
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, pegR, 0, Math.PI * 2);
+          ctx.fillStyle = pegGrad;
+          ctx.fill();
+
+          ctx.strokeStyle = lit > 0.2 ? tint(0.45 + lit * 0.55) : "rgba(110, 142, 184, 0.36)";
+          ctx.lineWidth = lit > 0.2 ? 1.2 : 0.85;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(p.x + lightNx * 2.1, p.y + lightNy * 2.1, 1.35, 0, Math.PI * 2);
+          ctx.fillStyle = lit > 0.3 ? "#ffffff" : "rgba(180, 210, 245, 0.52)";
+          ctx.fill();
+        }
+
+        // Comet-tail glowing physics balls
+        for (const b of balls) {
+          if (b.trail.length > 1) {
+            for (let i = 1; i < b.trail.length; i++) {
+              const frac = i / b.trail.length;
+              ctx.beginPath();
+              ctx.moveTo(b.trail[i - 1][0], b.trail[i - 1][1]);
+              ctx.lineTo(b.trail[i][0], b.trail[i][1]);
+              ctx.strokeStyle = tint((frac * 0.65).toFixed(3));
+              ctx.lineWidth = 1.2 + frac * 6.5;
+              ctx.lineCap = "round";
+              ctx.stroke();
+            }
+          }
+          ctx.save();
+          ctx.shadowBlur = 22;
+          ctx.shadowColor = color;
+          const ballGrad = ctx.createRadialGradient(b.x - 1.8, b.y - 1.8, 0.6, b.x, b.y, R);
+          ballGrad.addColorStop(0, "#ffffff");
+          ballGrad.addColorStop(0.65, color);
+          ballGrad.addColorStop(1, tint(0.8));
+          ctx.fillStyle = ballGrad;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, R, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Glowing launch emitter chevron
+        ctx.save();
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = color;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(lx - 6, 5);
+        ctx.lineTo(lx + 6, 5);
+        ctx.lineTo(lx, 14);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+      function stop() {
+        if (frameId) cancelAnimationFrame(frameId);
+        frameId = 0;
+        last = 0;
+        accumulator = 0;
+      }
+      function wake() {
+        if (!frameId && !paused && !document.hidden && balls.length)
+          frameId = requestAnimationFrame(loop);
+      }
+      function loop(now) {
+        frameId = 0;
+        if (paused || document.hidden || !balls.length) {
+          last = 0;
+          return;
+        }
+        if (!last) last = now;
+        const elapsed = Math.min((now - last) / 1000, 0.05);
+        last = now;
+        accumulator += elapsed;
+        while (accumulator >= 1 / 120) {
+          tick(1 / 120);
+          accumulator -= 1 / 120;
+        }
+        draw();
+        wake();
+      }
+      $("drop").onclick = () => add();
+      $("burst").onclick = () => {
+        for (let i = 0; i < 5; i++) add((+$("launch").value / 100) * W + (i - 2) * 12);
+      };
+      $("pause").onclick = () => {
+        paused = !paused;
+        stop();
+        sync();
+        wake();
+        say(
+          paused
+            ? window.__usefulshelfText("Paused. Inspect the light or advance one second at a time.")
+            : window.__usefulshelfText("The experiment is running."),
+        );
+      };
+      $("step").onclick = () => {
+        paused = true;
+        stop();
+        for (let i = 0; i < 120; i++) tick(1 / 120);
+        sync();
+        draw();
+        say(
+          window.__usefulshelfText(
+            "Advanced one second. Step again to inspect the next part of the journey.",
+          ),
+        );
+      };
+      $("clear").onclick = () => {
+        stop();
+        balls = [];
+        bins.fill(0);
+        binFlash.fill(0);
+        pegs.forEach((p) => (p.hit = 0));
+        collisions = 0;
+        lastPath = [];
+        sequence = 0;
+        accumulator = 0;
+        $("last").textContent = window.__usefulshelfText("LAST LANDING —");
+        sync();
+        draw();
+        say(window.__usefulshelfText("A clean board. Your next experiment starts here."));
+      };
+      $("path").onclick = () => {
+        showPath = !showPath;
+        $("path").setAttribute("aria-pressed", showPath);
+        $("path").textContent = window.__usefulshelfText(
+          showPath ? "Last path: on" : "Last path: off",
+        );
+        draw();
+      };
+      $("launch").oninput = () => {
+        $("launchValue").textContent = $("launch").value + "%";
+        draw();
+      };
+      $("bounce").oninput = () => {
+        $("bounceValue").textContent = $("bounce").value + "%";
+      };
+      canvas.addEventListener("pointerdown", (e) => {
+        const r = canvas.getBoundingClientRect();
+        add(((e.clientX - r.left) / r.width) * W);
+      });
+      canvas.addEventListener("keydown", (e) => {
+        if (e.code === "Space" || e.key === "Enter") {
+          e.preventDefault();
+          add();
+        }
+      });
+      document.addEventListener("visibilitychange", () => {
+        stop();
+        wake();
+      });
+      motionPreference.addEventListener("change", (e) => {
+        if (e.matches) {
+          paused = true;
+          stop();
+          sync();
+          say(
+            window.__usefulshelfText(
+              "Motion paused for your preference. Advance 1s to inspect a static step.",
+            ),
+          );
+        }
+      });
+      balls = [
+        {
+          x: 193,
+          y: 124,
+          vx: 27,
+          vy: 60,
+          trail: [
+            [186, 102],
+            [189, 111],
+            [191, 118],
+            [193, 124],
+          ],
+          path: [],
+          ticks: 0,
+        },
+        {
+          x: 377,
+          y: 213,
+          vx: -42,
+          vy: 85,
+          trail: [
+            [392, 182],
+            [387, 193],
+            [382, 203],
+            [377, 213],
+          ],
+          path: [],
+          ticks: 0,
+        },
+        {
+          x: 467,
+          y: 304,
+          vx: 21,
+          vy: 65,
+          trail: [
+            [458, 276],
+            [461, 286],
+            [464, 295],
+            [467, 304],
+          ],
+          path: [],
+          ticks: 0,
+        },
+      ];
+      pegs[14].hit = 0.65;
+      pegs[31].hit = 0.45;
+      sync();
+      draw();
+      if (paused)
+        say(
+          window.__usefulshelfText(
+            "Motion is paused for your preference. Use Advance 1s to explore without animation.",
+          ),
+        );
+      wake();
+    </script>
+  </body>
+</html>

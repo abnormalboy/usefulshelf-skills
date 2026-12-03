@@ -1,0 +1,1605 @@
+<!doctype html>
+<html lang="{{htmlLang}}" {{htmlLangAttr}}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title {{titleCustomAttr}}>{{title}}</title>
+    <style>
+      :root {
+        --accent: {{accent}};
+        --bg: {{bg}};
+        --ink: #1b2620;
+        --muted: #425148;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 16px 16px 18px;
+        color: var(--ink);
+        background-color: var(--bg);
+        background-image:
+          radial-gradient(ellipse 52% 48% at 14% 16%, rgba(196, 236, 138, 0.78), transparent 64%),
+          radial-gradient(ellipse 48% 50% at 86% 20%, rgba(124, 214, 206, 0.74), transparent 62%),
+          radial-gradient(ellipse 52% 48% at 78% 88%, rgba(235, 152, 190, 0.7), transparent 64%),
+          radial-gradient(ellipse 52% 52% at 18% 86%, rgba(246, 208, 120, 0.74), transparent 64%),
+          radial-gradient(ellipse 46% 42% at 52% 50%, rgba(176, 198, 245, 0.44), transparent 66%);
+        background-attachment: fixed;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font:
+          14px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          "PingFang SC",
+          "Hiragino Sans GB",
+          "Noto Sans CJK SC",
+          system-ui,
+          sans-serif;
+      }
+      main {
+        width: 100%;
+        max-width: 636px;
+        margin: 0 auto;
+        padding: 20px 24px 16px;
+        background: linear-gradient(
+          165deg,
+          rgba(254, 253, 250, 0.84) 0%,
+          rgba(248, 246, 241, 0.76) 100%
+        );
+        backdrop-filter: blur(28px) saturate(148%);
+        -webkit-backdrop-filter: blur(28px) saturate(148%);
+        border: 1px solid rgba(255, 255, 255, 0.78);
+        border-radius: 28px;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.95),
+          0 28px 72px rgba(29, 44, 38, 0.14),
+          0 4px 14px rgba(29, 44, 38, 0.06),
+          0 0 0 1px rgba(32, 46, 38, 0.06);
+        transition: max-width 0.25s ease;
+      }
+      .mast {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        font:
+          600 12.5px/1.2 -apple-system,
+          BlinkMacSystemFont,
+          system-ui,
+          sans-serif;
+        color: var(--ink);
+      }
+      .mast .brand-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .mast .mark {
+        display: inline-grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        background: linear-gradient(155deg, #27332c, #131916);
+        color: #ffffff;
+        border-radius: 8px;
+        font-size: 13px;
+        box-shadow: 0 3px 8px rgba(20, 30, 24, 0.22);
+      }
+      .view-switch {
+        display: inline-flex;
+        gap: 3px;
+        padding: 3px;
+        border-radius: 999px;
+        background: rgba(27, 38, 32, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+      }
+      .view-switch button {
+        font:
+          600 12px/1.2 -apple-system,
+          BlinkMacSystemFont,
+          system-ui,
+          sans-serif;
+        border: 0;
+        background: transparent;
+        padding: 6px 13px;
+        border-radius: 999px;
+        color: var(--muted);
+        cursor: pointer;
+        transition:
+          background-color 0.16s ease,
+          color 0.16s ease,
+          box-shadow 0.16s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .view-switch button[aria-pressed="true"] {
+        background: #ffffff;
+        color: #16221b;
+        box-shadow: 0 2px 6px rgba(24, 38, 30, 0.1);
+      }
+      .hero {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 24px;
+        margin: 14px 0 14px;
+      }
+      h1 {
+        font:
+          600 clamp(30px, 3.6vw, 40px)/1.12 "Iowan Old Style",
+          "Palatino Linotype",
+          Georgia,
+          "Songti SC",
+          "Noto Serif CJK SC",
+          serif;
+        letter-spacing: -0.03em;
+        margin: 0 0 5px;
+        overflow-wrap: anywhere;
+        text-wrap: balance;
+        white-space: pre-line;
+        color: #151f19;
+      }
+      :lang(zh) h1 {
+        line-height: 1.18;
+        letter-spacing: -0.015em;
+        word-break: keep-all;
+      }
+      .sub {
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.55;
+        margin: 0;
+        max-width: 520px;
+        text-wrap: pretty;
+      }
+      .count {
+        display: none;
+        flex-shrink: 0;
+        font:
+          600 40px/1 "Iowan Old Style",
+          Georgia,
+          serif;
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+        color: var(--accent);
+      }
+      .count span {
+        display: block;
+        font:
+          600 10.5px/1.2 ui-monospace,
+          "SFMono-Regular",
+          Menlo,
+          monospace;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      /* Frosted inner application card (concentric radius 16px) */
+      .insight-app {
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow:
+          0 14px 32px rgba(32, 46, 38, 0.09),
+          0 1px 3px rgba(32, 46, 38, 0.06),
+          0 0 0 1px rgba(27, 38, 32, 0.08);
+      }
+      .insight-chrome {
+        padding: 9px 15px;
+        background: linear-gradient(180deg, rgba(246, 247, 244, 0.96), rgba(238, 241, 236, 0.92));
+        border-bottom: 1px solid rgba(27, 38, 32, 0.08);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .dots {
+        display: flex;
+        gap: 6px;
+      }
+      .dots i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #ec6a5e;
+        box-shadow: inset 0 -1px 1px rgba(0, 0, 0, 0.14);
+      }
+      .dots i:nth-child(2) {
+        background: #f4bf4f;
+      }
+      .dots i:nth-child(3) {
+        background: #61c554;
+      }
+      .analysis-body {
+        padding: 14px 18px 12px;
+      }
+      .question {
+        margin: 0 0 12px auto;
+        width: fit-content;
+        max-width: 86%;
+        background-color: #171e1a;
+        background-image: linear-gradient(160deg, #252e28, #151b17);
+        color: #ffffff;
+        padding: 9px 15px;
+        border-radius: 16px 16px 4px 16px;
+        font:
+          500 13px/1.45 -apple-system,
+          BlinkMacSystemFont,
+          system-ui,
+          sans-serif;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.16),
+          0 8px 18px rgba(20, 30, 24, 0.18);
+      }
+      .analysis-kicker {
+        font:
+          600 11.5px/1.2 ui-monospace,
+          "SFMono-Regular",
+          Menlo,
+          monospace;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+        margin: 0 0 5px;
+        display: flex;
+        justify-content: space-between;
+      }
+      #analysis-answer {
+        font-size: 13px;
+        line-height: 1.58;
+        margin: 0 0 12px;
+        color: #212e26;
+      }
+      .chart-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+        margin-bottom: 7px;
+      }
+      #analysis-total {
+        font-variant-numeric: tabular-nums;
+        color: var(--ink);
+      }
+      .analysis-bar {
+        height: 12px;
+        display: flex;
+        gap: 2px;
+        border-radius: 999px;
+        overflow: hidden;
+        background: #ebeee8;
+        padding: 1.5px;
+        box-shadow: inset 0 1px 2px rgba(20, 30, 24, 0.1);
+      }
+      .analysis-bar span {
+        height: 100%;
+        border-radius: 999px;
+        transition:
+          width 0.3s ease,
+          opacity 0.2s ease;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      }
+      .analysis-legend {
+        display: grid;
+        gap: 2px;
+        margin-top: 9px;
+      }
+      .legend-row {
+        display: grid;
+        grid-template-columns: 10px minmax(0, 1fr) auto auto;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid transparent;
+        border-radius: 9px;
+        background: transparent;
+        padding: 5px 7px;
+        width: 100%;
+        text-align: left;
+        font-size: 12.5px;
+        color: var(--ink);
+        cursor: pointer;
+        transition:
+          background-color 0.15s ease,
+          border-color 0.15s ease;
+      }
+      @media (hover: hover) {
+        .legend-row:hover {
+          background: rgba(27, 38, 32, 0.045);
+        }
+      }
+      .legend-row[aria-pressed="true"] {
+        background: color-mix(in srgb, var(--accent) 10%, #ffffff 90%);
+        border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+      }
+      .legend-row i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5);
+      }
+      .legend-row strong {
+        font-size: 12.5px;
+        font-variant-numeric: tabular-nums;
+      }
+      .legend-row small {
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+        color: var(--muted);
+        min-width: 48px;
+        text-align: right;
+      }
+      #analysis-focus {
+        min-height: 18px;
+        margin: 8px 0 0;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--accent);
+      }
+      .analysis-options {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 11px 18px;
+        border-top: 1px solid rgba(27, 38, 32, 0.08);
+        background: linear-gradient(180deg, rgba(249, 250, 247, 0.9), rgba(243, 245, 240, 0.92));
+      }
+      .analysis-options label {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .analysis-options select {
+        max-width: 100%;
+        border: 1px solid rgba(27, 38, 32, 0.2);
+        background: #ffffff;
+        border-radius: 999px;
+        padding: 6px 12px;
+        color: var(--ink);
+        font:
+          500 12px/1.2 -apple-system,
+          BlinkMacSystemFont,
+          system-ui,
+          sans-serif;
+        box-shadow: 0 1px 3px rgba(20, 30, 24, 0.05);
+        cursor: pointer;
+      }
+      .analysis-note {
+        font-size: 12px;
+        line-height: 1.5;
+        color: var(--muted);
+        margin: 10px 0 0;
+      }
+
+      /* Inbox Desk View */
+      .desk {
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow:
+          0 16px 36px rgba(32, 46, 38, 0.09),
+          0 0 0 1px rgba(27, 38, 32, 0.08);
+      }
+      .chrome {
+        padding: 10px 18px;
+        background: linear-gradient(180deg, rgba(244, 247, 242, 0.96), rgba(235, 240, 232, 0.94));
+        border-bottom: 1px solid rgba(27, 38, 32, 0.08);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font:
+          600 11.5px/1.2 ui-monospace,
+          "SFMono-Regular",
+          Menlo,
+          monospace;
+        color: var(--muted);
+      }
+      .toolbar {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 18px;
+        border-bottom: 1px solid rgba(27, 38, 32, 0.09);
+      }
+      .filters {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+      .filters button {
+        border: 0;
+        background: transparent;
+        padding: 7px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+        cursor: pointer;
+      }
+      .filters button[aria-pressed="true"] {
+        background: var(--accent);
+        color: #ffffff;
+      }
+      #search {
+        width: 210px;
+        min-width: 0;
+        background: #f2f5ef;
+        border: 1px solid rgba(27, 38, 32, 0.14);
+        border-radius: 999px;
+        padding: 7px 13px;
+        font-size: 12px;
+        color: var(--ink);
+      }
+      .columns {
+        display: grid;
+        grid-template-columns: minmax(250px, 0.86fr) minmax(0, 1.2fr);
+        min-height: 360px;
+      }
+      .list {
+        border-right: 1px solid rgba(27, 38, 32, 0.1);
+        padding: 10px;
+      }
+      .message {
+        display: grid;
+        grid-template-columns: 34px minmax(0, 1fr) auto;
+        gap: 10px;
+        align-items: center;
+        width: 100%;
+        border: 1px solid transparent;
+        background: transparent;
+        border-radius: 11px;
+        padding: 12px 11px;
+        text-align: left;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .message[aria-pressed="true"] {
+        background: #edf3ea;
+        border-color: rgba(62, 107, 86, 0.22);
+      }
+      .avatar {
+        height: 32px;
+        width: 32px;
+        border-radius: 10px;
+        background: var(--av, #e9dbc7);
+        display: grid;
+        place-items: center;
+        font:
+          600 13px Georgia,
+          serif;
+        color: #212c24;
+      }
+      .message strong {
+        font-size: 12.5px;
+        display: block;
+        font-weight: 600;
+      }
+      .message small {
+        font-size: 12px;
+        display: block;
+        color: var(--muted);
+        margin-top: 3px;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      .message em {
+        font:
+          600 11px ui-monospace,
+          "SFMono-Regular",
+          Menlo,
+          monospace;
+        font-variant-numeric: tabular-nums;
+        color: var(--muted);
+        font-style: normal;
+      }
+      .reader {
+        padding: 20px 26px;
+        min-width: 0;
+      }
+      #channel {
+        font:
+          600 11px/1.2 ui-monospace,
+          "SFMono-Regular",
+          Menlo,
+          monospace;
+        color: var(--accent);
+        letter-spacing: 0.1em;
+      }
+      h2 {
+        font:
+          600 24px/1.22 "Iowan Old Style",
+          Georgia,
+          "Songti SC",
+          serif;
+        margin: 10px 0 6px;
+        overflow-wrap: anywhere;
+      }
+      #sender {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      #body {
+        font-size: 13.5px;
+        line-height: 1.7;
+        color: #29362d;
+        min-height: 58px;
+        margin: 16px 0;
+      }
+      .reader-actions {
+        display: flex;
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+      .reader-actions button {
+        padding: 6px 12px;
+        border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--accent) 7%, #ffffff 93%);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--accent);
+        cursor: pointer;
+      }
+      .draft-label {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+        display: block;
+        margin-bottom: 7px;
+      }
+      textarea {
+        resize: vertical;
+        width: 100%;
+        min-height: 68px;
+        max-height: 170px;
+        padding: 10px 12px;
+        background: #f5f8f2;
+        border: 1px solid rgba(27, 38, 32, 0.18);
+        border-radius: 10px;
+        color: var(--ink);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .save {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-top: 10px;
+      }
+      .save small {
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+      .save button {
+        border: 0;
+        background: #1b2620;
+        color: #ffffff;
+        border-radius: 999px;
+        padding: 8px 14px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        margin-top: 10px;
+      }
+      .mix {
+        display: flex;
+        overflow: hidden;
+        height: 6px;
+        background: #e1e7da;
+        border-radius: 999px;
+        width: 190px;
+      }
+      .mix i {
+        height: 100%;
+      }
+      .mix-label {
+        font:
+          600 10.5px/1.2 ui-monospace,
+          "SFMono-Regular",
+          Menlo,
+          monospace;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+      #status {
+        font-size: 12px;
+        line-height: 1.5;
+        color: var(--muted);
+        min-height: 18px;
+      }
+      .undo {
+        border: 0;
+        border-bottom: 1.5px solid currentColor;
+        background: none;
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 0 0 2px;
+      }
+      .undo:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      select:focus-visible {
+        outline: 2.5px solid var(--accent);
+        outline-offset: 3px;
+      }
+      .empty {
+        font-size: 12.5px;
+        color: var(--muted);
+        padding: 32px 18px;
+        line-height: 1.75;
+      }
+      .work-open {
+        max-width: 1060px;
+      }
+      .work-open .count {
+        display: block;
+      }
+      @media (max-width: 670px) {
+        body {
+          padding: 12px;
+          align-items: flex-start;
+        }
+        main {
+          padding: 18px 16px 16px;
+          border-radius: 22px;
+        }
+        .mast {
+          font-size: 11px;
+          gap: 8px;
+        }
+        .view-switch button {
+          padding: 6px 10px;
+        }
+        .hero {
+          display: block;
+        }
+        .count {
+          display: none !important;
+        }
+        h1 {
+          font-size: 31px;
+        }
+        .analysis-body {
+          padding: 14px 14px 12px;
+        }
+        .question {
+          max-width: 92%;
+        }
+        .analysis-options {
+          padding: 12px 14px;
+        }
+        .analysis-options label {
+          flex: 1 1 130px;
+          align-items: start;
+          flex-direction: column;
+        }
+        .analysis-options select {
+          width: 100%;
+          font-size: 16px;
+        }
+        .toolbar {
+          align-items: stretch;
+          gap: 10px;
+          flex-direction: column;
+          padding: 12px 14px;
+        }
+        #search {
+          width: 100%;
+          font-size: 16px;
+        }
+        .columns {
+          grid-template-columns: 1fr;
+        }
+        .list {
+          border-right: 0;
+          border-bottom: 1px solid rgba(27, 38, 32, 0.1);
+          max-height: 250px;
+          overflow: auto;
+        }
+        .reader {
+          padding: 18px 16px;
+        }
+        .save {
+          flex-wrap: wrap;
+        }
+        .bottom {
+          flex-direction: column;
+          align-items: start;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="mast">
+        <span class="brand-wrap">
+          <span class="mark" aria-hidden="true">✳</span>
+          <span data-zh="轻巧收件工作台" data-en="A little clarity">轻巧收件工作台</span>
+        </span>
+        <div class="view-switch" role="group" aria-label="视图">
+          <button id="analysis-view" aria-pressed="true" data-zh="洞察" data-en="Insights">
+            洞察
+          </button>
+          <button id="desk-view" aria-pressed="false" data-zh="工作台" data-en="Inbox desk">
+            工作台
+          </button>
+        </div>
+      </div>
+      <div class="hero">
+        <div>
+          <h1 {{titleCustomAttr}}>{{title}}</h1>
+          <p class="sub" id="subtitle" {{subtitleCustomAttr}}>
+            {{subtitle}}
+          </p>
+        </div>
+        <div class="count">
+          <b id="count">5</b>
+          <span data-zh="条消息，慢慢处理" data-en="MESSAGES, AT YOUR PACE">条消息，慢慢处理</span>
+        </div>
+      </div>
+      <section id="insight-view" class="insight-app" aria-label="渠道洞察">
+        <div class="insight-chrome">
+          <span class="dots" aria-hidden="true">
+            <i></i>
+            <i></i>
+            <i></i>
+          </span>
+          <span data-zh="一天，看得更清楚" data-en="A clearer picture">一天，看得更清楚</span>
+          <span>⌘</span>
+        </div>
+        <div class="analysis-body">
+          <p id="analysis-question" class="question"></p>
+          <p class="analysis-kicker">
+            <span data-zh="整理与分析" data-en="A moment of clarity">整理与分析</span>
+            <span aria-hidden="true">↗</span>
+          </p>
+          <p id="analysis-answer"></p>
+          <div class="chart-heading">
+            <span id="chart-heading"></span>
+            <span id="analysis-total"></span>
+          </div>
+          <div id="analysis-bar" class="analysis-bar" aria-hidden="true"></div>
+          <div id="analysis-legend" class="analysis-legend"></div>
+          <p id="analysis-focus"></p>
+        </div>
+        <div class="analysis-options">
+          <label for="question-select">
+            <span data-zh="换个问题" data-en="Ask about">换个问题</span>
+            <select id="question-select">
+              <option
+                value="volume"
+                data-zh="消息从哪里来？"
+                data-en="Where do messages come from?"
+              >
+                消息从哪里来？
+              </option>
+              <option value="resolved" data-zh="哪些已被处理？" data-en="What has been resolved?">
+                哪些已被处理？
+              </option>
+              <option value="attention" data-zh="哪里需要关注？" data-en="What needs attention?">
+                哪里需要关注？
+              </option>
+            </select>
+          </label>
+          <label for="period">
+            <span data-zh="时间" data-en="Period">时间</span>
+            <select id="period">
+              <option value="week" data-zh="最近 7 天" data-en="Last 7 days">最近 7 天</option>
+              <option value="month" data-zh="最近 30 天" data-en="Last 30 days">最近 30 天</option>
+            </select>
+          </label>
+        </div>
+      </section>
+      <p
+        id="insight-note"
+        class="analysis-note"
+        data-zh="虚构数据 · 点击渠道比较占比。分析在本地完成，无需连接账号。"
+        data-en="Sample data · Select a channel to compare its share. Everything stays on this page."
+      >
+        虚构数据 · 点击渠道比较占比。分析在本地完成，无需连接账号。
+      </p>
+      <section id="work-view" hidden>
+        <section class="desk">
+          <div class="chrome">
+            <span class="dots">
+              <i></i>
+              <i></i>
+              <i></i>
+            </span>
+            <span>DAYROOM</span>
+            <span data-zh="本地演示" data-en="LOCAL DEMO">本地演示</span>
+          </div>
+          <div class="toolbar">
+            <div class="filters" role="group" aria-label="消息渠道">
+              <button data-filter="all" aria-pressed="true" data-zh="全部" data-en="All">
+                全部
+              </button>
+              <button data-filter="email" aria-pressed="false" data-zh="邮件" data-en="Email">
+                邮件
+              </button>
+              <button data-filter="chat" aria-pressed="false" data-zh="聊天" data-en="Chat">
+                聊天
+              </button>
+              <button data-filter="note" aria-pressed="false" data-zh="便签" data-en="Notes">
+                便签
+              </button>
+              <button data-filter="pinned" aria-pressed="false" data-zh="置顶" data-en="Pinned">
+                置顶
+              </button>
+            </div>
+            <input id="search" type="search" aria-label="搜索消息" placeholder="搜索这一天…" />
+          </div>
+          <div class="columns">
+            <div class="list" id="list"></div>
+            <section class="reader" id="reader">
+              <span id="channel"></span>
+              <h2 id="subject"></h2>
+              <div id="sender"></div>
+              <p id="body"></p>
+              <div class="reader-actions">
+                <button id="pin"></button>
+                <button id="archive" data-zh="归档这条 ↗" data-en="Archive message ↗">
+                  归档这条 ↗
+                </button>
+              </div>
+              <label
+                class="draft-label"
+                for="draft"
+                data-zh="给这条消息留一份回复草稿"
+                data-en="A REPLY DRAFT FOR THIS MESSAGE"
+              >
+                给这条消息留一份回复草稿
+              </label>
+              <textarea id="draft" maxlength="2000"></textarea>
+              <div class="save">
+                <small data-zh="只存于当前页面，不会发送" data-en="This page only. Never sent.">
+                  只存于当前页面，不会发送
+                </small>
+                <button id="restore" data-zh="恢复已存草稿" data-en="Restore saved draft">
+                  恢复已存草稿
+                </button>
+                <button id="save" data-zh="保存草稿" data-en="Save draft">保存草稿</button>
+              </div>
+            </section>
+          </div>
+        </section>
+      </section>
+      <div class="bottom">
+        <div id="desk-mix" hidden>
+          <div class="mix" id="mix"></div>
+          <div
+            class="mix-label"
+            data-zh="邮件 / 聊天 / 便签 · 当前消息占比"
+            data-en="EMAIL / CHAT / NOTES · CURRENT MIX"
+          >
+            邮件 / 聊天 / 便签 · 当前消息占比
+          </div>
+        </div>
+        <div
+          id="status"
+          role="status"
+          data-zh="今天的消息都在这里。选一条，慢慢来。"
+          data-en="Everything is here. One message at a time."
+        >
+          今天的消息都在这里。选一条，慢慢来。
+        </div>
+        <button class="undo" id="undo" hidden disabled data-zh="撤销归档" data-en="Undo archive">
+          撤销归档
+        </button>
+      </div>
+    </main>
+    <!-- usefulshelf-runtime:start -->
+    <script>
+      // Inlined into each downloadable template: no sibling runtime is required.
+      (() => {
+        "use strict";
+        const dictionary = {};
+        const normalize = (value) => value.replace(/\s+/g, " ").trim();
+        const normalizeLang = (value) => {
+          if (!value) return "";
+          const lower = String(value).trim().toLowerCase();
+          if (lower === "zh" || lower.startsWith("zh-")) return "zh";
+          if (lower === "en" || lower.startsWith("en-")) return "en";
+          return "";
+        };
+        const readQueryLang = () => {
+          try {
+            return normalizeLang(new URLSearchParams(location.search).get("lang"));
+          } catch {
+            return "";
+          }
+        };
+        const resolveLang = () =>
+          readQueryLang() ||
+          normalizeLang(document.documentElement.dataset.skillLang) ||
+          (normalizeLang(document.documentElement.lang) === "zh" ? "zh" : "en");
+
+        let currentLang = resolveLang();
+        let chinese = currentLang === "zh";
+        document.documentElement.lang = chinese ? "zh-CN" : "en";
+
+        const actionZh = { receive: "收款", send: "发送", swap: "兑换" };
+        const flavorZh = {
+          vanilla: "香草",
+          berry: "莓果",
+          matcha: "抹茶",
+          cocoa: "可可",
+          citrus: "柑橘",
+          peach: "蜜桃",
+        };
+        const localizedAttrs = ["aria-label", "placeholder", "title", "data-hint"];
+        const skipSelector =
+          "script,style,pre,code,textarea,[contenteditable],[data-skill-custom-text]";
+        const originalTextNodes = new WeakMap();
+        const originalAttrs = new WeakMap();
+        let originalDocumentTitle = null;
+
+        window.__usefulshelfConfigure = (config) => {
+          const accent = document.documentElement.dataset.skillAccent;
+          return /^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(accent || "")
+            ? { ...config, accent }
+            : config;
+        };
+
+        window.__usefulshelfText = (value) => {
+          if (!chinese || typeof value !== "string") return value;
+          const normalized = normalize(value);
+          if (!normalized) return value;
+          const exact = dictionary[normalized];
+          if (exact !== undefined) return exact;
+          return value
+            .replace(/What is ([^?]+)\?/g, "什么是 $1？")
+            .replace(/(\d+) of 4 memories discovered/g, "已发现 $1 / 4 段回忆")
+            .replace(/PLAYING\s+(\d+)\s*\/\s*(\d+)/g, "正在播放 $1 / $2")
+            .replace(
+              /^(Vanilla|Berry|Matcha|Cocoa|Citrus|Peach)\s*·\s*(\d+)\s+bites?\s+to happiness$/i,
+              (_, flavor, count) =>
+                `${flavorZh[flavor.toLowerCase()] || flavor} · 还有 ${count} 口小快乐`,
+            )
+            .replace(/(\d+)\s+bites?\s+to happiness/g, "还有 $1 口小快乐")
+            .replace(/All gone!\s*(\d+)\s+cookies?\s+enjoyed\./g, "吃完啦！已享用 $1 枚饼干。")
+            .replace(
+              /\bPreview\s+(Receive|Send|Swap)\b/gi,
+              (_, action) => `预览${actionZh[action.toLowerCase()] || action}`,
+            )
+            .replace(
+              /^(Receive|Send|Swap)\s+preview:\s*(\$[\d.,]+)\s*·\s*no transaction sent$/i,
+              (_, action, amount) =>
+                `${actionZh[action.toLowerCase()] || action}预览：${amount} · 未发送真实交易`,
+            )
+            .replace(/(\d+)\s*\/\s*12\s+STICKERS/g, "$1 / 12 张贴纸")
+            .replace(/(\d+)\s+stickers? on your sheet\./g, "画布上有 $1 张贴纸。")
+            .replace(
+              /Landed in column (\d+)\.\s*Try a different launch position\./g,
+              "落在第 $1 列。换个发射位置试试。",
+            )
+            .replace(/Landed in column (\d+)\./g, "落在第 $1 列。")
+            .replace(/Try a different launch position\./g, "换个发射位置试试。")
+            .replace(/Selected sticker rotated to\s*(-?\d+)\s*degrees\./g, "所选贴纸旋转至 $1 度。")
+            .replace(/Selected sticker rotated to/g, "所选贴纸旋转至")
+            .replace(/collection opened\. Pick a shape to add\./g, "集合已展开，选一个图形加入。")
+            .replace(/added to your journal\./g, "已加入咖啡记录。")
+            .replace(/(\d+)\s+wish(?:es)?\s+added to your sky\./g, "$1 个愿望已加入夜空。")
+            .replace(/added to your sky\./g, "已加入夜空。")
+            .replace(/(\d+)\s+little clouds?\s+drifting by\./g, "$1 朵小云正轻轻飘过。")
+            .replace(/(\d+)\s+little clouds?/g, "$1 朵小云")
+            .replace(/drifting by\./g, "正轻轻飘过。")
+            .replace(
+              /Files stay on this device\. Maximum (\d+) MB\./g,
+              "文件留在此设备，最大 $1 MB。",
+            )
+            .replace(
+              /Packed ([\d,]+) bytes\. CRC32 ([0-9a-f]+)\. Download contains the complete file, ready to decode\./gi,
+              "已打包 $1 字节。CRC32 $2。下载文件包含完整内容，可直接解码。",
+            )
+            .replace(/· no transaction sent/g, "· 未发送真实交易");
+        };
+
+        function isCustomDocumentTitle(sourceTitle) {
+          const titleEl = document.querySelector("title");
+          if (titleEl?.hasAttribute("data-skill-custom-text")) return true;
+          const normalizedTitle = normalize(sourceTitle || "");
+          if (!normalizedTitle) return false;
+          for (const element of document.querySelectorAll("[data-skill-custom-text]")) {
+            if (normalize(element.textContent || "") === normalizedTitle) return true;
+          }
+          return false;
+        }
+
+        function applyLanguage(nextLang) {
+          const resolved = normalizeLang(nextLang) || "en";
+          currentLang = resolved;
+          chinese = resolved === "zh";
+          document.documentElement.lang = chinese ? "zh-CN" : "en";
+          if (!document.body) return;
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            if (node.parentElement?.closest(skipSelector)) continue;
+            if (chinese) {
+              const source = originalTextNodes.has(node)
+                ? originalTextNodes.get(node)
+                : node.textContent;
+              const next = window.__usefulshelfText(source);
+              if (next !== source) {
+                if (!originalTextNodes.has(node)) originalTextNodes.set(node, source);
+                if (node.textContent !== next) node.textContent = next;
+              }
+            } else if (originalTextNodes.has(node)) {
+              const source = originalTextNodes.get(node);
+              if (node.textContent !== source) node.textContent = source;
+            }
+          }
+
+          for (const element of document.querySelectorAll(
+            "[aria-label],[placeholder],[title],[data-hint]",
+          )) {
+            if (element.closest("[data-skill-custom-text]")) continue;
+            let saved = originalAttrs.get(element);
+            for (const name of localizedAttrs) {
+              if (!element.hasAttribute(name)) continue;
+              if (chinese) {
+                const source =
+                  saved && Object.prototype.hasOwnProperty.call(saved, name)
+                    ? saved[name]
+                    : element.getAttribute(name);
+                const next = window.__usefulshelfText(source);
+                if (next !== source) {
+                  if (!saved) {
+                    saved = {};
+                    originalAttrs.set(element, saved);
+                  }
+                  if (!Object.prototype.hasOwnProperty.call(saved, name)) {
+                    saved[name] = source;
+                  }
+                  if (element.getAttribute(name) !== next) element.setAttribute(name, next);
+                }
+              } else if (saved && Object.prototype.hasOwnProperty.call(saved, name)) {
+                if (element.getAttribute(name) !== saved[name]) {
+                  element.setAttribute(name, saved[name]);
+                }
+              }
+            }
+          }
+
+          if (!isCustomDocumentTitle(originalDocumentTitle)) {
+            const targetTitle = chinese
+              ? window.__usefulshelfText(originalDocumentTitle)
+              : originalDocumentTitle;
+            if (document.title !== targetTitle) document.title = targetTitle;
+          }
+        }
+
+        window.__usefulshelfSetLang = (lang) => {
+          const resolved = normalizeLang(lang) || "en";
+          if (document.documentElement.dataset.skillLang !== resolved) {
+            document.documentElement.dataset.skillLang = resolved;
+          }
+          applyLanguage(resolved);
+        };
+
+        function boot() {
+          if (originalDocumentTitle === null) originalDocumentTitle = document.title;
+          if (chinese) applyLanguage("zh");
+
+          let langObserver;
+          if (typeof MutationObserver === "function") {
+            langObserver = new MutationObserver(() => {
+              const next =
+                normalizeLang(document.documentElement.dataset.skillLang) || resolveLang();
+              if (next !== currentLang) applyLanguage(next);
+            });
+            langObserver.observe(document.documentElement, {
+              attributes: true,
+              attributeFilter: ["data-skill-lang"],
+            });
+            window.addEventListener("pagehide", () => langObserver.disconnect(), { once: true });
+          }
+
+          if (parent === window) return;
+          // Freeze viewport-based demo heights before measuring, avoiding vh feedback
+          // when the parent grows the iframe. Intentional inner demo scrollers remain.
+          const initialHeight = Math.max(360, Math.min(760, innerHeight));
+          function fixRules(rules) {
+            for (const rule of rules) {
+              if (rule.cssRules) fixRules(rule.cssRules);
+              if (!rule.style) continue;
+              if (/v[hbs]/.test(rule.style.minHeight))
+                rule.style.setProperty("min-height", "0", "important");
+              if (/v[hbs]/.test(rule.style.height))
+                rule.style.setProperty("height", `${initialHeight}px`, "important");
+            }
+          }
+          for (const sheet of document.styleSheets) {
+            try {
+              fixRules(sheet.cssRules);
+            } catch {
+              /* Same-file styles are sufficient. */
+            }
+          }
+          for (const element of [document.documentElement, document.body]) {
+            element.style.setProperty("height", "auto", "important");
+            element.style.setProperty("min-height", "0", "important");
+          }
+          document.documentElement.style.overflowX = "clip";
+          let frame = 0,
+            lastHeight = 0;
+          const measure = () => {
+            frame = 0;
+            const height = Math.ceil(
+              Math.max(document.body.scrollHeight, document.body.getBoundingClientRect().height),
+            );
+            if (height > 0 && height <= 20000 && height !== lastHeight) {
+              lastHeight = height;
+              parent.postMessage({ type: "usefulshelf:resize", height }, "*");
+            }
+          };
+          const schedule = () => {
+            if (!frame) frame = requestAnimationFrame(measure);
+          };
+          const observer = new ResizeObserver(schedule);
+          observer.observe(document.body);
+          window.addEventListener("resize", schedule);
+          const onMessage = (event) => {
+            if (event.source === parent && event.data?.type === "usefulshelf:measure") {
+              // The first resize may precede parent hydration. A measurement request
+              // must acknowledge even an unchanged height, so that message is recovered.
+              lastHeight = 0;
+              schedule();
+            }
+          };
+          window.addEventListener("message", onMessage);
+          document.fonts?.ready.then(schedule);
+          window.addEventListener(
+            "pagehide",
+            () => {
+              observer.disconnect();
+              cancelAnimationFrame(frame);
+              window.removeEventListener("resize", schedule);
+              window.removeEventListener("message", onMessage);
+            },
+            { once: true },
+          );
+          schedule();
+        }
+        if (document.readyState === "loading")
+          document.addEventListener("DOMContentLoaded", boot, { once: true });
+        else boot();
+      })();
+    </script>
+    <!-- usefulshelf-runtime:end -->
+    <script>
+      (() => {
+        "use strict";
+        const config = window.__usefulshelfConfigure({{config}}),
+          resolvedLang =
+            new URLSearchParams(location.search).get("lang") ||
+            document.documentElement.dataset.skillLang ||
+            (document.documentElement.lang?.toLowerCase().startsWith("zh") ? "zh" : "en"),
+          en = resolvedLang !== "zh",
+          L = (a, b) => (en ? b : a);
+        document.documentElement.lang = en ? "en" : "zh-CN";
+        document
+          .querySelectorAll("[data-en]")
+          .forEach((e) => (e.textContent = e.dataset[en ? "en" : "zh"]));
+        if (en && !config.customTitle) {
+          document.querySelector("h1").textContent = "A little room for clarity.";
+          document.title = "A little room for clarity.";
+        }
+        if (en && !config.customSubtitle)
+          document.querySelector("#subtitle").textContent =
+            "One thoughtful question. A clearer view of every conversation.";
+        const messages = [
+          {
+            id: 1,
+            type: "email",
+            name: L("米娅", "Mia"),
+            subject: L("周五，来喝杯咖啡？", "Coffee on Friday?"),
+            body: L(
+              "发现一家很安静的新店，靠窗的位置刚刚好。周五下午三点，要不要一起带上笔记本来聊聊新想法？",
+              "I found a quiet little café with a lovely window seat. Friday at three? Bring your notebook and your latest ideas.",
+            ),
+            time: "09:42",
+            color: "#e6d3ba",
+          },
+          {
+            id: 2,
+            type: "chat",
+            name: L("林森", "Lin"),
+            subject: L("小花园的第一版草图", "The little garden sketches"),
+            body: L(
+              "草图里的入口换成了蜿蜒小路，留了更多地方给野花。想听听你对长椅位置的看法。",
+              "The new sketches have a winding path and more room for wildflowers. I would love your thoughts on where the bench should go.",
+            ),
+            time: "09:18",
+            color: "#d7dfc4",
+          },
+          {
+            id: 3,
+            type: "note",
+            name: L("给自己", "To myself"),
+            subject: L("一个值得记住的灵感", "A thought worth keeping"),
+            body: L(
+              "让每个页面里都有一处可以停下来欣赏的小地方。可以是一段好文字，也可以是一盏温暖的灯。",
+              "Leave one small place to pause on every page. Maybe a thoughtful sentence. Maybe a warm little light.",
+            ),
+            time: "08:55",
+            color: "#e9dbcf",
+          },
+          {
+            id: 4,
+            type: "email",
+            name: L("诺亚", "Noah"),
+            subject: L("你的印刷样张好了", "Your print proofs are ready"),
+            body: L(
+              "暖白色纸张的那一版已经做好了。油墨比屏幕上更柔和，随时可以来工作室看看。",
+              "The warm-white paper proofs are ready. The ink feels softer in person. Drop by the studio whenever you like.",
+            ),
+            time: "08:30",
+            color: "#d2dce5",
+          },
+          {
+            id: 5,
+            type: "chat",
+            name: L("小禾", "June"),
+            subject: L("送你一份歌单", "A playlist for your afternoon"),
+            body: L(
+              "给慢慢做事的下午准备了几首轻轻的歌。下一次见面，我们一起交换最近喜欢的声音。",
+              "A few gentle songs for an unhurried afternoon. Next time we meet, let us trade the sounds we have been enjoying.",
+            ),
+            time: "08:04",
+            color: "#dfd2e4",
+          },
+        ].map((m) => ({ ...m, pinned: false, archived: false, draft: "", saved: "", read: false }));
+        let filter = "all",
+          selected = 1;
+        const history = [],
+          list = document.querySelector("#list"),
+          status = document.querySelector("#status"),
+          draft = document.querySelector("#draft"),
+          search = document.querySelector("#search");
+        search.placeholder = L("搜索这一天…", "Search your day…");
+        search.setAttribute("aria-label", L("搜索消息", "Search messages"));
+        document
+          .querySelector(".filters")
+          .setAttribute("aria-label", L("消息渠道", "Message channels"));
+        function current() {
+          return messages.find((m) => m.id === selected);
+        }
+        function visible() {
+          const q = search.value.trim().toLocaleLowerCase();
+          return messages
+            .filter(
+              (m) =>
+                !m.archived &&
+                (filter === "all" || (filter === "pinned" && m.pinned) || m.type === filter) &&
+                [m.name, m.subject, m.body].join(" ").toLocaleLowerCase().includes(q),
+            )
+            .sort((a, b) => Number(b.pinned) - Number(a.pinned));
+        }
+        function renderList() {
+          list.replaceChildren();
+          const entries = visible();
+          entries.forEach((m) => {
+            const b = document.createElement("button");
+            b.className = "message";
+            b.setAttribute("aria-pressed", String(m.id === selected));
+            const avatar = document.createElement("span");
+            avatar.className = "avatar";
+            avatar.style.setProperty("--av", m.color);
+            avatar.textContent = m.name[0];
+            const words = document.createElement("span"),
+              strong = document.createElement("strong"),
+              small = document.createElement("small"),
+              time = document.createElement("em");
+            strong.textContent = (m.pinned ? "★ " : "") + m.name;
+            small.textContent = m.subject;
+            time.textContent = m.time;
+            words.append(strong, small);
+            b.append(avatar, words, time);
+            b.addEventListener("click", () => {
+              selected = m.id;
+              m.read = true;
+              render();
+            });
+            list.append(b);
+          });
+          if (!entries.length) {
+            const p = document.createElement("p");
+            p.className = "empty";
+            p.textContent = L(
+              "这里暂时很安静。试试其他渠道或搜索词。",
+              "A quiet corner. Try another channel or search.",
+            );
+            list.append(p);
+          }
+          const active = messages.filter((m) => !m.archived);
+          document.querySelector("#count").textContent = active.length;
+          const mix = document.querySelector("#mix");
+          mix.replaceChildren();
+          ["email", "chat", "note"].forEach((t, i) => {
+            const bar = document.createElement("i");
+            bar.style.width =
+              (active.length
+                ? (active.filter((m) => m.type === t).length / active.length) * 100
+                : 0) + "%";
+            bar.style.background = ["#e6a220", "#2aa374", "#3892d4"][i];
+            mix.append(bar);
+          });
+          document.querySelector("#undo").disabled = !history.length;
+        }
+        function render() {
+          const entries = visible();
+          if (!entries.some((m) => m.id === selected)) selected = entries[0]?.id ?? null;
+          renderList();
+          const m = current();
+          document.querySelector("#reader").hidden = !m;
+          if (!m) return;
+          document.querySelector("#channel").textContent = L(
+            { email: "邮件", chat: "聊天", note: "便签" }[m.type],
+            m.type.toUpperCase(),
+          );
+          document.querySelector("#subject").textContent = m.subject;
+          document.querySelector("#sender").textContent = m.name + " · " + m.time;
+          document.querySelector("#body").textContent = m.body;
+          document.querySelector("#pin").textContent = m.pinned
+            ? L("取消置顶 ☆", "Unpin message ☆")
+            : L("置顶这条 ★", "Pin message ★");
+          document.querySelector("#pin").setAttribute("aria-pressed", String(m.pinned));
+          draft.value = m.draft;
+          draft.setAttribute("aria-label", L("回复草稿", "Reply draft"));
+        }
+        document.querySelectorAll("[data-filter]").forEach((b) =>
+          b.addEventListener("click", () => {
+            filter = b.dataset.filter;
+            document
+              .querySelectorAll("[data-filter]")
+              .forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+            render();
+            status.textContent =
+              L("当前显示 ", "Showing ") + visible().length + L(" 条消息。", " messages.");
+          }),
+        );
+        search.addEventListener("input", render);
+        draft.addEventListener("input", () => {
+          const m = current();
+          if (m) m.draft = draft.value;
+        });
+        document.querySelector("#pin").addEventListener("click", () => {
+          const m = current();
+          if (!m) return;
+          m.pinned = !m.pinned;
+          status.textContent = m.pinned
+            ? L("重要的消息，放在最上面。", "Pinned to keep it close.")
+            : L("已取消置顶。", "Message unpinned.");
+          render();
+        });
+        document.querySelector("#archive").addEventListener("click", () => {
+          const m = current();
+          if (!m) return;
+          m.archived = true;
+          history.push(m.id);
+          status.textContent = L("已归档：", "Archived: ") + m.subject;
+          render();
+        });
+        document.querySelector("#undo").addEventListener("click", () => {
+          const id = history.pop();
+          if (!id) return;
+          messages.find((m) => m.id === id).archived = false;
+          selected = id;
+          filter = "all";
+          search.value = "";
+          document
+            .querySelectorAll("[data-filter]")
+            .forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.filter === "all")));
+          render();
+          status.textContent = L("那条消息又回来了。", "That message is back in your inbox.");
+        });
+        document.querySelector("#restore").addEventListener("click", () => {
+          const m = current();
+          if (!m) return;
+          m.draft = m.saved;
+          draft.value = m.saved;
+          status.textContent = L("已恢复上一次保存的草稿。", "Restored the last saved draft.");
+        });
+        document.querySelector("#save").addEventListener("click", () => {
+          const m = current();
+          if (!m) return;
+          m.saved = m.draft;
+          status.textContent = m.draft.trim()
+            ? L(
+                "草稿已留在这条消息里，尚未发送。",
+                "Draft saved with this message. Nothing was sent.",
+              )
+            : L("空草稿已保存。", "Empty draft saved.");
+        });
+        render();
+        const channelNames = [
+            L("邮件", "Email"),
+            L("聊天", "Chat"),
+            L("网站", "Website"),
+            L("语音", "Voice"),
+            L("便签", "Notes"),
+          ],
+          channelColors = ["#e8a528", "#2aa374", "#3892d4", "#6b6fd6", "#d65683"];
+        const samples = {
+          week: { volume: [2648, 174, 83, 39, 24], resolved: [2360, 123, 52, 21, 19] },
+          month: { volume: [9180, 1150, 630, 280, 160], resolved: [7820, 930, 490, 192, 134] },
+        };
+        let question = "volume",
+          period = "week",
+          focused = -1;
+        const questions = {
+          volume: L("这段时间，消息都从哪里来？", "Where have our conversations come from?"),
+          resolved: L("帮我看看，哪些消息已经处理好了？", "What have we already taken care of?"),
+          attention: L(
+            "接下来，哪些渠道需要多一点关注？",
+            "Which channels need a little more attention?",
+          ),
+        };
+        function analysis(announce = false) {
+          const data = samples[period],
+            values =
+              question === "attention"
+                ? data.volume.map((v, i) => v - data.resolved[i])
+                : data[question],
+            total = values.reduce((a, b) => a + b, 0),
+            top = values.indexOf(Math.max(...values)),
+            pct = (i) => ((values[i] / total) * 100).toFixed(1),
+            days = period === "week" ? 7 : 30;
+          document.querySelector("#analysis-question").textContent = questions[question];
+          document.querySelector("#analysis-answer").textContent =
+            question === "volume"
+              ? L(
+                  `最近 ${days} 天，共收到 ${total.toLocaleString()} 条消息。${channelNames[top]}占 ${pct(top)}%，是最活跃的渠道。`,
+                  `${total.toLocaleString()} conversations in the last ${days} days. ${channelNames[top]} leads with ${pct(top)}% of the total.`,
+                )
+              : question === "resolved"
+                ? L(
+                    `最近 ${days} 天，已处理 ${total.toLocaleString()} 条消息。${channelNames[top]}贡献了最多的已处理记录，给下一件事腾出了空间。`,
+                    `${total.toLocaleString()} conversations resolved in ${days} days. ${channelNames[top]} accounts for the largest share—more room for what comes next.`,
+                  )
+                : L(
+                    `最近 ${days} 天，还有 ${total.toLocaleString()} 条消息待处理。${channelNames[top]}的待处理量最高，可以从这里开始。`,
+                    `${total.toLocaleString()} conversations still need attention over ${days} days. Start with ${channelNames[top]}, where the remaining count is highest.`,
+                  );
+          document.querySelector("#chart-heading").textContent = L(
+            { volume: "消息渠道分布", resolved: "已处理渠道分布", attention: "待处理渠道分布" }[
+              question
+            ],
+            {
+              volume: "Conversations by channel",
+              resolved: "Resolved by channel",
+              attention: "Needs attention by channel",
+            }[question],
+          );
+          document.querySelector("#analysis-total").textContent =
+            total.toLocaleString() + L(" 条", " total");
+          const bar = document.querySelector("#analysis-bar"),
+            legend = document.querySelector("#analysis-legend");
+          bar.replaceChildren();
+          legend.replaceChildren();
+          values.forEach((v, i) => {
+            const segment = document.createElement("span");
+            segment.style.width = (v / total) * 100 + "%";
+            segment.style.background = channelColors[i];
+            segment.style.opacity = focused < 0 || focused === i ? "1" : ".22";
+            bar.append(segment);
+            const row = document.createElement("button");
+            row.className = "legend-row";
+            row.setAttribute("aria-pressed", String(focused === i));
+            row.setAttribute(
+              "aria-label",
+              channelNames[i] + ": " + v.toLocaleString() + ", " + pct(i) + "%",
+            );
+            const dot = document.createElement("i"),
+              name = document.createElement("span"),
+              count = document.createElement("strong"),
+              share = document.createElement("small");
+            dot.style.background = channelColors[i];
+            name.textContent = channelNames[i];
+            count.textContent = v.toLocaleString();
+            share.textContent = pct(i) + "%";
+            row.append(dot, name, count, share);
+            row.onclick = () => {
+              focused = focused === i ? -1 : i;
+              analysis(true);
+              document.querySelectorAll(".legend-row")[i].focus();
+            };
+            legend.append(row);
+          });
+          document.querySelector("#analysis-focus").textContent =
+            focused < 0
+              ? L(
+                  "选择一行，看看它在全局里的位置。",
+                  "Select a channel to see its place in the whole.",
+                )
+              : L(
+                  `${channelNames[focused]} · ${values[focused].toLocaleString()} 条 · 占 ${pct(focused)}%`,
+                  `${channelNames[focused]} · ${values[focused].toLocaleString()} conversations · ${pct(focused)}%`,
+                );
+          if (announce)
+            status.textContent =
+              focused < 0
+                ? L("已更新渠道分析。", "Channel analysis updated.")
+                : document.querySelector("#analysis-focus").textContent;
+        }
+        document
+          .querySelector("#question-select")
+          .setAttribute("aria-label", L("换个问题", "Ask about"));
+        document.querySelector("#period").setAttribute("aria-label", L("时间", "Period"));
+        document.querySelector("#question-select").onchange = (e) => {
+          question = e.target.value;
+          focused = -1;
+          analysis(true);
+        };
+        document.querySelector("#period").onchange = (e) => {
+          period = e.target.value;
+          analysis(true);
+        };
+        function view(work) {
+          document.querySelector("#work-view").hidden = !work;
+          document.querySelector("#insight-view").hidden = work;
+          document.querySelector("#insight-note").hidden = work;
+          document.querySelector("#desk-mix").hidden = !work;
+          document.querySelector("#undo").hidden = !work;
+          document.querySelector("main").classList.toggle("work-open", work);
+          document.querySelector("#analysis-view").setAttribute("aria-pressed", String(!work));
+          document.querySelector("#desk-view").setAttribute("aria-pressed", String(work));
+          status.textContent = work
+            ? L(
+                "工作台已打开。搜索、保存草稿或归档消息。",
+                "Inbox desk open. Search, save drafts, or archive a message.",
+              )
+            : L("选择一个问题，探索每个渠道。", "Choose a question, then explore the channels.");
+        }
+        document.querySelector("#analysis-view").onclick = () => view(false);
+        document.querySelector("#desk-view").onclick = () => view(true);
+        document.querySelector(".view-switch").setAttribute("aria-label", L("视图", "View"));
+        document
+          .querySelector("#insight-view")
+          .setAttribute("aria-label", L("渠道洞察", "Channel insights"));
+        analysis();
+        view(false);
+      })();
+    </script>
+  </body>
+</html>
